@@ -1,0 +1,51 @@
+MASTER SERVICES AGREEMENT
+
+This Master Services Agreement ("Agreement") is entered into on 15 January 2027 between Bluepeak Retail Private Limited, having its registered office at 7 Nariman Point, Mumbai 400021 ("Client"), and Kestrel IT Services LLP, having its office at 51 Sector 62, Noida 201301 ("Vendor").
+
+1. SERVICES
+1.1 The Vendor shall provide software maintenance and support services as described in each Statement of Work ("SOW") signed by both parties.
+1.2 The Client may change the scope of any SOW by written notice. The Vendor shall implement such changes without any increase in fees unless the parties agree otherwise in writing.
+
+2. TERM AND RENEWAL
+2.1 This Agreement begins on 1 February 2027 and continues for an initial term of three (3) years.
+2.2 This Agreement shall automatically renew for successive periods of one (1) year unless either party gives written notice of non-renewal at least one hundred and eighty (180) days before the end of the then-current term.
+
+3. FEES AND PAYMENT
+3.1 The Client shall pay the fees set out in each SOW. Fees are exclusive of GST.
+3.2 The Vendor shall raise invoices monthly. The Client shall pay undisputed invoices within ninety (90) days of receipt.
+3.3 The Client may withhold payment of any invoice that it disputes in good faith, without any time limit for resolving the dispute.
+3.4 The Vendor may increase fees by up to ten percent (10%) once every year on thirty (30) days' notice.
+
+4. SERVICE LEVELS
+4.1 The Vendor shall meet the service levels set out in Annexure B. For each failure to meet a service level, the Vendor shall pay a service credit of five percent (5%) of the monthly fees, with no upper cap.
+
+5. INTELLECTUAL PROPERTY
+5.1 All deliverables, including pre-existing tools, libraries and know-how of the Vendor used in the deliverables, shall become the exclusive property of the Client upon creation.
+
+6. CONFIDENTIALITY AND DATA PROTECTION
+6.1 Each party shall keep the other party's confidential information secret for the term of this Agreement and five (5) years thereafter.
+6.2 The Vendor shall process personal data only on the Client's written instructions and shall notify the Client of any personal data breach within seventy-two (72) hours.
+
+7. LIMITATION OF LIABILITY
+7.1 The Client's total liability under this Agreement shall not exceed the fees paid in the one (1) month preceding the claim.
+7.2 The Vendor's liability under this Agreement shall be unlimited.
+
+8. INDEMNITY
+8.1 The Vendor shall indemnify, defend and hold harmless the Client, its affiliates, directors and employees from any and all claims, losses and expenses arising out of or relating to the Services, howsoever caused.
+
+9. TERMINATION
+9.1 The Client may terminate this Agreement or any SOW for convenience by giving fifteen (15) days' written notice.
+9.2 The Vendor may terminate this Agreement only for the Client's material breach that remains uncured for ninety (90) days after written notice.
+9.3 On termination, the Client shall pay only for Services accepted by the Client up to the termination date.
+
+10. NON-SOLICITATION
+The Vendor shall not, during the term and for two (2) years thereafter, provide similar services to any competitor of the Client.
+
+11. DISPUTE RESOLUTION
+11.1 Any dispute shall be referred to arbitration by a sole arbitrator appointed by the Client, under the Arbitration and Conciliation Act, 1996. The seat of arbitration shall be Mumbai.
+
+12. GOVERNING LAW
+This Agreement is governed by the laws of India.
+
+For Bluepeak Retail Private Limited          For Kestrel IT Services LLP
+Authorised Signatory                         Designated Partner

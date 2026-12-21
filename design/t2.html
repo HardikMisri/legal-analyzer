@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Analyzer: T2 look and feel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --ink:#1b1d1f; --soft:#575c61; --line:#d9dcde; --page:#fff; --wash:#f5f6f6; --high:#a3261d; --check:#8a5300; --term:#1f5a96 }
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif; color:var(--ink); background:var(--page) }
+h1,h2,p,ul { margin:0 }
+h1 { font-size:clamp(1.75rem,4vw,2.25rem); line-height:1.2; font-weight:500; letter-spacing:-.01em; text-wrap:balance }
+h2 { font-size:1.125rem; line-height:1.55; font-weight:600 }
+.soft { color:var(--soft) } .small { font-size:.875rem }
+.wrap { width:100%; max-width:1040px; margin:0 auto; padding:0 24px }
+.brand { display:inline-flex; align-items:center; gap:10px; font-weight:600 }
+svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none }
+header.site { border-bottom:1px solid var(--line) } header.site .wrap { display:flex; align-items:center; height:56px }
+main.wrap { flex:1; padding-block:40px 64px }
+footer { border-top:1px solid var(--line); font-size:.875rem; color:var(--soft) }
+footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding-block:20px }
+button { font:inherit; font-weight:500; min-height:44px; padding:0 18px; border-radius:4px; border:1px solid var(--ink); background:var(--page); color:var(--ink); cursor:pointer; display:inline-flex; align-items:center; gap:8px }
+button.main { background:var(--ink); color:#fff }
+button.link { border:0; padding:0; min-height:0; background:none; color:inherit; font-weight:400; text-decoration:underline; text-underline-offset:3px }
+:focus-visible { outline:2px solid var(--term); outline-offset:2px }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start }
+.two h1 + p { margin:12px 0 }
+.panel { border:1px solid var(--line); border-radius:4px; background:var(--wash); padding:32px 24px; min-height:216px }
+.panel.drop { border:1px dashed #8d9398 }
+.panel h2 { overflow-wrap:anywhere } .panel p { margin-top:4px }
+.row { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px }
+.under { margin-top:12px } .phone { display:none }
+.track { height:3px; background:var(--line); overflow:hidden; margin:24px 0 16px }
+.track i { display:block; width:30%; height:100%; background:var(--ink); animation:slide 1.8s ease-in-out infinite alternate }
+@keyframes slide { to { transform:translateX(233%) } }
+@media (prefers-reduced-motion:reduce) { .track i { animation:none } }
+.top { padding-bottom:24px } .top p { margin-top:4px }
+section { display:grid; grid-template-columns:200px minmax(0,1fr); gap:12px 40px; padding:24px 0; border-top:1px solid var(--line) }
+section > div { max-width:68ch }
+ul { padding-left:1.15em } li + li, ul + details { margin-top:8px }
+.clause + .clause { margin-top:24px; padding-top:24px; border-top:1px solid var(--line) }
+.risk { font-weight:600 } .high { color:var(--high) } .check { color:var(--check) } .term { color:var(--term) }
+.clause p { margin-top:4px }
+details summary { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:1px solid #8d9398; border-radius:4px; font-size:.875rem; font-weight:500; cursor:pointer; list-style:none }
+details summary::-webkit-details-marker { display:none } summary:hover { background:var(--wash); border-color:var(--ink) }
+summary svg { width:16px; height:16px } details[open] summary svg { transform:rotate(180deg) }
+.clause details { margin-top:12px } details[open] .show, details:not([open]) .hide { display:none } details ul, details blockquote { margin:12px 0 0 }
+blockquote { padding:12px 16px; background:var(--wash) }
+.states { background:#fff7d6; font-size:.875rem } .states .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; padding-block:8px }
+.states button[aria-pressed=true] { font-weight:600; text-decoration:none } select { font:inherit; max-width:100% }
+[hidden] { display:none !important }
+@media (max-width:760px) {
+  .wrap { padding:0 16px } main.wrap { padding-block:28px 48px } .two { grid-template-columns:1fr; gap:24px }
+  section { grid-template-columns:1fr } .phone { display:inline-flex } .panel { padding:24px 16px; min-height:0 } .row button { flex:1 1 auto; justify-content:center }
+}
+</style>
+</head>
+<body>
+<nav class="states" aria-label="Design review"><div class="wrap"><span>For Hardik's review only, visitors never see this bar:</span>
+<button class="link" data-go="upload">1. Upload</button><button class="link" data-go="waiting">2. Waiting</button><button class="link" data-go="results">3. Results</button><button class="link" data-go="privacy">Privacy</button>
+<label>If it fails: <select id="why"></select></label></div></nav>
+<header class="site"><div class="wrap"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>Legal Analyzer</span></div></header>
+<main class="wrap">
+<div id="home" class="two">
+  <div>
+    <h1>Understand a document before you sign it</h1>
+    <p>Upload a contract or notice. You'll see what it says in plain language, what it asks of you, and which clauses to be careful with.</p>
+    <p class="small soft">This is not legal advice.</p>
+  </div>
+  <div>
+    <div id="upload"><div class="panel drop">
+      <h2>Drop a file here</h2>
+      <p class="soft">PDF, DOCX, JPG or PNG, up to 50 MB</p>
+      <div class="row"><button class="main" data-go="waiting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Choose file</button><button class="phone" data-go="waiting">Take photo</button></div>
+    </div><p class="small soft under">This is a demo. Use sample or non-sensitive documents only. <button class="link" data-go="results">Try a sample</button></p></div>
+    <div id="waiting" class="panel" role="status">
+      <h2>Working on employment-contract.pdf</h2>
+      <div class="track"><i></i></div>
+      <p class="soft">This usually takes 2 to 3 minutes. Keep this page open.</p>
+    </div>
+    <div id="error" class="panel" role="alert"><h2></h2><p class="soft"></p><div class="row"></div></div>
+  </div>
+</div>
+<div id="results"></div>
+<div id="privacy">
+  <div class="top"><h1>Privacy</h1></div>
+  <section><h2>What we keep</h2><div><p>The document you upload and its result.</p></div></section>
+  <section><h2>For how long</h2><div><p>3 days for guests and 7 days if you're signed in. You can delete them sooner.</p></div></section>
+  <section><h2>Who else sees it</h2><div><p>Your document is sent to outside AI services to be read. The free services we use may keep it or train on it, so don't upload anything sensitive.</p></div></section>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Legal Analyzer. Built by Hardik.</span><span>Not legal advice. <button class="link" data-go="privacy">Privacy</button></span></div></footer>
+<script>
+const r = {"overview":{"document_type":"Employment Agreement","parties":["Northwind Softech Private Limited","Ms. Riya Sharma"],"purpose":"Sets out the terms of employment for a Software Engineer.","overall_risk":"high"},"asks_of_you":["Join duty on 1 February 2027 as Software Engineer.","Serve the Company for at least 2 years from the Joining Date under the training bond.","Pay Rs 2,00,000 if you resign or are terminated before completing 2 years.","Work 9:30 a.m. to 6:30 p.m., Monday to Friday, plus additional hours including weekends and public holidays without extra pay.","Accept transfer to any office, client site or affiliate in India or abroad at the Company's discretion.","Keep all Company, client and business information confidential during and after employment.","Assign all work, inventions and software to the Company, even if created outside work hours or without Company resources.","Not engage in any competing business anywhere in India for 2 years after termination.","Not solicit any employee or client of the Company for 1 year after termination.","Give 90 days' written notice to resign after confirmation (15 days during probation).","Indemnify the Company against all losses, damages and costs from any breach by you.","Return all Company property before full and final settlement is released.","Accept that courts in Bengaluru have exclusive jurisdiction over disputes."],"key_dates":[{"label":"Agreement date","value":"2 January 2027"},{"label":"Joining date","value":"1 February 2027"},{"label":"Probation period","value":"6 months from Joining Date"},{"label":"Training bond period","value":"2 years from Joining Date"},{"label":"Resignation notice after confirmation","value":"90 days' written notice"},{"label":"Company termination notice after confirmation","value":"30 days' notice or salary in lieu"},{"label":"Probation termination notice","value":"15 days' written notice by either party"},{"label":"Non-compete period after termination","value":"2 years across India"},{"label":"Non-solicitation period after termination","value":"1 year"}],"clauses":[{"quote":"The Company may extend the probation period at its sole discretion without assigning any reason.","meaning":"You start on a six-month probation. The Company can extend it for as long as it wants and does not have to give a reason.","risk":"check","why_it_matters":"You could remain on probation longer with fewer rights, and the Company does not have to explain why.","ask_or_check":"Ask how long probation can be extended and whether your pay or benefits change after confirmation."},{"quote":"Variable pay, if any, shall be paid at the sole discretion of the Company and shall not form part of any entitlement.","meaning":"Any bonus or variable pay is entirely up to the Company and is not your guaranteed right.","risk":"check","why_it_matters":"You may expect extra pay that the Company is not legally bound to give.","ask_or_check":"Ask what criteria decide variable pay and whether it is paid regularly in practice."},{"quote":"The Company may revise or restructure the remuneration from time to time, and such revision shall be binding on the Employee.","meaning":"The Company can change your salary at any time, and you must accept the change.","risk":"check","why_it_matters":"Your pay could be reduced or restructured without your agreement.","ask_or_check":"Ask whether your pay can be reduced and whether you will get written notice before any change."},{"quote":"The Employee may be required to work additional hours, including on weekends and public holidays, without additional compensation.","meaning":"You may have to work beyond normal hours, on weekends and public holidays, with no extra pay.","risk":"high","why_it_matters":"You could work significant extra hours at no additional cost to the Company.","ask_or_check":"Ask whether overtime is truly mandatory and whether compensatory time off is given."},{"quote":"The Employee may be transferred to any office, client site or affiliate of the Company in India or abroad at the Company's discretion.","meaning":"The Company can move you to any office, client site or affiliate in India or abroad at its discretion.","risk":"check","why_it_matters":"You could be relocated without your consent, including outside India.","ask_or_check":"Ask whether transfer costs will be covered and whether you can refuse a transfer."},{"quote":"In consideration, the Employee agrees to serve the Company for a minimum period of two (2) years from the Joining Date.","meaning":"In exchange for training, you must work for the Company for at least two years from your joining date.","risk":"check","why_it_matters":"You are locked into a two-year service commitment.","ask_or_check":"Ask what training will be provided and whether the bond applies if the Company ends your employment."},{"quote":"If the Employee resigns or is terminated for any reason before completing two (2) years, the Employee shall pay the Company a sum of Rs. 2,00,000 (Rupees Two Lakh only) as liquidated damages towards training costs.","meaning":"If you resign or are terminated before completing two years, you must pay the Company Rs 2,00,000 as liquidated damages for training costs.","risk":"high","why_it_matters":"You may have to pay a large sum even if the Company terminates you.","ask_or_check":"Ask whether this penalty applies if the Company fires you and whether the amount matches the actual training cost."},{"quote":"Unused leave shall lapse at the end of each calendar year and shall not be carried forward or encashed.","meaning":"You get 18 paid leave days a year, but unused days lapse at year-end and cannot be carried forward or encashed.","risk":"check","why_it_matters":"You lose the value of unused leave at year-end.","ask_or_check":"Ask whether leave is credited monthly and what happens to unused leave if you resign mid-year."},{"quote":"The Employee shall keep confidential all information relating to the Company, its clients and its business, during and after employment.","meaning":"You must keep Company, client and business information secret both during and after your job.","risk":"term","why_it_matters":"This is a legal confidentiality duty that continues after you leave.","ask_or_check":"Ask what information counts as confidential and whether the duty has a time limit after you leave."},{"quote":"All work, inventions and software created by the Employee, whether or not during working hours and whether or not using Company resources, shall be the sole property of the Company.","meaning":"All work, inventions and software you create belong to the Company, even if made outside work hours or without Company resources.","risk":"high","why_it_matters":"The Company claims ownership of things you create on your own time and with your own resources.","ask_or_check":"Ask whether personal projects done on your own time and devices are excluded."},{"quote":"The Employee shall not, for a period of two (2) years after termination, engage in any business competing with the Company anywhere in India.","meaning":"For two years after leaving, you cannot work for or start a competing business anywhere in India.","risk":"high","why_it_matters":"This restricts your ability to work in your field across all of India for two years.","ask_or_check":"Ask whether this restriction is legally enforceable for your role and whether it covers all of India."},{"quote":"The Employee shall not, for a period of one (1) year after termination, solicit any employee or client of the Company.","meaning":"For one year after leaving, you cannot solicit any employee or client of the Company.","risk":"check","why_it_matters":"You are restricted from approaching former colleagues and clients.","ask_or_check":"Ask what counts as solicitation and whether it applies to clients you personally brought in."},{"quote":"After confirmation, the Employee shall give ninety (90) days' written notice of resignation. The Company may terminate the employment by giving thirty (30) days' notice or salary in lieu of notice.","meaning":"After confirmation, you must give 90 days' written notice to resign. The Company can terminate you with 30 days' notice or pay instead of notice.","risk":"check","why_it_matters":"The notice period is much longer for you than for the Company.","ask_or_check":"Ask why the notice periods are unequal and whether you can negotiate a shorter notice period."},{"quote":"The Company may terminate the employment immediately and without notice for misconduct, as determined by the Company.","meaning":"The Company can fire you immediately without notice for misconduct, and the Company alone decides what counts as misconduct.","risk":"high","why_it_matters":"You can lose your job instantly with no notice, based on the Company's own decision.","ask_or_check":"Ask for a written definition of misconduct and whether there is an inquiry before termination."},{"quote":"The Company may withhold the full and final settlement until the Employee completes the notice period and returns all Company property.","meaning":"The Company can hold back your full and final settlement until you finish your notice period and return all Company property.","risk":"high","why_it_matters":"Your final pay could be delayed until you meet conditions set by the Company.","ask_or_check":"Ask how long settlement will take after exit and whether any deductions are allowed."},{"quote":"The Employee shall indemnify the Company against all losses, damages and costs arising from any breach of this Agreement by the Employee.","meaning":"You must indemnify the Company against all losses, damages and costs if you breach the agreement.","risk":"high","why_it_matters":"Your liability is uncapped; you could have to pay the Company for any losses it claims.","ask_or_check":"Ask whether there is a cap on your liability and whether you can take out insurance."},{"quote":"This Agreement shall be governed by the laws of India. The courts at Bengaluru shall have exclusive jurisdiction.","meaning":"Disputes will be handled under Indian law, and only courts in Bengaluru can hear them.","risk":"term","why_it_matters":"You must travel to Bengaluru for any legal dispute.","ask_or_check":"Ask whether you can choose a different city for legal disputes."}],"legal_terms":[{"term":"Liquidated damages","meaning":"A fixed amount you agree to pay if you break a specific term, here Rs 2,00,000 for leaving before two years."},{"term":"Indemnify","meaning":"To compensate the Company for losses, damages or costs it suffers because of your actions."},{"term":"Exclusive jurisdiction","meaning":"Only the named court (Bengaluru) can hear legal disputes under this agreement."}],"missing_or_unusual":["Annexure A, which contains the salary breakup, is referred to but not attached.","No monthly salary payment date is mentioned.","The term 'misconduct' is not defined anywhere in the agreement.","No statutory benefits such as Provident Fund, ESI or gratuity are mentioned.","No relocation or transfer assistance is mentioned despite the Company's power to post you anywhere in India or abroad.","No mediation or arbitration step is provided before filing a case in court."]};
+r.overview.purpose = "This contract hires Riya Sharma as a Software Engineer at Northwind Softech from 1 February 2027, on ₹9,00,000 a year with a six-month probation. It favours the company: leaving within two years costs ₹2,00,000, and you can't join a competitor for two years afterwards. You must give 90 days' notice to resign, while the company can end the job with 30.";
+const errors = {
+  "Service busy": ["The analysis service is busy", "Your file is fine. Wait a minute, then try again.", "Try again"],
+  "Daily limit reached": ["Today's free limit is used up", "This demo can only analyse a set number of documents a day. Come back tomorrow, or look at a sample.", "See a sample"],
+  "File too large": ["This file is larger than 50 MB", "Upload a smaller file, or only the pages you need.", "Choose another file"],
+  "Wrong file type": ["We can't open this type of file", "Upload a PDF, DOCX, JPG or PNG.", "Choose another file"],
+  "Password-protected": ["This PDF has a password", "Remove the password, then upload it again.", "Choose another file"],
+  "Can't read the text": ["We couldn't read the text", "The scan or photo may be blurred. Try a clearer copy with the whole page in view.", "Choose another file"],
+};
+const next = { "Try again":"waiting", "See a sample":"results", "Choose another file":"upload" };
+const label = { high:"High risk", check:"Check carefully", term:"Legal term", standard:"Standard" };
+const order = ["check","term","standard"];
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const ul = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+const pairs = a => ul(a.map(([k,v]) => `<strong style="font-weight:500">${esc(k)}:</strong> ${esc(v)}`));
+const more = (show, hide, body) => `<details><summary><span class="show">${show}</span><span class="hide">${hide}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>${body}</details>`;
+const long = a => ul(a.slice(0,5)) + (a.length > 5 ? more(`Show ${a.length-5} more`, "Show fewer", ul(a.slice(5))) : "");
+const row = (t, body) => `<section><h2>${t}</h2><div>${body}</div></section>`;
+const clause = c => `<article class="clause"><span class="risk ${c.risk}">${label[c.risk]}</span><p>${esc(c.meaning)}</p><p class="soft">${esc(c.ask_or_check)}</p>${more("Show original wording", "Hide original wording", `<blockquote>${esc(c.quote)}</blockquote>`)}</article>`;
+$("results").innerHTML = `
+<div class="top"><h1>${esc(r.overview.document_type)}</h1><p><span class="risk ${r.overview.overall_risk}">Overall: ${r.overview.overall_risk} risk</span></p><p class="soft">This is not legal advice. Check with a lawyer before you act.</p></div>
+${row("Summary", `<p>${esc(r.overview.purpose)}</p>`)}
+${row("High-risk clauses", r.clauses.filter(c => c.risk === "high").map(clause).join(""))}
+${row("What it asks of you", long(r.asks_of_you.map(esc)))}
+${row("Other clauses", r.clauses.filter(c => c.risk !== "high").sort((a,b) => order.indexOf(a.risk)-order.indexOf(b.risk)).map(clause).join(""))}
+${row("Missing or unusual", ul(r.missing_or_unusual.map(esc)))}
+${row("Legal terms", pairs(r.legal_terms.map(t => [t.term, t.meaning])))}
+${row("Document details", pairs([["Parties", r.overview.parties.join(" and ")], ...r.key_dates.map(d => [d.label, d.value])]))}`;
+function go(id, why) {
+  for (const s of ["upload","waiting","error"]) $(s).hidden = s !== id;
+  $("home").hidden = !["upload","waiting","error"].includes(id);
+  $("results").hidden = id !== "results"; $("privacy").hidden = id !== "privacy";
+  if (id === "error") { const [t,p,b] = errors[why]; const e = $("error"); e.children[0].textContent = t; e.children[1].textContent = p; e.children[2].innerHTML = `<button class="main" data-go="${next[b]}">${b}</button>`; }
+  else $("why").value = "";
+  document.querySelectorAll(".states [data-go]").forEach(b => b.setAttribute("aria-pressed", b.dataset.go === id)); scrollTo(0,0);
+}
+$("why").innerHTML = `<option value="">choose a reason</option>` + Object.keys(errors).map(k => `<option>${k}</option>`).join("");
+$("why").onchange = e => e.target.value && go("error", e.target.value);
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go) });
+go("upload");
+</script>
+</body></html>

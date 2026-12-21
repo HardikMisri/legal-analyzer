@@ -1,0 +1,53 @@
+/* Taken from the approved design, design/t2.html */
+:root { --ink:#1b1d1f; --soft:#575c61; --line:#d9dcde; --page:#fff; --wash:#f5f6f6; --high:#a3261d; --check:#8a5300; --term:#1f5a96 }
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; font:16px/1.55 var(--font),system-ui,sans-serif; color:var(--ink); background:var(--page) }
+h1,h2,p,ul { margin:0 }
+h1 { font-size:clamp(1.75rem,4vw,2.25rem); line-height:1.2; font-weight:500; letter-spacing:-.01em; text-wrap:balance }
+h2 { font-size:1.125rem; line-height:1.55; font-weight:600 }
+.soft { color:var(--soft) } .small { font-size:.875rem }
+.wrap { width:100%; max-width:1040px; margin:0 auto; padding:0 24px }
+.brand { display:inline-flex; align-items:center; gap:10px; font-weight:600 }
+svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none }
+header.site { border-bottom:1px solid var(--line) } header.site .wrap { display:flex; align-items:center; height:56px }
+main.wrap { flex:1; padding-block:40px 64px }
+footer { border-top:1px solid var(--line); font-size:.875rem; color:var(--soft) }
+footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding-block:20px }
+button { font:inherit; font-weight:500; min-height:44px; padding:0 18px; border-radius:4px; border:1px solid var(--ink); background:var(--page); color:var(--ink); cursor:pointer; display:inline-flex; align-items:center; gap:8px }
+button.main { background:var(--ink); color:#fff }
+button.link { border:0; padding:0; min-height:0; background:none; color:inherit; font-weight:400; text-decoration:underline; text-underline-offset:3px }
+:focus-visible { outline:2px solid var(--term); outline-offset:2px }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start }
+.two h1 + p { margin:12px 0 }
+.panel { border:1px solid var(--line); border-radius:4px; background:var(--wash); padding:32px 24px; min-height:216px }
+.panel.drop { border:1px dashed #8d9398 }
+.panel h2 { overflow-wrap:anywhere } .panel p { margin-top:4px }
+.row { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px }
+.under { margin-top:12px } .phone { display:none }
+.track { height:3px; background:var(--line); overflow:hidden; margin:24px 0 16px }
+.track i { display:block; width:30%; height:100%; background:var(--ink); animation:slide 1.8s ease-in-out infinite alternate }
+@keyframes slide { to { transform:translateX(233%) } }
+@media (prefers-reduced-motion:reduce) { .track i { animation:none } }
+.top { padding-bottom:24px } .top p { margin-top:4px }
+section { display:grid; grid-template-columns:200px minmax(0,1fr); gap:12px 40px; padding:24px 0; border-top:1px solid var(--line) }
+section > div { max-width:68ch }
+strong { font-weight:500 }
+ul { padding-left:1.15em } li + li, ul + details { margin-top:8px }
+.clause + .clause { margin-top:24px; padding-top:24px; border-top:1px solid var(--line) }
+.risk { font-weight:600 } .high { color:var(--high) } .check { color:var(--check) } .term { color:var(--term) }
+.clause p { margin-top:4px }
+details summary { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:1px solid #8d9398; border-radius:4px; font-size:.875rem; font-weight:500; cursor:pointer; list-style:none }
+details summary::-webkit-details-marker { display:none } summary:hover { background:var(--wash); border-color:var(--ink) }
+summary svg { width:16px; height:16px } details[open] summary svg { transform:rotate(180deg) }
+.clause details { margin-top:12px } details[open] .show, details:not([open]) .hide { display:none } details ul, details blockquote { margin:12px 0 0 }
+blockquote { padding:12px 16px; background:var(--wash) }
+@media (max-width:760px) {
+  .wrap { padding:0 16px } main.wrap { padding-block:28px 48px } .two { grid-template-columns:1fr; gap:24px }
+  section { grid-template-columns:1fr } .phone { display:inline-flex } .panel { padding:24px 16px; min-height:0 } .row button { flex:1 1 auto; justify-content:center }
+}
+.panel.over { border-color:var(--ink) }
+.top .row { margin-top:16px }
+a.button { font-weight:500; min-height:44px; padding:0 18px; border-radius:4px; border:1px solid var(--ink); display:inline-flex; align-items:center; gap:8px; text-decoration:none }
+a.button.main { background:var(--ink); color:#fff }
+a { color:inherit; text-underline-offset:3px } a.brand { text-decoration:none }
+[hidden] { display:none !important }

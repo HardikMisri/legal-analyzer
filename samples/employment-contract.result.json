@@ -1,0 +1,188 @@
+{
+  "overview": {
+    "document_type": "employment_agreement",
+    "parties": [
+      "Northwind Softech Private Limited",
+      "Ms. Riya Sharma"
+    ],
+    "purpose": "This document is your employment agreement with Northwind Softech Private Limited for the role of Software Engineer, starting 1 February 2027. It sets your pay at Rs. 9,00,000 per year, your notice period after probation as 90 days, and a two-year training bond. It mainly favours the Company, as it can change your pay, transfer you anywhere, and end your job immediately for misconduct.",
+    "overall_risk": "high"
+  },
+  "asks_of_you": [
+    "Join as Software Engineer on 1 February 2027",
+    "Work 9:30 a.m. to 6:30 p.m., Monday to Friday, plus extra hours including weekends and holidays without extra pay",
+    "Serve the Company for at least two years from 1 February 2027, or pay Rs. 2,00,000 if you leave earlier",
+    "Give 90 days' written notice to resign after your probation ends",
+    "Keep all Company information confidential during and after employment",
+    "Return all Company property before your final settlement is released"
+  ],
+  "key_dates": [
+    {
+      "label": "Joining Date",
+      "value": "1 February 2027"
+    },
+    {
+      "label": "Probation ends",
+      "value": "31 July 2027 (six months from Joining Date)"
+    },
+    {
+      "label": "Training bond minimum service ends",
+      "value": "31 January 2029 (two years from Joining Date)"
+    },
+    {
+      "label": "Resignation notice after confirmation",
+      "value": "90 days' written notice"
+    },
+    {
+      "label": "Notice during probation",
+      "value": "15 days' written notice by either party"
+    },
+    {
+      "label": "Company termination notice after confirmation",
+      "value": "30 days' notice or salary in lieu"
+    },
+    {
+      "label": "Leave credit cycle",
+      "value": "18 days per calendar year, credited monthly; unused leave lapses at year-end"
+    }
+  ],
+  "clauses": [
+    {
+      "quote": "The Company may extend the probation period at its sole discretion without assigning any reason.",
+      "meaning": "Your six-month probation can be extended by the Company whenever it wants, and it does not have to tell you why.",
+      "risk": "check",
+      "why_it_matters": "A longer probation delays your confirmation and keeps the shorter 15-day notice period in place.",
+      "ask_or_check": "Ask whether probation can be extended more than once and for how long."
+    },
+    {
+      "quote": "Variable pay, if any, shall be paid at the sole discretion of the Company and shall not form part of any entitlement.",
+      "meaning": "Any bonus or variable pay is not guaranteed; the Company decides whether to pay it and how much.",
+      "risk": "check",
+      "why_it_matters": "You cannot treat variable pay as part of your salary or demand it later.",
+      "ask_or_check": "Ask what performance criteria decide variable pay and whether it is written anywhere else."
+    },
+    {
+      "quote": "The Company may revise or restructure the remuneration from time to time, and such revision shall be binding on the Employee.",
+      "meaning": "The Company can change your salary or pay structure at any time, and you must accept it.",
+      "risk": "high",
+      "why_it_matters": "Your Rs. 9,00,000 package is not fixed and could be reduced without your agreement.",
+      "ask_or_check": "Ask whether pay revisions require your written consent and whether they can reduce fixed pay."
+    },
+    {
+      "quote": "The Employee may be required to work additional hours, including on weekends and public holidays, without additional compensation.",
+      "meaning": "You may have to work overtime, weekends, and holidays with no extra pay or compensatory time off.",
+      "risk": "high",
+      "why_it_matters": "There is no limit on extra hours and no payment for them.",
+      "ask_or_check": "Ask if there is a cap on overtime hours and whether weekend work gets compensatory leave."
+    },
+    {
+      "quote": "The Employee may be transferred to any office, client site or affiliate of the Company in India or abroad at the Company's discretion.",
+      "meaning": "The Company can move you to any location in India or abroad without your consent.",
+      "risk": "check",
+      "why_it_matters": "You could be relocated to another city or country with no say in the matter.",
+      "ask_or_check": "Ask whether relocation allowance or return travel is provided."
+    },
+    {
+      "quote": "If the Employee resigns or is terminated for any reason before completing two (2) years, the Employee shall pay the Company a sum of Rs. 2,00,000 (Rupees Two Lakh only) as liquidated damages towards training costs.",
+      "meaning": "If you leave or are fired before two years from joining, you must pay Rs. 2,00,000 as training-cost damages.",
+      "risk": "high",
+      "why_it_matters": "This applies even if the Company terminates you, and it is a large fixed amount you must pay.",
+      "ask_or_check": "Ask whether the amount reduces if you leave close to two years, and whether it applies if the Company fires you."
+    },
+    {
+      "quote": "Unused leave shall lapse at the end of each calendar year and shall not be carried forward or encashed.",
+      "meaning": "You lose any unused paid leave at year-end; you cannot carry it forward or get cash for it.",
+      "risk": "standard",
+      "why_it_matters": "You must use all 18 days each year or forfeit them.",
+      "ask_or_check": "Ask whether leave can be encashed on resignation or retirement."
+    },
+    {
+      "quote": "All work, inventions and software created by the Employee, whether or not during working hours and whether or not using Company resources, shall be the sole property of the Company.",
+      "meaning": "Everything you create, even on your own time and without Company equipment, belongs to the Company.",
+      "risk": "high",
+      "why_it_matters": "This is very broad and could cover personal projects unrelated to your job.",
+      "ask_or_check": "Ask whether the clause can be limited to work related to Company business or done with Company resources."
+    },
+    {
+      "quote": "The Employee shall not, for a period of two (2) years after termination, engage in any business competing with the Company anywhere in India.",
+      "meaning": "For two years after leaving, you cannot work for or start a competing business anywhere in India.",
+      "risk": "high",
+      "why_it_matters": "A two-year nationwide ban may restrict your future job options and may not be fully enforceable.",
+      "ask_or_check": "Ask whether the non-compete can be limited to specific cities, clients, or roles."
+    },
+    {
+      "quote": "The Employee shall not, for a period of one (1) year after termination, solicit any employee or client of the Company.",
+      "meaning": "For one year after leaving, you cannot approach Company employees or clients to take them away.",
+      "risk": "check",
+      "why_it_matters": "This limits your ability to hire former colleagues or work with former clients.",
+      "ask_or_check": "Ask whether the restriction applies to clients you personally brought in."
+    },
+    {
+      "quote": "During probation, either party may terminate this Agreement by giving fifteen (15) days' written notice.",
+      "meaning": "During probation, you or the Company can end the job with 15 days' written notice.",
+      "risk": "standard",
+      "why_it_matters": "This is a short notice period for both sides during probation.",
+      "ask_or_check": "Ask whether notice pay is required if either side leaves immediately."
+    },
+    {
+      "quote": "After confirmation, the Employee shall give ninety (90) days' written notice of resignation. The Company may terminate the employment by giving thirty (30) days' notice or salary in lieu of notice.",
+      "meaning": "After probation, you must give 90 days' notice to resign; the Company only needs to give 30 days' notice or pay you instead.",
+      "risk": "high",
+      "why_it_matters": "You are locked in much longer than the Company; it can exit quickly while you cannot.",
+      "ask_or_check": "Ask whether the 90-day notice can be waived or shortened by mutual agreement."
+    },
+    {
+      "quote": "The Company may terminate the employment immediately and without notice for misconduct, as determined by the Company.",
+      "meaning": "The Company can fire you instantly without notice if it decides you committed misconduct.",
+      "risk": "high",
+      "why_it_matters": "The Company alone decides what counts as misconduct, with no external review mentioned.",
+      "ask_or_check": "Ask for a definition of misconduct and whether there is an inquiry before termination."
+    },
+    {
+      "quote": "The Company may withhold the full and final settlement until the Employee completes the notice period and returns all Company property.",
+      "meaning": "The Company can delay your final salary and dues until you finish your notice period and return everything.",
+      "risk": "high",
+      "why_it_matters": "Your money can be held back, and the clause does not set a deadline for payment after you comply.",
+      "ask_or_check": "Ask within how many days the final settlement will be paid after you clear all dues."
+    },
+    {
+      "quote": "The Employee shall indemnify the Company against all losses, damages and costs arising from any breach of this Agreement by the Employee.",
+      "meaning": "If you break the agreement, you must pay the Company for all its losses, damages, and costs.",
+      "risk": "high",
+      "why_it_matters": "Your liability is unlimited and covers legal costs too.",
+      "ask_or_check": "Ask whether indemnity is capped and whether it covers claims made after you leave."
+    },
+    {
+      "quote": "This Agreement shall be governed by the laws of India. The courts at Bengaluru shall have exclusive jurisdiction.",
+      "meaning": "Any legal dispute will be handled under Indian law in Bengaluru courts only.",
+      "risk": "term",
+      "why_it_matters": "You must travel to Bengaluru for any court case related to this job.",
+      "ask_or_check": "Ask whether disputes can first go to mediation or arbitration."
+    }
+  ],
+  "legal_terms": [
+    {
+      "term": "liquidated damages",
+      "meaning": "A fixed amount you agree to pay if you break the contract, here Rs. 2,00,000 for leaving before two years."
+    },
+    {
+      "term": "sole discretion",
+      "meaning": "The Company can decide by itself, without needing your agreement or giving a reason."
+    },
+    {
+      "term": "indemnify",
+      "meaning": "To compensate the Company for losses, damages, or costs it suffers because of your actions."
+    },
+    {
+      "term": "exclusive jurisdiction",
+      "meaning": "Only the courts named here (Bengaluru) can hear legal disputes about this agreement."
+    }
+  ],
+  "missing_or_unusual": [
+    "No clause states how many days within which the Company must pay your final settlement after you leave.",
+    "No clause mentions Provident Fund, ESI, gratuity, or other statutory benefits.",
+    "No clause says how many days' salary in lieu of notice the Company must pay if it terminates you with 30 days' notice.",
+    "No clause protects your personal inventions or side projects unrelated to Company work.",
+    "No clause sets a maximum limit on the Company's liability to you."
+  ]
+}

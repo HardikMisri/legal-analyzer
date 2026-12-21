@@ -1,0 +1,30 @@
+{
+  "task": "T2",
+  "gate": "upload-e2e",
+  "kind": "command",
+  "attempt": "e11a0e80-94e8-41a9-bb82-f7debc67dc89",
+  "command": "npx playwright test tests/t2-upload.spec.ts",
+  "started_at": "2026-12-21T14:45:29.413Z",
+  "observed_at": "2026-12-21T14:46:26.067Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "\nRunning 22 tests using 6 workers\n\n  ✓   2 [desktop] › tests/t2-upload.spec.ts:58:1 › wrong type and too large are refused by the page and the server (571ms)\n  ✓   7 [desktop] › tests/t2-upload.spec.ts:75:1 › busy offers Try again, and the daily limit offers a sample (220ms)\n  ✓   8 [desktop] › tests/t2-upload.spec.ts:90:1 › visitors are told when the image service is down (87ms)\n  ✓   9 [desktop] › tests/t2-upload.spec.ts:98:1 › the sample shows sections in the approved order, with original wording hidden (178ms)\n  ✓  10 [desktop] › tests/t2-upload.spec.ts:108:1 › every page fits the screen and shows the disclaimers (152ms)\n  ✓  11 [desktop] › tests/t2-upload.spec.ts:119:1 › uploads go to a private bucket (608ms)\n  -  12 [mobile] › tests/t2-upload.spec.ts:21:5 › live › samples/legal-notice.pdf\n  -  13 [mobile] › tests/t2-upload.spec.ts:21:5 › live › tests/fixtures/vendor-msa.docx\n  -  14 [mobile] › tests/t2-upload.spec.ts:21:5 › live › tests/fixtures/legal-notice-scan.pdf\n  -  15 [mobile] › tests/t2-upload.spec.ts:21:5 › live › tests/fixtures/legal-notice-photo.jpg\n  -  16 [mobile] › tests/t2-upload.spec.ts:47:1 › a locked PDF is explained and deleted without using an AI request\n  ✓  17 [mobile] › tests/t2-upload.spec.ts:58:1 › wrong type and too large are refused by the page and the server (109ms)\n  ✓  18 [mobile] › tests/t2-upload.spec.ts:75:1 › busy offers Try again, and the daily limit offers a sample (245ms)\n  ✓  19 [mobile] › tests/t2-upload.spec.ts:90:1 › visitors are told when the image service is down (88ms)\n  ✓  20 [mobile] › tests/t2-upload.spec.ts:98:1 › the sample shows sections in the approved order, with original wording hidden (166ms)\n  ✓  21 [mobile] › tests/t2-upload.spec.ts:108:1 › every page fits the screen and shows the disclaimers (170ms)\n  ✓  22 [mobile] › tests/t2-upload.spec.ts:119:1 › uploads go to a private bucket (250ms)\n  ✓   4 [desktop] › tests/t2-upload.spec.ts:47:1 › a locked PDF is explained and deleted without using an AI request (5.3s)\ntests/fixtures/legal-notice-photo.jpg: image service down, visitor told\n  ✓   3 [desktop] › tests/t2-upload.spec.ts:21:5 › live › tests/fixtures/legal-notice-photo.jpg (7.3s)\ntests/fixtures/legal-notice-scan.pdf: image service down, visitor told\n  ✓   1 [desktop] › tests/t2-upload.spec.ts:21:5 › live › tests/fixtures/legal-notice-scan.pdf (8.6s)\nsamples/legal-notice.pdf: analysed\n  ✓   5 [desktop] › tests/t2-upload.spec.ts:21:5 › live › samples/legal-notice.pdf (35.7s)\ntests/fixtures/vendor-msa.docx: analysed\n  ✓   6 [desktop] › tests/t2-upload.spec.ts:21:5 › live › tests/fixtures/vendor-msa.docx (55.3s)\n\n  5 skipped\n  17 passed (56.2s)\n",
+  "stderr": "[WebServer] analysis failed: password PDF reader: PasswordException\n[WebServer] analysis failed: images-down\n[WebServer] analysis failed: images-down\n",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "735b0aca45d8a8d7f2b6bda81501a6c9a360ad78e7ed4739da6990b01a2388c6",
+  "before_hash": "735b0aca45d8a8d7f2b6bda81501a6c9a360ad78e7ed4739da6990b01a2388c6",
+  "config_hash": "b6acacfb4675e4ffd0ff655a69e7fa2528391a7c4c15e7ac44c9a70219e2d31d",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "6d89f3c6ef38dcb30fb47df562e66188860b024eb408c3de611aeb2a2b2f6c58"
+}

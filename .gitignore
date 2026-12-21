@@ -1,0 +1,14 @@
+node_modules/
+.env*
+!.env.example
+.next/
+samples/out/
+.genesis/local/
+.DS_Store
+.genesis-archive/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.genesis/dashboard.html
+.genesis/index/

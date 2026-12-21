@@ -1,0 +1,1017 @@
+{
+  "schema_version": 2,
+  "project": {
+    "name": "legal-analyzer",
+    "mode": "init",
+    "profile": "prototype",
+    "objective": "Responsive website where a person uploads a PDF, DOCX or phone photo of an unfamiliar document and gets a plain-language explanation in English or Hindi, with risky clauses colour-highlighted on the document.",
+    "constraints": [],
+    "non_goals": [],
+    "trust_boundary": "local repository",
+    "created_at": "2026-12-20T05:51:18.362Z",
+    "updated_at": "2026-12-21T14:46:32.622Z"
+  },
+  "policy": {
+    "ponytail": "full",
+    "autonomy": "human-in-the-loop",
+    "learned_rule_promotion": "human-required",
+    "cleanup": "propose-only",
+    "traces": {
+      "storage": "local",
+      "commit_raw": false,
+      "redact_secrets": true
+    }
+  },
+  "lifecycle": {
+    "phase": "build",
+    "status": "active",
+    "active_task": "T3",
+    "blocker": null,
+    "next_action": "Run the task pre-flight."
+  },
+  "commands": {},
+  "workflow": {
+    "type": "new-product",
+    "started_at": "2026-12-20T05:51:18.365Z",
+    "spec_check": {
+      "at": "2026-12-21T14:38:05.970Z",
+      "source_hash": "ce4b17d1e43921e2a0fc5ab74af1933afbe272bb85bea8a3e53a0d28a3d07186",
+      "requirements": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "FR-1",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "NFR-1",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4",
+        "NFR-5",
+        "NFR-6"
+      ]
+    },
+    "plan_check": {
+      "at": "2026-12-21T14:38:14.233Z",
+      "source_hash": "53ec280aa08c82505446fab8b4d4b9363d11981aeb06e36a3714759296c3f900"
+    },
+    "plan_approval": {
+      "human": "Hardik",
+      "reason": "Re-approved in chat 2026-12-21; plan unchanged after the PDF reader spec update",
+      "at": "2026-12-21T14:44:06.575Z",
+      "source_hash": "53ec280aa08c82505446fab8b4d4b9363d11981aeb06e36a3714759296c3f900"
+    }
+  },
+  "artifacts": [
+    {
+      "id": "SPEC-1",
+      "type": "specification",
+      "path": "SPEC.md",
+      "status": "approved",
+      "requirements": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "FR-1",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "NFR-1",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4",
+        "NFR-5",
+        "NFR-6"
+      ],
+      "source_hash": "ce4b17d1e43921e2a0fc5ab74af1933afbe272bb85bea8a3e53a0d28a3d07186",
+      "approval": {
+        "human": "Hardik",
+        "reason": "Approved in chat 2026-12-21: PDF text is read by our own server",
+        "at": "2026-12-21T14:38:06.045Z",
+        "source_hash": "ce4b17d1e43921e2a0fc5ab74af1933afbe272bb85bea8a3e53a0d28a3d07186"
+      }
+    }
+  ],
+  "assumptions": [],
+  "invariants": [],
+  "decisions": [
+    {
+      "id": "DECISION-62f6d511",
+      "title": "D1 Website first",
+      "text": "Responsive website first; React Native + Expo apps later, reusing the same backend.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.489Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-220f3920",
+      "title": "D2 Languages",
+      "text": "English and Hindi only.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.542Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-e6c92bf9",
+      "title": "D3 Guest mode",
+      "text": "Guests allowed; sign-in required to download or share a report or open the consult/subscription screen.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.595Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-dab71226",
+      "title": "D5 Result layout",
+      "text": "Results in a bottom sheet over the document on phone; side panel on desktop.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.647Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-656dafe8",
+      "title": "D6 Follow-ups",
+      "text": "Up to 3 follow-up questions per document; 4th shows demo subscription/consult screen; no real payments or lawyers.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.703Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-e97de027",
+      "title": "D7 Signature",
+      "text": "No why-sign explanation; drawn signature stamped onto PDF is stretch only, not legal e-sign.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.757Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-822e8f94",
+      "title": "D8 Samples",
+      "text": "Four samples: employment contract, vendor MSA, legal/regulatory notice, loan agreement.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.809Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-ffe44654",
+      "title": "D9 Style",
+      "text": "Calm, neutral, professional corporate utility look; no brand colours; no AI-slop visuals.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.861Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-05e9f9e5",
+      "title": "D10 React Bits",
+      "text": "2-3 React Bits pieces on landing page only; analysis screens stay plain and fast.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.914Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-63c5c05c",
+      "title": "D11 Gated stages",
+      "text": "Work tracked in genesis; nothing built before Hardik approves spec, plan and a preview of each stage.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:18.964Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-45c68185",
+      "title": "D12 Repo",
+      "text": "Public GitHub repo.",
+      "status": "accepted",
+      "source": "Hardik SPEC.md v1 decisions log",
+      "recorded_at": "2026-12-20T05:51:19.016Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-c4ca5200",
+      "title": "Guest retention 3 days",
+      "text": "Guest documents are deleted 3 days after upload; signed-in documents 7 days.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-18",
+      "recorded_at": "2026-12-20T05:51:19.069Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-54826ecb",
+      "title": "Follow-ups per document",
+      "text": "3 follow-up questions per document, not pooled: 5 documents give 15 questions, 3 each.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-18",
+      "recorded_at": "2026-12-20T05:51:19.122Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-e76be9e6",
+      "title": "App name",
+      "text": "App is called Legal Analyzer for now; final name decided later.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-18",
+      "recorded_at": "2026-12-20T05:51:19.174Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-f2ff17f2",
+      "title": "Share sends PDF",
+      "text": "Share sends the report PDF via the Web Share API share sheet; desktop falls back to download; no public share link or report page.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-18",
+      "recorded_at": "2026-12-20T05:51:19.225Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-112b8e1b",
+      "title": "D4 Retention (amended)",
+      "text": "Signed-in documents kept 7 days, guest documents 3 days, then auto-deleted; after analysis user picks Delete now or Keep.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-18",
+      "recorded_at": "2026-12-20T05:51:19.278Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-a4fff16d",
+      "title": "AI model: Nemotron main, Gemini alternative",
+      "text": "Main model nvidia/nemotron-3.5-super-vl:free via OpenRouter; gemini-3.8-flash is the alternative via AI_PROVIDER=gemini, no automatic switch.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-20",
+      "recorded_at": "2026-12-20T05:51:19.331Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-ae8d7fd0",
+      "title": "Free models only",
+      "text": "No paid model or paid PDF reader. Requests set max_price 0 and the free cloudflare-ai PDF engine.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-20",
+      "recorded_at": "2026-12-20T05:55:39.586Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-ed72e073",
+      "title": "T2 screens",
+      "text": "Upload: explanation beside the upload box (stacked on phones). Waiting screen says the document is in progress and takes 2 to 3 minutes. Language switch waits for T5. Plain and neutral, nothing over-designed.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-20",
+      "recorded_at": "2026-12-20T06:09:15.011Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-5f4c4bb5",
+      "title": "T2 design v3",
+      "text": "design/t2.html is the reference. Side by side on desktop, stacked on phones; the upload box turns into the waiting or error message in place. Waiting says 'Working on <file name>'. Results order: summary, high-risk clauses, what it asks of you, other clauses, missing or unusual, legal terms, document details. Original wording hidden behind a visible button. Six specific errors. Footer with copyright, not legal advice and privacy. Scales icon. Keep Try a sample. 'Which side are you?' is not in v1 unless Hardik adds it after T3.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-21",
+      "recorded_at": "2026-12-21T14:03:22.741Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-7def55c4",
+      "title": "Gemini only on request",
+      "text": "Gemini must not be run or tested unless Hardik explicitly asks. When Nemotron's image service is down, visitors are told so.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-21",
+      "recorded_at": "2026-12-21T14:26:14.733Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-1926d5ce",
+      "title": "PDF text read by our own server",
+      "text": "unpdf reads PDF text on our server and the text goes to the model. Replaces OpenRouter's cloudflare-ai reader after uploads failed as unreadable. Other document types (resume, letter, invoice) are explained without invented clauses.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-21",
+      "recorded_at": "2026-12-21T14:38:06.131Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-484d462f",
+      "title": "T2 accepted without image reading or deployment",
+      "text": "T2 is complete when PDF and DOCX work and visitors are told when the image service is down. Reading photos and scans on Nemotron is unproven until NVIDIA's image service returns. Vercel deployment and the live-URL half of AC-2 move to a later stage.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-21",
+      "recorded_at": "2026-12-21T14:45:27.500Z",
+      "paths": [],
+      "tags": []
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "KNOWLEDGE-4e4cce2c",
+      "title": "OpenRouter PDF engine default is paid",
+      "text": "Without an explicit engine OpenRouter parses PDFs with paid mistral-ocr. Always set cloudflare-ai, which is free and returns markdown.",
+      "source": "https://openrouter.ai/docs/features/multimodal/pdfs",
+      "tags": [],
+      "recorded_at": "2026-12-20T05:51:19.384Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-0ffa7280",
+      "title": "Nemotron speed",
+      "text": "Nemotron free took 70-175 s per document with 5 parallel requests on 2026-12-20, Hindi slowest. The site needs a background job or long function limit plus a progress state.",
+      "source": "T1 gate run 2026-12-20",
+      "tags": [],
+      "recorded_at": "2026-12-20T06:04:21.618Z",
+      "paths": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "SPEC-1",
+      "outcome": "Produce an approved, implementation-ready product specification",
+      "state": "done",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "SPEC.md"
+      ],
+      "dependencies": [],
+      "requirements": [],
+      "gates": [
+        {
+          "id": "independent-review",
+          "command": "",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "human": "Hardik",
+            "reason": "Approved in chat 2026-12-21: PDF text is read by our own server",
+            "source_hash": "3f778ef972025b43c6a26a3bb79b63476b7c842a4b1ebb1e4db55141ab076a98",
+            "observed_at": "2026-12-21T14:38:06.045Z"
+          },
+          "kind": "review"
+        }
+      ],
+      "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-20T05:51:18.365Z",
+      "updated_at": "2026-12-21T14:38:06.045Z"
+    },
+    {
+      "id": "T1",
+      "outcome": "Analysis engine: each of the 4 samples goes to Nemotron (Gemini as alternative) and returns FR-3 JSON with exact quotes; demands on the reader are listed and one-sided liability caps are high risk",
+      "state": "done",
+      "risk": "low",
+      "owner": null,
+      "scope": [
+        "lib/analysis",
+        "samples",
+        "scripts",
+        "tests/t1-analysis.test.ts",
+        "package.json",
+        "package-lock.json",
+        ".gitignore",
+        ".env.example"
+      ],
+      "dependencies": [],
+      "requirements": [
+        "FR-3",
+        "AC-1"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "samples-valid",
+          "kind": "command",
+          "command": "node --test tests/t1-analysis.test.ts",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T1-samples-valid-772f6c9f-b095-44b2-84af-6c6b2dae3a8a.json",
+            "hash": "1ab820a1a3a28488c515194c4a7474b18bf422380f3d71f3df184236805ead64",
+            "source_hash": "420fbf76afc685fb0e9401ad4396b7e8645caec145176e2f6bb0854772e02e15",
+            "config_hash": "e532569a653d3764f8d35fc85302bd6cf6b0392669e9ce01c01f1b3e416e6768",
+            "observed_at": "2026-12-20T06:04:14.236Z"
+          }
+        }
+      ],
+      "next_action": "Fix the prompt weak spots, extend the test, rerun the gate with --timeout 540000",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-20T06:00:16.428Z",
+      "updated_at": "2026-12-20T06:04:21.540Z",
+      "base_manifest": {
+        ".env.example": "380e700324460abcb103d3ff3d8075a0ab5e2a7a37a8e10c2f464bb02676a58a",
+        ".gitignore": "a901e40114fcf33cc1a2029acd4a953298be93881482b620c100b32307fecf4b",
+        "SPEC.md": "3064579ecd70cba63d41c2e345bd9980aa503b48b9309dac6af6439253fad0c5",
+        "lib/analysis/analyze.ts": "76dba0b056a1d834e0be033d4e5bc7b1388df2e8ee876c06748607b623dc826c",
+        "lib/analysis/schema.ts": "551d486e6608858eb4692f534a810f9865724758a1698f1665e7d08c6ab35427",
+        "package-lock.json": "708cb1b585361e7dbbac0c76eacd4c08dbdce6531a73e01c7728dc95f94f1cff",
+        "package.json": "660569c45dd16526417c1a17ed84c3b14d35071f5345fed499d6f758e5003ca3",
+        "samples/employment-contract.pdf": "ccdeed03454c3f4bf8536b90d97dcc3ca7f3dd8428947779381e23aeaa1073a6",
+        "samples/employment-contract.txt": "6c14a3bb96980aaa59212738f7250cc6538235d216079ab95b1f0f82073da812",
+        "samples/legal-notice.pdf": "f85413b2c81da9f35b69c3250379dbc3cf932f4be24ac020ba60f11fd54c8817",
+        "samples/legal-notice.txt": "b61d65ca2cf57603a8ef5b518cd378a0bc1465132c118729b426682040d4f42b",
+        "samples/loan-agreement.pdf": "58369f29e513cbf7285aea04967769a75ba318bd11a9ec7942dd75449ccde874",
+        "samples/loan-agreement.txt": "eb77ed98411f5dccb29abc237ef91754ae0dc90b7707912026c3094866ef855f",
+        "samples/vendor-msa.pdf": "964e42ab141fd5a280d4c7ed6de826325831487796118df0ece624e2ecef7011",
+        "samples/vendor-msa.txt": "e94e6cc05a742c52aa473a1ef691341f7d0cfc8ac33dc8c70001762d704ada79",
+        "scripts/analyze.ts": "d1fcf47110bf90af7418351ba52f37c630c739e9b88c76824cbde66b16593c8e",
+        "scripts/env.ts": "1f75c9e7ed62a7bd412bcdbea9d4e9abdb9cc5942c70ab08cb72411fa92d6da9",
+        "tests/t1-analysis.test.ts": "6daa78ffbfca0e2e6bcbaecc35853deebedc48b22d7e33a97d9740311d88265a"
+      }
+    },
+    {
+      "id": "T2",
+      "outcome": "Next.js site: upload PDF/DOCX/JPG/PNG up to 50 MB straight to Supabase Storage, result as a simple list, demo banner, Not legal advice note and privacy notice; deployed to Vercel",
+      "state": "done",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "T1"
+      ],
+      "requirements": [
+        "FR-1",
+        "FR-12",
+        "NFR-1",
+        "AC-2"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "build",
+          "kind": "command",
+          "command": "npm run build",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T2-build-82151a0f-2a10-4463-819d-d8ee6f462693.json",
+            "hash": "c5b5dac453e13a182403d1dbf8d88a7a3358a97df30d3d1c1f85a6bc780f61b2",
+            "source_hash": "735b0aca45d8a8d7f2b6bda81501a6c9a360ad78e7ed4739da6990b01a2388c6",
+            "config_hash": "b6acacfb4675e4ffd0ff655a69e7fa2528391a7c4c15e7ac44c9a70219e2d31d",
+            "observed_at": "2026-12-21T14:45:29.317Z"
+          }
+        },
+        {
+          "id": "upload-e2e",
+          "kind": "command",
+          "command": "npx playwright test tests/t2-upload.spec.ts",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T2-upload-e2e-e11a0e80-94e8-41a9-bb82-f7debc67dc89.json",
+            "hash": "6d89f3c6ef38dcb30fb47df562e66188860b024eb408c3de611aeb2a2b2f6c58",
+            "source_hash": "735b0aca45d8a8d7f2b6bda81501a6c9a360ad78e7ed4739da6990b01a2388c6",
+            "config_hash": "b6acacfb4675e4ffd0ff655a69e7fa2528391a7c4c15e7ac44c9a70219e2d31d",
+            "observed_at": "2026-12-21T14:46:26.067Z"
+          }
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [
+        "Not deployed; live-URL half of AC-2 deferred by Hardik. Photos and scans unproven on Nemotron while NVIDIA's image service is down."
+      ],
+      "created_at": "2026-12-20T06:00:16.491Z",
+      "updated_at": "2026-12-21T14:46:32.510Z",
+      "base_manifest": {
+        ".env.example": "380e700324460abcb103d3ff3d8075a0ab5e2a7a37a8e10c2f464bb02676a58a",
+        ".gitignore": "a901e40114fcf33cc1a2029acd4a953298be93881482b620c100b32307fecf4b",
+        "SPEC.md": "3064579ecd70cba63d41c2e345bd9980aa503b48b9309dac6af6439253fad0c5",
+        "lib/analysis/analyze.ts": "af4584e10a31e783f352cb27f484a9ec8f8f9c4b863eb6a0f04a74c4ca899a3e",
+        "lib/analysis/schema.ts": "0dd54e9fe53ab42197417bd045f6cfccc0cc7ba57e143c9eeb7e6c910ce40b01",
+        "package-lock.json": "708cb1b585361e7dbbac0c76eacd4c08dbdce6531a73e01c7728dc95f94f1cff",
+        "package.json": "660569c45dd16526417c1a17ed84c3b14d35071f5345fed499d6f758e5003ca3",
+        "samples/employment-contract.pdf": "ccdeed03454c3f4bf8536b90d97dcc3ca7f3dd8428947779381e23aeaa1073a6",
+        "samples/employment-contract.txt": "6c14a3bb96980aaa59212738f7250cc6538235d216079ab95b1f0f82073da812",
+        "samples/legal-notice.pdf": "f85413b2c81da9f35b69c3250379dbc3cf932f4be24ac020ba60f11fd54c8817",
+        "samples/legal-notice.txt": "b61d65ca2cf57603a8ef5b518cd378a0bc1465132c118729b426682040d4f42b",
+        "samples/loan-agreement.pdf": "58369f29e513cbf7285aea04967769a75ba318bd11a9ec7942dd75449ccde874",
+        "samples/loan-agreement.txt": "eb77ed98411f5dccb29abc237ef91754ae0dc90b7707912026c3094866ef855f",
+        "samples/vendor-msa.pdf": "964e42ab141fd5a280d4c7ed6de826325831487796118df0ece624e2ecef7011",
+        "samples/vendor-msa.txt": "e94e6cc05a742c52aa473a1ef691341f7d0cfc8ac33dc8c70001762d704ada79",
+        "scripts/analyze.ts": "d1fcf47110bf90af7418351ba52f37c630c739e9b88c76824cbde66b16593c8e",
+        "scripts/env.ts": "1f75c9e7ed62a7bd412bcdbea9d4e9abdb9cc5942c70ab08cb72411fa92d6da9",
+        "tests/t1-analysis.test.ts": "c87f7669ad3e0ab3ebb4cb27295249938c22fef5a0672a0ac94557a48d32215f"
+      }
+    },
+    {
+      "id": "T3",
+      "outcome": "Document view with risk-coloured highlights and bottom sheet (side panel on desktop); tapping a highlight scrolls to its explanation",
+      "state": "active",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "T2"
+      ],
+      "requirements": [
+        "FR-4",
+        "FR-5",
+        "NFR-2",
+        "NFR-3",
+        "AC-3"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "build",
+          "kind": "command",
+          "command": "npm run build",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "tap-to-jump",
+          "kind": "command",
+          "command": "npx playwright test tests/t3-highlights.spec.ts",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-20T06:00:16.556Z",
+      "updated_at": "2026-12-20T06:00:16.556Z",
+      "base_manifest": {
+        ".claude/launch.json": "a478b971d363b9ae379671a5003afbab06e31693e856f66df6b88f5403019e58",
+        ".env.example": "0efa917063fda5c6853e6ef40193b47141352cceaede938146745159f31ea504",
+        ".gitignore": "b479f249d9158580b4d15fb475668ab1adc78842c476f635078ff7d090a8e7e7",
+        "SPEC.md": "8ee46891a47e9bb6187fabf60b677163d6de9919e2ade01daa79fe9fc795c782",
+        "app/api/analyze/route.ts": "1b70c00ea59fa878f4b755b3f14104548888b330a8da7e44f9a33ce72012c748",
+        "app/api/upload/route.ts": "d3561efcfcf78886e46a8362b71832741a027a3ab781128cdfab3350b4d1b703",
+        "app/globals.css": "03874184cdb32a998f483e4f1ec2c242efcbc3aeeafa66cb5a1794b4d1730e04",
+        "app/layout.tsx": "ce383b6b4ace1f35040d766b6fd74e1742d1cfb9bd986ce4449769511ee6e775",
+        "app/page.tsx": "f2c9e66cc57054f06fbd91e0f2cdc85e53da9398ac718b9c02d9cb877beeb6c5",
+        "app/privacy/page.tsx": "f1c6f23c6b541ed3a12944deaa3ce50c8ef72da8be6627d22f6a5d6e186c52da",
+        "app/sample/page.tsx": "6538df91d01a97e84910eb9a1f56e19c38dc60d743d9e8cedd51d6a2800b7ef6",
+        "components/analyzer.tsx": "fc7ccde1caf99cad34b99db31db56542c408687b868aa4944f35772936f47f37",
+        "components/icons.tsx": "d275c1e1a21406da03f8885060ae8e8ccd75f5a7082ba5ef493fd0956d89e1e1",
+        "components/results.tsx": "da981d736af23c7f8f7b84bffe3d5f0a23c2939eead9f84fdbebb9bb708984d5",
+        "design/t2.html": "18add66d7c46fcaf787e9133d7f09b8f95f510c4e0e5b2d9783e3c6f751a2e23",
+        "lib/analysis/analyze.ts": "ba390a9793c2e72bb88590219b1993590234e00ec707b5bcf49ebb829b67d0d0",
+        "lib/analysis/read.ts": "0940222e165ba65d7bb196dd71b0dddd5308683684ce98168125eab12e939bf6",
+        "lib/analysis/schema.ts": "7b687839bcf58941768e6fbf891fbbbd1e535409ace144c0e18178d7ae99c996",
+        "lib/files.ts": "d7d46a120d813697ecab26f96320481d07adcb5a94420d62c111411949a91b39",
+        "lib/problems.ts": "9d991004ec82243ecbe19633b2edf8ead02fbf4041cc868f7c9636e7bea68e25",
+        "lib/storage.ts": "2b9cb092af04c4f23de06e4427c5fc23cf5900eed49c8548e63aa37937eed234",
+        "next.config.ts": "f39fe137fd41ce3a37f4b6f76f26c39da48e29aff6c6526e7bcb3bbcbd72b5ed",
+        "package-lock.json": "8b526effe40a1086a5d4e7b38fd4aba5843dfb7b0d72be57ca928a03fe10c397",
+        "package.json": "719415745f68f6ffc5b5f16c8db19b6c3370e02ffd1d7ee01572f5923d58ecf3",
+        "playwright.config.ts": "f663e553d665f261235b977dbf27c0d4cc1c2ab2675338ed0cc7a4e95cc48efa",
+        "samples/employment-contract.pdf": "ccdeed03454c3f4bf8536b90d97dcc3ca7f3dd8428947779381e23aeaa1073a6",
+        "samples/employment-contract.result.json": "b8efac348ed54d069ba3e63b0300da4143929e3ba55496c2607fb90f8e0ce514",
+        "samples/employment-contract.txt": "6c14a3bb96980aaa59212738f7250cc6538235d216079ab95b1f0f82073da812",
+        "samples/legal-notice.pdf": "f85413b2c81da9f35b69c3250379dbc3cf932f4be24ac020ba60f11fd54c8817",
+        "samples/legal-notice.txt": "b61d65ca2cf57603a8ef5b518cd378a0bc1465132c118729b426682040d4f42b",
+        "samples/loan-agreement.pdf": "58369f29e513cbf7285aea04967769a75ba318bd11a9ec7942dd75449ccde874",
+        "samples/loan-agreement.txt": "eb77ed98411f5dccb29abc237ef91754ae0dc90b7707912026c3094866ef855f",
+        "samples/vendor-msa.pdf": "964e42ab141fd5a280d4c7ed6de826325831487796118df0ece624e2ecef7011",
+        "samples/vendor-msa.txt": "e94e6cc05a742c52aa473a1ef691341f7d0cfc8ac33dc8c70001762d704ada79",
+        "scripts/analyze.ts": "8ae8040e67f76bff5a816581744fd74d11a5d1b770511247f7c4a2eadec690ef",
+        "scripts/env.ts": "1f75c9e7ed62a7bd412bcdbea9d4e9abdb9cc5942c70ab08cb72411fa92d6da9",
+        "scripts/setup-storage.ts": "5fc714c6ea6767ffdb308cdfeb44f36b42f9e628d19aeba9c17d22dc5a7d66be",
+        "tests/fixtures/legal-notice-photo.jpg": "205457f623b77fe87569ba0e1e85fe8fbf2add54b70cdd59a7d69dbd8a62491d",
+        "tests/fixtures/legal-notice-scan.pdf": "c344e5656dfb45b0c3107b5848e99dca1410b0b9ed50751783efa91728d19e20",
+        "tests/fixtures/locked.pdf": "f9b3b24c821b0a3e30f95aaeecd6aa9dd7a29d3aadbf19be819781e8ffd8b6e6",
+        "tests/fixtures/vendor-msa.docx": "b8dcca9ec627c8e752def0a05a34befa64f71a0cf1c9544cb3cd4fc1218e4e96",
+        "tests/t1-analysis.test.ts": "9de6397dd1d3f64d058318b2deb285e3e4e7e27581dc57fbdc86546d942c5495",
+        "tests/t2-upload.spec.ts": "ea0756f7bce0392bc67b7f8e2fb429ccd70cccd8a87c1bbc59e772efc237e62d",
+        "tsconfig.json": "e97d893742275c6e24b448607d4f79e3bcce47fd075d3fb64bd349b965c94110"
+      }
+    },
+    {
+      "id": "T4",
+      "outcome": "Guest mode, Google/magic-link sign-in, saved documents with row-level security, Delete now, auto-delete after 7 days (signed in) or 3 days (guest)",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "T3"
+      ],
+      "requirements": [
+        "FR-7",
+        "FR-9",
+        "FR-10",
+        "NFR-4",
+        "AC-4"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [
+        {
+          "id": "expired",
+          "actor": "guest or signed-in user",
+          "scope": "own documents",
+          "environment": "test",
+          "duration": "past 3 or 7 days",
+          "observable": "expired document cannot be opened",
+          "gate": "expiry"
+        },
+        {
+          "id": "other-user",
+          "actor": "another user",
+          "scope": "documents they do not own",
+          "environment": "test",
+          "duration": "one request",
+          "observable": "no document, analysis or question is returned",
+          "gate": "isolation"
+        }
+      ],
+      "gates": [
+        {
+          "id": "build",
+          "kind": "command",
+          "command": "npm run build",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "expiry",
+          "kind": "command",
+          "command": "node --test tests/t4-expiry.test.ts",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "isolation",
+          "kind": "command",
+          "command": "node --test tests/t4-isolation.test.ts",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-20T06:00:16.619Z",
+      "updated_at": "2026-12-20T06:00:16.620Z"
+    },
+    {
+      "id": "T5",
+      "outcome": "English and Hindi screens and analysis, with a language switch on every screen",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "T4"
+      ],
+      "requirements": [
+        "FR-2",
+        "AC-5"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "build",
+          "kind": "command",
+          "command": "npm run build",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "keys-match",
+          "kind": "command",
+          "command": "node --test tests/t5-i18n.test.ts",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "switch-e2e",
+          "kind": "command",
+          "command": "npx playwright test tests/t5-language.spec.ts",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-20T06:00:16.682Z",
+      "updated_at": "2026-12-20T06:00:16.683Z"
+    },
+    {
+      "id": "T6",
+      "outcome": "Ask tab with 3 follow-up questions per document; the 4th shows the demo subscription/consult screen",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "T5"
+      ],
+      "requirements": [
+        "FR-6",
+        "AC-6"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "build",
+          "kind": "command",
+          "command": "npm run build",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "limit-e2e",
+          "kind": "command",
+          "command": "npx playwright test tests/t6-questions.spec.ts",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-20T06:00:16.746Z",
+      "updated_at": "2026-12-20T06:00:16.747Z"
+    },
+    {
+      "id": "T7",
+      "outcome": "Report PDF download and Share via device share sheet for signed-in users; guests are asked to sign in",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "T6"
+      ],
+      "requirements": [
+        "FR-8",
+        "FR-11",
+        "AC-7"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "build",
+          "kind": "command",
+          "command": "npm run build",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "gated-e2e",
+          "kind": "command",
+          "command": "npx playwright test tests/t7-report.spec.ts",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-20T06:00:16.810Z",
+      "updated_at": "2026-12-20T06:00:16.810Z"
+    },
+    {
+      "id": "T8",
+      "outcome": "Polish: phone layout, landing page with 2-3 React Bits pieces, loading and error states, README with screenshots",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "T7"
+      ],
+      "requirements": [
+        "NFR-2",
+        "NFR-5",
+        "NFR-6",
+        "AC-8"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "build",
+          "kind": "command",
+          "command": "npm run build",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "devices-e2e",
+          "kind": "command",
+          "command": "npx playwright test --project=mobile --project=desktop",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-20T06:00:16.874Z",
+      "updated_at": "2026-12-20T06:00:16.875Z"
+    }
+  ],
+  "learning_proposals": [],
+  "cleanup_proposals": [],
+  "controls": [
+    {
+      "id": "e49c8480-4ecb-4082-94e2-a25e76e0b2f1",
+      "at": "2026-12-21T14:44:06.792Z",
+      "action": "resume",
+      "task": "T2",
+      "human": null,
+      "reason": null,
+      "revision": null
+    }
+  ],
+  "attempts": [
+    {
+      "id": "772f6c9f-b095-44b2-84af-6c6b2dae3a8a",
+      "task": "T1",
+      "kind": "gate",
+      "command": "node --test tests/t1-analysis.test.ts",
+      "timeout": 540000,
+      "authorization": null,
+      "pid": 4151,
+      "child_pid": 4174,
+      "started_at": "2026-12-20T06:01:20.178Z",
+      "status": "passed",
+      "before_hash": "420fbf76afc685fb0e9401ad4396b7e8645caec145176e2f6bb0854772e02e15",
+      "config_hash": "e532569a653d3764f8d35fc85302bd6cf6b0392669e9ce01c01f1b3e416e6768",
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-20T06:04:14.236Z"
+    },
+    {
+      "id": "82151a0f-2a10-4463-819d-d8ee6f462693",
+      "task": "T2",
+      "kind": "gate",
+      "command": "npm run build",
+      "timeout": 540000,
+      "authorization": null,
+      "pid": 18061,
+      "child_pid": 18087,
+      "started_at": "2026-12-21T14:45:27.968Z",
+      "status": "passed",
+      "before_hash": "735b0aca45d8a8d7f2b6bda81501a6c9a360ad78e7ed4739da6990b01a2388c6",
+      "config_hash": "b6acacfb4675e4ffd0ff655a69e7fa2528391a7c4c15e7ac44c9a70219e2d31d",
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-21T14:45:29.317Z"
+    },
+    {
+      "id": "e11a0e80-94e8-41a9-bb82-f7debc67dc89",
+      "task": "T2",
+      "kind": "gate",
+      "command": "npx playwright test tests/t2-upload.spec.ts",
+      "timeout": 540000,
+      "authorization": null,
+      "pid": 18061,
+      "child_pid": 18228,
+      "started_at": "2026-12-21T14:45:29.413Z",
+      "status": "passed",
+      "before_hash": "735b0aca45d8a8d7f2b6bda81501a6c9a360ad78e7ed4739da6990b01a2388c6",
+      "config_hash": "b6acacfb4675e4ffd0ff655a69e7fa2528391a7c4c15e7ac44c9a70219e2d31d",
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-21T14:46:26.067Z"
+    }
+  ],
+  "authorizations": [],
+  "experiments": [],
+  "incidents": [],
+  "discovery": null,
+  "checkpoint": {
+    "at": "2026-12-21T14:46:32.606Z",
+    "revision": {
+      "commit": null,
+      "dirty": null,
+      "source_hash": "735b0aca45d8a8d7f2b6bda81501a6c9a360ad78e7ed4739da6990b01a2388c6"
+    },
+    "active_task": "T3",
+    "next_action": "Run the task pre-flight."
+  },
+  "legacy": null
+}

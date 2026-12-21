@@ -1,0 +1,30 @@
+{
+  "task": "T1",
+  "gate": "samples-valid",
+  "kind": "command",
+  "attempt": "772f6c9f-b095-44b2-84af-6c6b2dae3a8a",
+  "command": "node --test tests/t1-analysis.test.ts",
+  "started_at": "2026-12-20T06:01:20.178Z",
+  "observed_at": "2026-12-20T06:04:14.236Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "▶ samples\n  ✔ employment-contract (134774.188667ms)\n  ✔ loan-agreement (157819.855583ms)\n  ✔ vendor-msa (116997.398042ms)\n  ✔ legal-notice (70357.839417ms)\n  ✔ legal-notice in Hindi (173840.550208ms)\n✔ samples (173851.521ms)\nℹ tests 5\nℹ suites 1\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 173950.831208\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "420fbf76afc685fb0e9401ad4396b7e8645caec145176e2f6bb0854772e02e15",
+  "before_hash": "420fbf76afc685fb0e9401ad4396b7e8645caec145176e2f6bb0854772e02e15",
+  "config_hash": "e532569a653d3764f8d35fc85302bd6cf6b0392669e9ce01c01f1b3e416e6768",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "1ab820a1a3a28488c515194c4a7474b18bf422380f3d71f3df184236805ead64"
+}
