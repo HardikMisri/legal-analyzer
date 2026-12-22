@@ -4,11 +4,11 @@
 
 - objective: Responsive website where a person uploads a PDF, DOCX or phone photo of an unfamiliar document and gets a plain-language explanation in English or Hindi, with risky clauses colour-highlighted on the document.
 - phase/status: build/active
-- active task: T3 — Document view with risk-coloured highlights and bottom sheet (side panel on desktop); tapping a highlight scrolls to its explanation
+- active task: T4 — Guest mode, Google/magic-link sign-in, saved documents with row-level security, Delete now, auto-delete after 7 days (signed in) or 3 days (guest)
 - blocker: none
 - next action: Run the task pre-flight.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
-- gates: build:pending, tap-to-jump:pending
+- gates: build:pending, expiry:pending, isolation:pending, independent-review:pending
 - recent failures: none
 
 ## Resume
@@ -19,10 +19,10 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: b0a306dbfed77fbffb50b35b8bcde5c8df596c2dd1ee21e48451b3865aad0825. Use --since only after receiving that full packet; kickoff is not the packet.
-- DECISION-dab71226: D5 Result layout
-- DECISION-5f4c4bb5: T2 design v3
-- DECISION-ed72e073: T2 screens
+Context fingerprint: f8ff6ba5eab0c0caaaf892c561c67eed2b4c8ce939ea61fb8f27fcc912b5f82e. Use --since only after receiving that full packet; kickoff is not the packet.
+- DECISION-112b8e1b: D4 Retention (amended)
+- DECISION-c4ca5200: Guest retention 3 days
+- DECISION-e6c92bf9: D3 Guest mode
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Keep going on authorized work: stop only for a Genesis gate, an unauthorized irreversible or outward action, or a real blocker. Look before asking the human for a fact. A build task ends at an opened pull request unless pushing is restricted.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

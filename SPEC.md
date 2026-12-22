@@ -1,6 +1,6 @@
 # Product specification — Legal Analyzer (v1)
 
-> Owner: Hardik. Status: draft, awaiting Hardik's approval through Genesis. Last updated: 2026-12-21.
+> Owner: Hardik. Status: draft, awaiting Hardik's approval through Genesis. Last updated: 2026-12-22.
 
 ## Problem
 
@@ -43,7 +43,7 @@ Users reach the site from phone and desktop browsers. Guests can analyse; signed
 ## Constraints
 
 - Budget ₹0; free tiers only: Vercel, Supabase (500 MB DB, 1 GB storage, 50 MB per file, pauses after 7 idle days), OpenRouter free models (50 requests a day, 20 a minute), Gemini Flash free tier.
-- Stack: Next.js (TypeScript), shadcn/ui, React Bits via shadcn registry, Supabase Auth/DB/Storage + pg_cron, the AI models below, react-pdf-highlighter-extended, Vaul (shadcn Drawer), next-intl, @react-pdf/renderer.
+- Stack: Next.js (TypeScript), shadcn/ui, React Bits via shadcn registry, Supabase Auth/DB/Storage + pg_cron, the AI models below, PDF.js (`pdfjs-dist`) with our own highlight layer, our own bottom sheet (no drawer library), next-intl, @react-pdf/renderer.
 - AI model, main: NVIDIA Nemotron 3.5 Super VL, model ID `nvidia/nemotron-3.5-super-vl:free`, through OpenRouter. Our own server reads the text in PDF and DOCX files and sends that text to the model; no outside PDF reader is used. Photos and scanned PDFs (up to 20 pages) are sent as images. Free only: every request sets a maximum price of 0, so OpenRouter refuses instead of charging.
 - AI model, alternative: Gemini Flash, model ID `gemini-3.8-flash`, via @google/genai. Selected by setting `AI_PROVIDER=gemini`; there is no automatic switch, so a document never goes to a second provider unnoticed. Sarvam AI only if Hindi quality is poor on both.
 - Free-tier inputs may be stored or used for training by the AI providers: demo documents only.

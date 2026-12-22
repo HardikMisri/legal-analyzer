@@ -27,14 +27,14 @@ test.describe("live", () => {
       await expect(page.getByRole("status")).toContainText(`Working on ${file.split("/").pop()}`);
       const { path } = await (await upload).json();
 
-      await expect(page.getByRole("heading", { name: "Summary" }).or(page.getByRole("alert").locator("h2"))).toBeVisible({ timeout: 300_000 });
+      await expect(page.getByRole("tab", { name: "Summary" }).or(page.getByRole("alert").locator("h2"))).toBeVisible({ timeout: 300_000 });
       // Hardik, 2026-12-21: while NVIDIA's image service is down, telling the visitor so is the accepted result.
       const down = image && (await page.getByRole("heading", { name: "The image service is down" }).isVisible());
       if (down) test.info().annotations.push({ type: "not read", description: "image service down" });
       else {
         await expect(page.getByRole("alert").locator("h2")).toHaveCount(0);
         await expect(page.getByText("This is not legal advice")).toBeVisible();
-        await expect(page.getByRole("main")).toContainText(expected);
+        await expect(page.locator(".panel")).toContainText(expected);
       }
       console.log(`${file}: ${down ? "image service down, visitor told" : "analysed"}`);
 
@@ -95,21 +95,19 @@ test("visitors are told when the image service is down", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Choose another file" })).toBeVisible();
 });
 
-test("the sample shows sections in the approved order, with original wording hidden", async ({ page }) => {
+test("the sample shows sections in the approved order", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Try a sample" }).click();
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Summary", "High-risk clauses", "What it asks of you", "Other clauses", "Missing or unusual", "Legal terms", "Document details"]);
-  const quote = page.locator("blockquote").first();
-  await expect(quote).toBeHidden();
-  await page.getByText("Show original wording").first().click();
-  await expect(quote).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Summary", "High-risk clauses", "What it asks of you", "Missing or unusual", "Legal terms", "Document details"]);
+  await page.getByRole("tab", { name: "Clauses" }).click();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["High-risk clauses", "Other clauses"]);
 });
 
 test("every page fits the screen and shows the disclaimers", async ({ page, isMobile }) => {
   for (const path of ["/", "/sample", "/privacy"]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
-    await expect(page.getByRole("contentinfo")).toContainText("Not legal advice");
+    await expect(page.getByText(/not legal advice/i).first()).toBeVisible();
   }
   await page.goto("/");
   await expect(page.getByText("Use sample or non-sensitive documents only")).toBeVisible();

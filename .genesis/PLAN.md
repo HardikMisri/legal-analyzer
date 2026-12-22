@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: Hardik at 2026-12-21T14:44:06.575Z
+- plan approval: Hardik at 2026-12-22T06:03:34.655Z
 
 ## Tasks
 
@@ -26,7 +26,7 @@
 
 ### T3 — Document view with risk-coloured highlights and bottom sheet (side panel on desktop); tapping a highlight scrolls to its explanation
 
-- state/risk: active / low
+- state/risk: done / low
 - requirements: FR-4, FR-5, NFR-2, NFR-3, AC-3
 - scope: not bounded
 - gates: build: npm run build, tap-to-jump: npx playwright test tests/t3-highlights.spec.ts
@@ -34,7 +34,7 @@
 
 ### T4 — Guest mode, Google/magic-link sign-in, saved documents with row-level security, Delete now, auto-delete after 7 days (signed in) or 3 days (guest)
 
-- state/risk: queued / medium
+- state/risk: active / medium
 - requirements: FR-7, FR-9, FR-10, NFR-4, AC-4
 - scope: not bounded
 - gates: build: npm run build, expiry: node --test tests/t4-expiry.test.ts, isolation: node --test tests/t4-isolation.test.ts, independent-review: pending

@@ -1,0 +1,227 @@
+{
+  "overview": {
+    "document_type": "Master Services Agreement",
+    "parties": [
+      "Bluepeak Retail Private Limited (Client)",
+      "Kestrel IT Services LLP (Vendor)"
+    ],
+    "purpose": "This document sets out the terms under which you, Kestrel IT Services LLP, will provide software maintenance and support services to Bluepeak Retail Private Limited. It covers an initial three-year term starting 1 February 2027, monthly invoicing with payment due within 90 days, and automatic yearly renewal unless 180 days’ notice is given. It strongly favours the Client: your liability is unlimited while the Client’s liability is capped at one month’s fees, the Client can end the agreement on 15 days’ notice, and you must assign all deliverables—including your pre-existing tools and know-how—to the Client.",
+    "overall_risk": "high"
+  },
+  "asks_of_you": [
+    ": Provide software maintenance and support services as described in each Statement of Work signed by both parties.",
+    ": Implement any scope changes the Client requests in writing without any increase in fees unless you agree otherwise in writing.",
+    ": Raise monthly invoices; fees are exclusive of GST.",
+    ": Pay a service credit of 5% of monthly fees for each service-level failure, with no upper cap.",
+    ": Transfer exclusive ownership of all deliverables, including your pre-existing tools, libraries and know-how used in the deliverables, to the Client upon creation.",
+    ": Keep the Client’s confidential information secret during the agreement and for 5 years after it ends.",
+    ": Process personal data only on the Client’s written instructions and notify the Client of any personal data breach within 72 hours.",
+    ": Indemnify, defend and hold harmless the Client, its affiliates, directors and employees from any and all claims, losses and expenses arising out of or relating to the Services, howsoever caused.",
+    ": Not provide similar services to any competitor of the Client during the term and for 2 years after it ends.",
+    ": Participate in arbitration in Mumbai with a sole arbitrator appointed by the Client if a dispute arises."
+  ],
+  "key_dates": [
+    {
+      "label": "Agreement start date",
+      "value": "1 February 2027"
+    },
+    {
+      "label": "Initial term",
+      "value": "3 years"
+    },
+    {
+      "label": "Non-renewal notice deadline",
+      "value": "At least 180 days before the end of the then-current term"
+    },
+    {
+      "label": "Fee increase notice",
+      "value": "30 days’ notice, up to 10% once every year"
+    },
+    {
+      "label": "Invoice payment deadline",
+      "value": "Within 90 days of receipt"
+    },
+    {
+      "label": "Data breach notification deadline",
+      "value": "Within 72 hours"
+    },
+    {
+      "label": "Client termination for convenience notice",
+      "value": "15 days’ written notice"
+    },
+    {
+      "label": "Vendor termination for material breach",
+      "value": "Only if breach remains uncured for 90 days after written notice"
+    },
+    {
+      "label": "Non-solicitation period after termination",
+      "value": "2 years"
+    },
+    {
+      "label": "Confidentiality period after termination",
+      "value": "5 years"
+    }
+  ],
+  "clauses": [
+    {
+      "quote": "The Client may change the scope of any SOW by written notice. The Vendor shall implement such changes without any increase in fees unless the parties agree otherwise in writing.",
+      "meaning": "The Client can order changes to the work at any time by written notice, and you must carry them out even if they cost you more, unless you separately agree in writing to charge extra.",
+      "risk": "high",
+      "why_it_matters": "You could be forced to do additional work for no additional payment.",
+      "ask_or_check": "Ask whether scope changes will be priced separately before you agree to them."
+    },
+    {
+      "quote": "This Agreement shall automatically renew for successive periods of one (1) year unless either party gives written notice of non-renewal at least one hundred and eighty (180) days before the end of the then-current term.",
+      "meaning": "The contract will keep renewing for one-year periods automatically. If you want to stop, you must send written notice at least 180 days before the current term ends.",
+      "risk": "check",
+      "why_it_matters": "Missing the 180-day deadline locks you into another year.",
+      "ask_or_check": "Calendar the 180-day deadline well in advance."
+    },
+    {
+      "quote": "The Client shall pay undisputed invoices within ninety (90) days of receipt.",
+      "meaning": "The Client has up to 90 days to pay invoices that are not in dispute.",
+      "risk": "check",
+      "why_it_matters": "This is a long payment cycle; you will need to manage your cash flow accordingly.",
+      "ask_or_check": "Check whether you can negotiate a shorter payment period or interest on late payment."
+    },
+    {
+      "quote": "The Client may withhold payment of any invoice that it disputes in good faith, without any time limit for resolving the dispute.",
+      "meaning": "The Client can refuse to pay a disputed invoice indefinitely, with no deadline to resolve the dispute.",
+      "risk": "high",
+      "why_it_matters": "You could be left unpaid for an unlimited period if the Client disputes an invoice.",
+      "ask_or_check": "Ask for a time limit on dispute resolution and for undisputed portions to be paid on time."
+    },
+    {
+      "quote": "The Vendor may increase fees by up to ten percent (10%) once every year on thirty (30) days' notice.",
+      "meaning": "You can raise fees by a maximum of 10% once per year, but only if you give 30 days’ written notice.",
+      "risk": "standard",
+      "why_it_matters": "This is your only contractual right to increase prices.",
+      "ask_or_check": "Check whether this cap is acceptable given your cost increases."
+    },
+    {
+      "quote": "For each failure to meet a service level, the Vendor shall pay a service credit of five percent (5%) of the monthly fees, with no upper cap.",
+      "meaning": "If you miss any service level in Annexure B, you must pay the Client 5% of that month’s fees for each failure, and there is no limit on how much you could owe in total.",
+      "risk": "high",
+      "why_it_matters": "Because there is no cap, repeated service failures could cost you more than the entire monthly fee.",
+      "ask_or_check": "Ask for an overall cap on service credits and see Annexure B to understand exactly what service levels you must meet."
+    },
+    {
+      "quote": "All deliverables, including pre-existing tools, libraries and know-how of the Vendor used in the deliverables, shall become the exclusive property of the Client upon creation.",
+      "meaning": "Everything you deliver—and even your own pre-existing tools, libraries and know-how used in those deliverables—will belong exclusively to the Client as soon as they are created.",
+      "risk": "high",
+      "why_it_matters": "You lose ownership of your own background intellectual property if it is used in the deliverables.",
+      "ask_or_check": "Ask to exclude pre-existing tools and IP, or to retain ownership and only grant the Client a licence to use them."
+    },
+    {
+      "quote": "Each party shall keep the other party's confidential information secret for the term of this Agreement and five (5) years thereafter.",
+      "meaning": "Both sides must keep each other’s confidential information secret during the agreement and for 5 years after it ends.",
+      "risk": "term",
+      "why_it_matters": "This is a standard confidentiality obligation lasting 5 years post-termination.",
+      "ask_or_check": "Check what counts as confidential information and whether there are exceptions (for example, information already public)."
+    },
+    {
+      "quote": "The Vendor shall process personal data only on the Client's written instructions and shall notify the Client of any personal data breach within seventy-two (72) hours.",
+      "meaning": "You may handle personal data only as the Client instructs in writing, and you must tell the Client about any data breach within 72 hours.",
+      "risk": "check",
+      "why_it_matters": "The 72-hour breach notification deadline is short and creates a strict obligation on you.",
+      "ask_or_check": "Confirm what counts as a breach and whether you will be liable for breaches caused by the Client’s own instructions."
+    },
+    {
+      "quote": "The Client's total liability under this Agreement shall not exceed the fees paid in the one (1) month preceding the claim.",
+      "meaning": "If the Client is liable to you for anything, the most you can recover is the fees paid in the one month before the claim.",
+      "risk": "high",
+      "why_it_matters": "The Client’s liability to you is severely limited, while your liability to the Client is unlimited (see clause 7.2).",
+      "ask_or_check": "Ask for a mutual cap or for certain claims (such as indemnities or data breaches) to be excluded from the cap."
+    },
+    {
+      "quote": "The Vendor's liability under this Agreement shall be unlimited.",
+      "meaning": "There is no limit on how much you may have to pay the Client if you are found liable under this agreement.",
+      "risk": "high",
+      "why_it_matters": "You face unlimited financial exposure while the Client’s exposure to you is capped at one month’s fees.",
+      "ask_or_check": "Ask for a mutual cap on liability or for specific exclusions."
+    },
+    {
+      "quote": "The Vendor shall indemnify, defend and hold harmless the Client, its affiliates, directors and employees from any and all claims, losses and expenses arising out of or relating to the Services, howsoever caused.",
+      "meaning": "You must compensate and defend the Client and its related people against virtually any claim, loss or expense connected to the Services, regardless of who is at fault.",
+      "risk": "high",
+      "why_it_matters": "This is a very broad indemnity that could make you pay for claims even where you are not responsible.",
+      "ask_or_check": "Ask to limit the indemnity to claims caused by your negligence, breach or misconduct, and to exclude indirect losses."
+    },
+    {
+      "quote": "The Client may terminate this Agreement or any SOW for convenience by giving fifteen (15) days' written notice.",
+      "meaning": "The Client can end the whole agreement or any individual SOW at any time, without giving a reason, on just 15 days’ written notice.",
+      "risk": "high",
+      "why_it_matters": "You could lose your revenue stream with very little warning.",
+      "ask_or_check": "Ask for a longer notice period or a termination fee."
+    },
+    {
+      "quote": "The Vendor may terminate this Agreement only for the Client's material breach that remains uncured for ninety (90) days after written notice.",
+      "meaning": "You can end the agreement only if the Client commits a material breach and does not fix it within 90 days after you give written notice.",
+      "risk": "high",
+      "why_it_matters": "Your right to exit is very restricted compared to the Client’s right to terminate for convenience.",
+      "ask_or_check": "Ask for additional termination rights, such as for non-payment or insolvency."
+    },
+    {
+      "quote": "On termination, the Client shall pay only for Services accepted by the Client up to the termination date.",
+      "meaning": "When the agreement ends, the Client will pay only for services it has formally accepted up to that date.",
+      "risk": "check",
+      "why_it_matters": "You may not be paid for work completed but not yet formally accepted by the Client.",
+      "ask_or_check": "Ask for payment for all work performed, not just work accepted."
+    },
+    {
+      "quote": "The Vendor shall not, during the term and for two (2) years thereafter, provide similar services to any competitor of the Client.",
+      "meaning": "You cannot provide similar services to any competitor of the Client while this agreement is in force and for 2 years after it ends.",
+      "risk": "check",
+      "why_it_matters": "This restricts your ability to work with other clients in the same industry for a significant period.",
+      "ask_or_check": "Ask to narrow this to specific named competitors or to reduce the time period."
+    },
+    {
+      "quote": "Any dispute shall be referred to arbitration by a sole arbitrator appointed by the Client, under the Arbitration and Conciliation Act, 1996. The seat of arbitration shall be Mumbai.",
+      "meaning": "Disputes go to arbitration in Mumbai with a single arbitrator chosen by the Client.",
+      "risk": "check",
+      "why_it_matters": "The Client gets to appoint the arbitrator, which may affect neutrality, and Mumbai may be inconvenient for you.",
+      "ask_or_check": "Ask for a mutually appointed arbitrator or a more convenient seat."
+    },
+    {
+      "quote": "This Agreement is governed by the laws of India.",
+      "meaning": "Indian law applies to this agreement.",
+      "risk": "standard",
+      "why_it_matters": "Any legal dispute will be resolved under Indian law.",
+      "ask_or_check": "Confirm you are comfortable with Indian law governing the contract."
+    }
+  ],
+  "legal_terms": [
+    {
+      "term": "Statement of Work (SOW)",
+      "meaning": "A separate document signed by both parties that describes the specific services, fees and timelines for a particular project under this agreement."
+    },
+    {
+      "term": "Indemnify",
+      "meaning": "To compensate another party for losses, claims or expenses they suffer."
+    },
+    {
+      "term": "Arbitration",
+      "meaning": "A private dispute-resolution process where an arbitrator decides the outcome instead of a court."
+    },
+    {
+      "term": "Governing law",
+      "meaning": "The country’s laws that will be used to interpret and enforce the agreement."
+    },
+    {
+      "term": "Force majeure",
+      "meaning": "Events outside a party’s control (such as natural disasters or war) that prevent them from fulfilling the contract."
+    },
+    {
+      "term": "Material breach",
+      "meaning": "A serious failure to perform a contract that goes to the root of the agreement."
+    }
+  ],
+  "missing_or_unusual": [
+    "No cap on the Vendor’s liability while the Client’s liability is capped at one month’s fees.",
+    "No limit on how long the Client can withhold payment for a disputed invoice.",
+    "No termination fee or longer notice period for the Client’s right to terminate for convenience on 15 days’ notice.",
+    "No mutual right to appoint the arbitrator; the Client appoints the sole arbitrator.",
+    "No mention of who pays for arbitration or whether legal costs are awarded to the winner.",
+    "No provision for interest on late payments by the Client."
+  ]
+}

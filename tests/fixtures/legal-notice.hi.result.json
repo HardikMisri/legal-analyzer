@@ -1,0 +1,116 @@
+{
+  "overview": {
+    "document_type": "legal_notice",
+    "parties": [
+      "Mrs. Kavita Rao (मकान मालकिन/मालक)",
+      "Mr. Arjun Mehta (आप/भाड़ेदार)"
+    ],
+    "purpose": "यह नोटिस मकान मालकिन की ओर से वकील ने भेजा है। यह आपको बकाया किराया चुकाने और मकान खाली करने के लिए कहता है। किराया सितंबर 2026 से दिसंबर 2026 तक का बकाया है, कुल 1,28,000 रुपये। यह मकान मालकिन के पक्ष में है और आपको 15 दिनों के अंदर भुगतान और 30 दिनों के अंदर कब्जा सौंपने का आदेश देता है।",
+    "overall_risk": "high"
+  },
+  "asks_of_you": [
+    ">>> 15 दिनों के अंदर 1,28,000 रुपये बकाया किराया और 24% वार्षिक ब्याज चुकाएं।",
+    ">>> 30 दिनों के अंदर फ्लैट खाली करके शांतिपूर्ण और खाली कब्जा मकान मालकिन को सौंपें।",
+    ">>> नोटिस का खर्च 15,000 रुपये चुकाएं।"
+  ],
+  "key_dates": [
+    {
+      "label": "नोटिस की तारीख",
+      "value": "10 जनवरी 2027"
+    },
+    {
+      "label": "बकाया किराया की अवधि",
+      "value": "सितंबर 2026 से दिसंबर 2026"
+    },
+    {
+      "label": "भुगतान की अंतिम तिथि",
+      "value": "नोटिस प्राप्त होने के 15 दिनों के अंदर"
+    },
+    {
+      "label": "मकान खाली करने की अंतिम तिथि",
+      "value": "नोटिस प्राप्त होने के 30 दिनों के अंदर"
+    }
+  ],
+  "clauses": [
+    {
+      "quote": "That you have failed to pay the licence fee for the months of September 2026 to December 2026, amounting to Rs. 1,28,000 (Rupees One Lakh Twenty-Eight Thousand only), despite repeated oral and written reminders.",
+      "meaning": "आप पर सितंबर 2026 से दिसंबर 2026 तक का किराया बकाया है, कुल 1,28,000 रुपये।",
+      "risk": "high",
+      "why_it_matters": "यह राशि आपको तुरंत चुकानी होगी, अन्यथा कानूनी कार्रवाई हो सकती है।",
+      "ask_or_check": "किराया रसीदें और भुगतान के सबूत जांचें कि वास्तव में कितना बकाया है।"
+    },
+    {
+      "quote": "That the Agreement expired on 28 February 2026 and has not been renewed. Your continued occupation of the Premises is unauthorised.",
+      "meaning": "करार 28 फरवरी 2026 को समाप्त हो चुका है और उसका नवीनीकरण नहीं हुआ है। आपका आगे रहना अनधिकृत है।",
+      "risk": "high",
+      "why_it_matters": "मकान मालकिन आपको बेदखल कर सकती है क्योंकि करार खत्म हो गया है।",
+      "ask_or_check": "जांचें कि क्या करार का कोई नवीनीकरण या विस्तार हुआ है और उसका सबूत है या नहीं।"
+    },
+    {
+      "quote": "That under Clause 14 of the Agreement, you are liable to pay interest at the rate of twenty-four percent (24%) per annum on all delayed payments, and damages for unauthorised occupation at double the monthly licence fee.",
+      "meaning": "करार की धारा 14 के तहत, देरी से भुगतान पर 24% वार्षिक ब्याज और अनधिकृत कब्जे के लिए मासिक किराए का दोगुना हर्जाना देना होगा।",
+      "risk": "high",
+      "why_it_matters": "ब्याज और हर्जाने से आपकी देनदारी बहुत बढ़ सकती है।",
+      "ask_or_check": "करार की धारा 14 की प्रति मांगें और ब्याज व हर्जाने की गणना जांचें।"
+    },
+    {
+      "quote": "That my client is entitled to adjust the security deposit of Rs. 64,000 against the arrears, damages and the cost of repairs to the Premises.",
+      "meaning": "मकान मालकिन 64,000 रुपये की सुरक्षा जमा राशि को बकाया किराया, हर्जाना और मरम्मत के खर्च के खिलाफ समायोजित कर सकती है।",
+      "risk": "high",
+      "why_it_matters": "आपकी जमा राशि बकाया राशि में कटौती के लिए इस्तेमाल की जा सकती है, जिससे आपको वापस कम मिलेगा।",
+      "ask_or_check": "जांचें कि सुरक्षा जमा राशि कब दी गई थी और उसकी रसीद है या नहीं।"
+    },
+    {
+      "quote": "You are therefore hereby called upon to: (a) pay to my client the sum of Rs. 1,28,000 together with interest at 24% per annum from the respective due dates until payment, within fifteen (15) days of receipt of this notice;",
+      "meaning": "आपको नोटिस प्राप्त होने के 15 दिनों के अंदर 1,28,000 रुपये और 24% वार्षिक ब्याज चुकाना होगा।",
+      "risk": "high",
+      "why_it_matters": "यह भुगतान की सख्त समय सीमा है। चूकने पर मुकदमा हो सकता है।",
+      "ask_or_check": "नोटिस प्राप्त होने की तारीख नोट करें और 15 दिनों की गणना करें।"
+    },
+    {
+      "quote": "(b) vacate the Premises and hand over its peaceful and vacant possession to my client within thirty (30) days of receipt of this notice; and",
+      "meaning": "आपको नोटिस प्राप्त होने के 30 दिनों के अंदर फ्लैट खाली करके शांतिपूर्ण कब्जा मकान मालकिन को सौंपना होगा।",
+      "risk": "high",
+      "why_it_matters": "मकान खाली न करने पर बेदखली का मुकदमा दायर किया जा सकता है।",
+      "ask_or_check": "खाली करने की योजना बनाएं और कब्जा सौंपने की रसीद लें।"
+    },
+    {
+      "quote": "(c) pay a sum of Rs. 15,000 towards the cost of this notice.",
+      "meaning": "आपको नोटिस का खर्च 15,000 रुपये चुकाना होगा।",
+      "risk": "check",
+      "why_it_matters": "यह अतिरिक्त राशि है जिसे चुकाने के लिए कहा गया है।",
+      "ask_or_check": "जांचें कि क्या करार में नोटिस खर्च वसूलने का प्रावधान है।"
+    },
+    {
+      "quote": "Please take notice that if you fail to comply with the above within the stipulated time, my client shall be constrained to initiate appropriate civil and criminal proceedings against you, including a suit for recovery and eviction, entirely at your risk as to costs and consequences, without any further notice.",
+      "meaning": "अगर आप निर्धारित समय के अंदर अनुपालन नहीं करते हैं, तो मकान मालकिन आपके खिलाफ सिविल और आपराधिक कार्यवाही, वसूली और बेदखली का मुकदमा शुरू कर सकती है, बिना किसी और नोटिस के।",
+      "risk": "high",
+      "why_it_matters": "चूकने पर मुकदमा और कानूनी खर्च आप पर डाला जा सकता है।",
+      "ask_or_check": "तुरंत वकील से सलाह लें और जवाबी नोटिस भेजने पर विचार करें।"
+    }
+  ],
+  "legal_terms": [
+    {
+      "term": "Leave and Licence Agreement",
+      "meaning": "एक ऐसा करार जिसमें मकान मालिक किसी को सीमित समय के लिए मकान रहने की अनुमति देता है, बिना किराएदार के कोई मालिकाना हक दिए।"
+    },
+    {
+      "term": "Registered Post A.D.",
+      "meaning": "डाक द्वारा भेजा गया नोटिस जिसमें डिलीवरी की पावती (Acknowledgement Due) मिलती है।"
+    },
+    {
+      "term": "Civil and criminal proceedings",
+      "meaning": "अदालत में दायर किए जाने वाले मुकदमे, एक धन वसूली के लिए और दूसरा कानून तोड़ने के लिए।"
+    },
+    {
+      "term": "Vacant possession",
+      "meaning": "मकान को पूरी तरह खाली करके चाबी सौंप देना, ताकि मालिक उस पर कब्जा कर सके।"
+    }
+  ],
+  "missing_or_unusual": [
+    "नोटिस में यह स्पष्ट नहीं है कि सुरक्षा जमा राशि 64,000 रुपये बकाया किराए में से कटेगी या अलग से वापस की जाएगी।",
+    "मरम्मत के खर्च की कोई राशि या विवरण नहीं दिया गया है।",
+    "नोटिस में किराए की कोई रसीद या भुगतान का सबूत संलग्न नहीं है।",
+    "करार की धारा 14 की प्रति नोटिस के साथ नहीं दी गई है।"
+  ]
+}

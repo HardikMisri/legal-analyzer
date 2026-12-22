@@ -1,0 +1,207 @@
+{
+  "overview": {
+    "document_type": "Personal Loan Agreement",
+    "parties": [
+      "Swiftcred Finance Limited (Lender)",
+      "Mr. Imran Qureshi (Borrower)",
+      "Mr. Salim Qureshi (Guarantor)"
+    ],
+    "purpose": "This document is a personal loan agreement between you (the Borrower) and Swiftcred Finance Limited (the Lender). It lets you borrow Rs. 5,00,000 and sets out how you must repay it in 36 monthly instalments starting 3 February 2027. Your guarantor, Mr. Salim Qureshi, is also responsible for repayment if you do not pay. The agreement strongly favours the Lender, which can change the interest rate at any time and appoint recovery agents.",
+    "overall_risk": "high"
+  },
+  "asks_of_you": [
+    "Pay a processing fee of 3% of the loan plus GST, deducted from the loan amount at disbursal.",
+    "Pay interest at 18.5% per annum on a monthly reducing balance (floating rate: Benchmark Rate plus 6.5%).",
+    "Repay Rs. 18,202 as EMI on the 3rd day of every month for 36 months, starting 3 February 2027.",
+    "Set up a standing instruction or e-mandate for automatic EMI debit from your bank account.",
+    "Pay Rs. 750 plus GST for every bounced e-mandate.",
+    "Pay penal charges of 3% per month on any overdue EMI until paid.",
+    "Do not prepay the loan during the first 12 months; after that, prepayment in full requires a 5% foreclosure charge plus GST on the principal outstanding.",
+    "Do not change your employment without the Lender's knowledge, as this is an Event of Default.",
+    "Allow the Lender to share your information, including repayment history, with credit bureaus, group companies and third parties for marketing and cross-selling."
+  ],
+  "key_dates": [
+    {
+      "label": "Agreement date",
+      "value": "5 January 2027"
+    },
+    {
+      "label": "First EMI due",
+      "value": "3 February 2027"
+    },
+    {
+      "label": "EMI due date",
+      "value": "3rd day of every month"
+    },
+    {
+      "label": "EMI default grace period",
+      "value": "7 days after due date"
+    },
+    {
+      "label": "Prepayment lock-in",
+      "value": "First 12 months"
+    },
+    {
+      "label": "Foreclosure allowed after",
+      "value": "12 months"
+    }
+  ],
+  "clauses": [
+    {
+      "quote": "The Lender agrees to lend and the Borrower agrees to borrow a sum of Rs. 5,00,000 (Rupees Five Lakh only) (the \"Loan\").",
+      "meaning": "You are borrowing Rs. 5,00,000 from Swiftcred Finance Limited.",
+      "risk": "standard",
+      "why_it_matters": "This is the principal amount you must repay with interest.",
+      "ask_or_check": "Confirm the exact disbursal amount after the processing fee is deducted."
+    },
+    {
+      "quote": "A processing fee of three percent (3%) of the Loan plus GST shall be deducted from the Loan amount at the time of disbursal.",
+      "meaning": "Rs. 15,000 plus GST will be cut from the loan before you receive the money.",
+      "risk": "check",
+      "why_it_matters": "You will receive less than Rs. 5,00,000 but must repay interest on the full Rs. 5,00,000.",
+      "ask_or_check": "Ask for the exact GST amount and the net amount you will actually receive."
+    },
+    {
+      "quote": "The Loan shall carry interest at a floating rate equal to the Lender's Benchmark Rate plus 6.5% per annum, currently 18.5% per annum, calculated on a monthly reducing balance.",
+      "meaning": "Your interest rate is currently 18.5% per year and can change.",
+      "risk": "high",
+      "why_it_matters": "If the rate rises, your EMI burden or total cost will increase.",
+      "ask_or_check": "Ask how often the Benchmark Rate changes and whether your EMI will be recalculated."
+    },
+    {
+      "quote": "The Lender may revise the Benchmark Rate or the spread at any time at its sole discretion, and the revised rate shall apply from the date of revision. Intimation of the revision on the Lender's website shall be deemed sufficient notice to the Borrower.",
+      "meaning": "The Lender can raise your interest rate anytime and just post it on its website.",
+      "risk": "high",
+      "why_it_matters": "You may not get personal notice, and a higher rate means higher EMIs or a longer loan.",
+      "ask_or_check": "Ask if there is any cap on how high the rate can go."
+    },
+    {
+      "quote": "The Borrower shall repay the Loan with interest in thirty-six (36) equated monthly instalments (\"EMIs\") of Rs. 18,202 each, payable on the 3rd day of every month starting 3 February 2027.",
+      "meaning": "You must pay Rs. 18,202 every month on the 3rd for 36 months.",
+      "risk": "high",
+      "why_it_matters": "Missing even one EMI can trigger default and extra charges.",
+      "ask_or_check": "Confirm the total amount payable over 36 months and whether the EMI will change if the rate changes."
+    },
+    {
+      "quote": "The Borrower shall provide a standing instruction or e-mandate for automatic debit of the EMIs from the Borrower's bank account.",
+      "meaning": "You must authorize automatic EMI deduction from your bank account.",
+      "risk": "check",
+      "why_it_matters": "If your account lacks funds, the payment will bounce and you will be charged.",
+      "ask_or_check": "Ask how to cancel or change the mandate and how many days in advance notice is needed."
+    },
+    {
+      "quote": "Each dishonour of the e-mandate shall attract a bounce charge of Rs. 750 plus GST.",
+      "meaning": "Every failed EMI debit costs you Rs. 750 plus GST.",
+      "risk": "high",
+      "why_it_matters": "Repeated bounces add up quickly and can lead to default.",
+      "ask_or_check": "Ask if there is a limit on bounce charges per month."
+    },
+    {
+      "quote": "Any EMI not paid on the due date shall attract penal charges at the rate of three percent (3%) per month on the overdue amount until payment.",
+      "meaning": "Late EMIs carry a 3% per month penalty on the overdue amount.",
+      "risk": "high",
+      "why_it_matters": "This is a high penalty that compounds your debt quickly.",
+      "ask_or_check": "Ask whether penal interest is charged on the overdue amount only or on the entire outstanding."
+    },
+    {
+      "quote": "The Borrower may not prepay the Loan during the first twelve (12) months.",
+      "meaning": "You cannot repay the loan early for the first year.",
+      "risk": "check",
+      "why_it_matters": "You are locked in even if you have money to repay early.",
+      "ask_or_check": "Ask if partial prepayment is allowed during the lock-in."
+    },
+    {
+      "quote": "After twelve (12) months, the Borrower may prepay the Loan in full upon payment of a foreclosure charge of five percent (5%) of the principal outstanding plus GST.",
+      "meaning": "After one year, you can close the loan early by paying 5% of the remaining principal plus GST.",
+      "risk": "check",
+      "why_it_matters": "Prepaying early will cost you an extra 5% charge.",
+      "ask_or_check": "Ask whether partial prepayment is allowed and what charge applies."
+    },
+    {
+      "quote": "Each of the following shall be an Event of Default: (a) non-payment of any EMI within seven (7) days of its due date; (b) any change in the Borrower's employment; (c) any other event which, in the opinion of the Lender, may affect the Borrower's ability to repay.",
+      "meaning": "Missing an EMI by more than 7 days, changing jobs, or anything the Lender thinks affects your repayment ability is a default.",
+      "risk": "high",
+      "why_it_matters": "Changing jobs is listed as a default, which is unusual and gives the Lender broad power.",
+      "ask_or_check": "Ask whether you must inform the Lender before changing jobs and what happens if you do."
+    },
+    {
+      "quote": "On an Event of Default, the Lender may declare the entire outstanding Loan, interest and charges immediately due and payable.",
+      "meaning": "If you default, the Lender can demand the full remaining loan amount at once.",
+      "risk": "high",
+      "why_it_matters": "You could be forced to repay the entire loan immediately instead of monthly.",
+      "ask_or_check": "Ask how much notice you will get before the full amount is demanded."
+    },
+    {
+      "quote": "The Lender may appoint recovery agents to recover any amount due and may contact the Borrower, the Borrower's family members, employer and references for this purpose.",
+      "meaning": "Recovery agents can contact you, your family, employer and references to collect dues.",
+      "risk": "high",
+      "why_it_matters": "Your personal and professional contacts may be involved in recovery efforts.",
+      "ask_or_check": "Ask whether recovery agents must follow RBI guidelines and how to complain about harassment."
+    },
+    {
+      "quote": "The Borrower authorises the Lender to set off any amount due against any money of the Borrower held by the Lender or its group companies.",
+      "meaning": "The Lender can take money from your accounts with it or its group companies to repay the loan.",
+      "risk": "high",
+      "why_it_matters": "The Lender can seize your deposits without separate notice.",
+      "ask_or_check": "Ask whether you will be notified before any set-off and whether fixed deposits are included."
+    },
+    {
+      "quote": "The Borrower consents to the Lender sharing the Borrower's information, including repayment history, with credit information companies, its group companies and third parties for marketing and cross-selling purposes.",
+      "meaning": "Your data and repayment history can be shared for marketing and cross-selling.",
+      "risk": "check",
+      "why_it_matters": "You may receive marketing calls and your credit profile will be affected by late payments.",
+      "ask_or_check": "Ask if you can opt out of marketing data sharing."
+    },
+    {
+      "quote": "Mr. Salim Qureshi (the \"Guarantor\") unconditionally guarantees the repayment of the Loan and all amounts due. The Lender may proceed against the Guarantor without first proceeding against the Borrower.",
+      "meaning": "Your guarantor is fully responsible and can be pursued directly by the Lender.",
+      "risk": "high",
+      "why_it_matters": "The guarantor's assets and income are at risk even if you are still able to pay.",
+      "ask_or_check": "Ask the guarantor to confirm they understand they can be sued directly without the Lender first trying to recover from you."
+    },
+    {
+      "quote": "This Agreement shall be governed by the laws of India. The courts at Hyderabad shall have exclusive jurisdiction.",
+      "meaning": "Indian law applies and only Hyderabad courts can hear disputes.",
+      "risk": "term",
+      "why_it_matters": "You must travel to Hyderabad for any legal dispute.",
+      "ask_or_check": "Confirm this is acceptable to you as the borrower."
+    }
+  ],
+  "legal_terms": [
+    {
+      "term": "Benchmark Rate",
+      "meaning": "The Lender's internal reference interest rate, which can change over time."
+    },
+    {
+      "term": "Equated Monthly Instalment (EMI)",
+      "meaning": "A fixed monthly payment that includes both principal and interest."
+    },
+    {
+      "term": "Monthly reducing balance",
+      "meaning": "Interest is calculated each month on the remaining loan amount after repayments."
+    },
+    {
+      "term": "Event of Default",
+      "meaning": "A specific situation that allows the Lender to treat the loan as immediately due."
+    },
+    {
+      "term": "Foreclosure charge",
+      "meaning": "A fee for repaying the entire loan before the scheduled end date."
+    },
+    {
+      "term": "Set off",
+      "meaning": "The Lender's right to take money from your account to pay off your loan dues."
+    },
+    {
+      "term": "Exclusive jurisdiction",
+      "meaning": "Only the courts in Hyderabad can handle legal disputes under this agreement."
+    }
+  ],
+  "missing_or_unusual": [
+    "No maximum interest rate cap is stated, so your rate could rise significantly above 18.5%.",
+    "No total cost of borrowing figure is shown; you should calculate total EMIs plus fees.",
+    "Changing your employment is listed as an Event of Default, which is unusual for a personal loan.",
+    "No mention of loan insurance or whether it is mandatory or optional.",
+    "No details on how the Key Fact Statement (annexed separately) differs from this agreement."
+  ]
+}

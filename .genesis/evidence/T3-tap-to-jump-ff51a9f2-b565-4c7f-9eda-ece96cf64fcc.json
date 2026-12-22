@@ -1,0 +1,30 @@
+{
+  "task": "T3",
+  "gate": "tap-to-jump",
+  "kind": "command",
+  "attempt": "ff51a9f2-b565-4c7f-9eda-ece96cf64fcc",
+  "command": "npx playwright test tests/t3-highlights.spec.ts",
+  "started_at": "2026-12-22T06:03:36.715Z",
+  "observed_at": "2026-12-22T06:03:47.453Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "\nRunning 26 tests using 6 workers\n\n  ✓   4 [desktop] › tests/t3-highlights.spec.ts:82:1 › a PDF with narrow margins keeps its labels off the text and on the page (616ms)\n  ✓   5 [desktop] › tests/t3-highlights.spec.ts:55:1 › risk is shown by colour and by a text label (641ms)\n  ✓   7 [desktop] › tests/t3-highlights.spec.ts:104:1 › Hindi explanations still highlight the English document (315ms)\n  ✓   8 [desktop] › tests/t3-highlights.spec.ts:110:1 › a clause that can't be found is still listed, with its wording (462ms)\n  ✓   9 [desktop] › tests/t3-highlights.spec.ts:123:3 › no highlights, but every clause: legal-notice-photo.jpg (214ms)\n  ✓   1 [desktop] › tests/t3-highlights.spec.ts:94:1 › a DOCX is shown as text with highlights (1.2s)\n  ✓   2 [desktop] › tests/t3-highlights.spec.ts:75:1 › keyboard: Enter on a highlight opens its explanation (1.3s)\n  ✓  13 [desktop] › tests/t3-highlights.spec.ts:172:1 › locate ignores spacing, hyphens, quote marks and case, and spans pieces (4ms)\n  ✓  11 [desktop] › tests/t3-highlights.spec.ts:133:1 › a document without clauses, such as a resume, has no empty sections (185ms)\n  ✓  10 [desktop] › tests/t3-highlights.spec.ts:123:3 › no highlights, but every clause: legal-notice-scan.pdf (324ms)\n  ✓  12 [desktop] › tests/t3-highlights.spec.ts:140:1 › the phone sheet drags between three heights, and is a side panel on a computer (436ms)\n  ✓  15 [mobile] › tests/t3-highlights.spec.ts:55:1 › risk is shown by colour and by a text label (385ms)\n  ✓   3 [desktop] › tests/t3-highlights.spec.ts:63:1 › Show in document and the summary's links lead to the highlight (2.3s)\n  ✓  18 [mobile] › tests/t3-highlights.spec.ts:82:1 › a PDF with narrow margins keeps its labels off the text and on the page (306ms)\n  ✓  19 [mobile] › tests/t3-highlights.spec.ts:104:1 › Hindi explanations still highlight the English document (251ms)\n  ✓  21 [mobile] › tests/t3-highlights.spec.ts:110:1 › a clause that can't be found is still listed, with its wording (346ms)\n  ✓  17 [mobile] › tests/t3-highlights.spec.ts:75:1 › keyboard: Enter on a highlight opens its explanation (955ms)\n  ✓  22 [mobile] › tests/t3-highlights.spec.ts:123:3 › no highlights, but every clause: legal-notice-photo.jpg (203ms)\n  ✓  24 [mobile] › tests/t3-highlights.spec.ts:133:1 › a document without clauses, such as a resume, has no empty sections (136ms)\n  ✓  23 [mobile] › tests/t3-highlights.spec.ts:123:3 › no highlights, but every clause: legal-notice-scan.pdf (360ms)\n  -  26 [mobile] › tests/t3-highlights.spec.ts:172:1 › locate ignores spacing, hyphens, quote marks and case, and spans pieces\n  ✓  20 [mobile] › tests/t3-highlights.spec.ts:94:1 › a DOCX is shown as text with highlights (905ms)\n  ✓  16 [mobile] › tests/t3-highlights.spec.ts:63:1 › Show in document and the summary's links lead to the highlight (1.8s)\n  ✓   6 [desktop] › tests/t3-highlights.spec.ts:38:1 › tapping any highlight in the sample PDF opens its explanation (4.8s)\n  ✓  25 [mobile] › tests/t3-highlights.spec.ts:140:1 › the phone sheet drags between three heights, and is a side panel on a computer (4.0s)\n  ✓  14 [mobile] › tests/t3-highlights.spec.ts:38:1 › tapping any highlight in the sample PDF opens its explanation (7.7s)\n\n  1 skipped\n  25 passed (10.2s)\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "05b2a1ee8c1ca306882e712eaacf493cc96d5eb1",
+    "dirty": true
+  },
+  "source_hash": "97c1f39fc8e69d0195c52b2593b2c499ee771267cb709fcd91c6e3fe6c30898d",
+  "before_hash": "97c1f39fc8e69d0195c52b2593b2c499ee771267cb709fcd91c6e3fe6c30898d",
+  "config_hash": "a02a862a545ee3e3bc0c7e01cf7612d2bfddfd4a04cb590681a48ba1430a3d3c",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "575a9d8288b0b77e41ef2ba36b6fc9693ab9d27eb60d17e0d5d3317dbd4f75d3"
+}
