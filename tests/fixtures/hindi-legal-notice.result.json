@@ -1,0 +1,248 @@
+{
+  "hi": {
+    "clauses": [
+      {
+        "risk": "term",
+        "quote": "आपने 10 जनवरी 2026 के ऋण अनुबंध के अंतगर्त कंपनी से 3,00,000 रुपये का व्यक्तिगत ऋण लिया था, जिसे 24 मासिक किस्तों में चुकाना था। प्रत्येक किस्त 15,800 रुपये की है।",
+        "meaning": "आपने कंपनी से 3,00,000 रुपये का लोन लिया था, जिसे 24 महीनों में हर महीने 15,800 रुपये की किस्त में चुकाना था।",
+        "ask_or_check": "जांच लें कि लोन अनुबंध की तारीख 10 जनवरी 2026 सही है या नहीं।",
+        "why_it_matters": "यह बताता है कि लोन कितना था और उसे कैसे चुकाना तय हुआ था।"
+      },
+      {
+        "risk": "high",
+        "quote": "आपने सितंबर 2026 से दिसंबर 2026 तक की चार किस्तें जमा नहीं की हैं। इस प्रकार आप पर 63,200 रुपये की राशि बकाया है।",
+        "meaning": "सितंबर 2026 से दिसंबर 2026 तक की चार किस्तें बाकी हैं, जिसकी कुल राशि 63,200 रुपये बनती है।",
+        "ask_or_check": "पूछें कि क्या आपने ये चार किस्तें चुकाई हैं और उनके सबूत मांगें।",
+        "why_it_matters": "कंपनी का कहना है कि आपने ये किस्तें नहीं चुकाई हैं।"
+      },
+      {
+        "risk": "check",
+        "quote": "अनुबंध की धारा 6 के अनुसार, बकाया राशि पर भुगतान की तिथि तक 4 प्रतिशत प्रति माह की दर से विलंब शुल्क देय होगा।",
+        "meaning": "अनुबंध की धारा 6 के मुताबिक, बकाया राशि पर चूक की तारीख से भुगतान तक हर महीने 4 प्रतिशत की दर से विलंब शुल्क लगेगा।",
+        "ask_or_check": "जांचें कि अनुबंध की धारा 6 में यह शुल्क सही लिखा है या नहीं।",
+        "why_it_matters": "भुगतान में देरी करने पर अतिरिक्त पैसा देना पड़ेगा।"
+      },
+      {
+        "risk": "high",
+        "quote": "यदि आप इस नोटिस की प्राप्ति के 15 दिनों के भीतर बकाया राशि का भुगतान नहीं करते हैं, तो कंपनी संपूर्ण शेष ऋण राशि 2,41,000 रुपये एकमुश्त और तत्काल मांगने का अधिकारी होगी।",
+        "meaning": "अगर आप नोटिस मिलने के 15 दिन के अंदर बकाया राशि नहीं चुकाते हैं, तो कंपनी पूरा बचा हुआ लोन 2,41,000 रुपये एक साथ मांग सकती है।",
+        "ask_or_check": "पूछें कि 2,41,000 रुपये की राशि कैसे निकाली गई।",
+        "why_it_matters": "छोटी राशि चुकाने में देरी करने पर पूरा लोन एक साथ चुकाना पड़ सकता है।"
+      },
+      {
+        "risk": "high",
+        "quote": "भुगतान न होने की स्थिति में कंपनी बिना किसी अतिरिक्त सूचना के आपके गिरवी रखे वाहन (पंजीकरण संख्या यूपी 32 एक्स 0000) को अपने कब्जे में लेकर बेच सकती है।",
+        "meaning": "भुगतान न होने पर कंपनी बिना कोई और नोटिस दिए आपके गिरवी रखे वाहन (पंजीकरण संख्या यूपी 32 एक्स 0000) को अपने कब्जे में लेकर बेच सकती है।",
+        "ask_or_check": "पुष्टि करें कि क्या आपने वाहन गिरवी रखा है और उसका पंजीकरण नंबर सही है या नहीं।",
+        "why_it_matters": "आपका वाहन बेचा जा सकता है।"
+      },
+      {
+        "risk": "check",
+        "quote": "कंपनी आपके नियोक्ता और गारंटर श्री दिनेश वर्मा से सीधे संपर्क कर सकती है और बकाया राशि की वसूली गारंटर से भी कर सकती है।",
+        "meaning": "कंपनी आपके नियोक्ता और गारंटर श्री दिनेश वर्मा से सीधे संपर्क कर सकती है और बकाया राशि की वसूली गारंटर से भी कर सकती है।",
+        "ask_or_check": "पूछें कि क्या दिनेश वर्मा वास्तव में आपके गारंटर हैं।",
+        "why_it_matters": "आपके गारंटर और नियोक्ता को इस बारे में बताया जा सकता है।"
+      },
+      {
+        "risk": "high",
+        "quote": "आपके द्वारा दिया गया 63,200 रुपये का चेक अपर्याप्त राशि के कारण अनादरित हो गया है। यदि 15 दिनों के भीतर भुगतान नहीं किया गया, तो कंपनी परक्राम्य लिखत अधिनियम, 1881 की धारा 138 के अंतर्गत आपके विरुद्ध आपराधिक मुकदमा दायर करेगी।",
+        "meaning": "आपका 63,200 रुपये का चेक पैसे न होने के कारण बाउंस हो गया है। अगर 15 दिन के अंदर भुगतान नहीं किया गया, तो कंपनी परक्राम्य लिखत अधिनियम, 1881 की धारा 138 के तहत आपके खिलाफ आपराधिक मुकदमा दायर करेगी।",
+        "ask_or_check": "पूछें कि चेक कब दिया गया था और वह किस खाते से जारी हुआ था।",
+        "why_it_matters": "चेक बाउंस होने पर आपके खिलाफ刑事 मामला दर्ज हो सकता है।"
+      },
+      {
+        "risk": "high",
+        "quote": "इस नोटिस का खर्च 5,500 रुपये भी आपको ही वहन करना होगा।",
+        "meaning": "इस नोटिस का खर्च 5,500 रुपये भी आपको ही चुकाना होगा।",
+        "ask_or_check": "पूछें कि 5,500 रुपये का खर्च कैसे तय किया गया।",
+        "why_it_matters": "नोटिस भेजने का खर्च आपसे वसूला जाएगा।"
+      },
+      {
+        "risk": "term",
+        "quote": "इस मामले से जुड़े सभी विवाद केवल लखनऊ के न्यायालयों के क्षेत्राधिकार में होंगे।",
+        "meaning": "इस मामले से जुड़े सभी विवाद केवल लखनऊ की अदालतों में ही चलेंगे।",
+        "ask_or_check": "जांच लें कि क्या अनुबंध में लखनऊ अदालत का क्षेत्राधिकार तय किया गया था।",
+        "why_it_matters": "अगर कोई मुकदमा होता है, तो आपको लखनऊ की अदालत में जाना होगा।"
+      }
+    ],
+    "overview": {
+      "parties": [
+        "You: Mohan Verma, House No. 14, Indira Nagar, Lucknow 226016",
+        "Sender: Advocate Sanjay Pathi, acting for Saral Finance Private Limited"
+      ],
+      "purpose": "यह नोटिस सरल फाइनेंस प्राइवेट लिमिटेड की ओर से भेजा गया है। इसमें 10 जनवरी 2026 को लिए गए 3,00,000 रुपये के व्यक्तिगत लोन की बकाया राशि चुकाने को कहा गया है। सितंबर 2026 से दिसंबर 2026 तक की चार किस्तें नहीं चुकाई गई हैं। यह नोटिस मुख्य रूप से कर्ज देने वाली कंपनी के पक्ष में है।",
+      "overall_risk": "high",
+      "document_type": "कानूनी नोटिस"
+    },
+    "key_dates": [
+      {
+        "label": "लोन अनुबंध की तारीख",
+        "value": "10 जनवरी 2026"
+      },
+      {
+        "label": "छूटी गई किस्तों की अवधि",
+        "value": "सितंबर 2026 से दिसंबर 2026"
+      },
+      {
+        "label": "जवाब देने या भुगतान करने की अंतिम तारीख",
+        "value": "नोटिस मिलने के 15 दिन के अंदर"
+      },
+      {
+        "label": "नोटिस की तारीख",
+        "value": "21 दिसंबर 2026"
+      }
+    ],
+    "asks_of_you": [
+      "नोटिस मिलने के 15 दिन के अंदर 63,200 रुपये की बकाया लोन राशि चुकाएं।",
+      "बकाया राशि पर चूक की तारीख से भुगतान तक 4 प्रतिशत प्रति माह की दर से विलंब शुल्क चुकाएं।",
+      "इस नोटिस का खर्च 5,500 रुपये चुकाएं।",
+      "अगर 15 दिन के अंदर बकाया राशि नहीं चुकाते हैं, तो पूरा बचा हुआ लोन 2,41,000 रुपये एकमुश्त तुरंत चुकाएं।"
+    ],
+    "legal_terms": [
+      {
+        "term": "गिरवी रखे वाहन",
+        "meaning": "गिरवी रखे वाहन का मतलब है कि आपने लोन की सुरक्षा के लिए अपना वाहन कंपनी के पास रखा है।"
+      },
+      {
+        "term": "गारंटर",
+        "meaning": "गारंटर वह व्यक्ति होता है जो आपकी ओर से लोन चुकाने की गारंटी देता है।"
+      },
+      {
+        "term": "परक्राम्य लिखत अधिनियम, 1881 की धारा 138",
+        "meaning": "परक्राम्य लिखत अधिनियम, 1881 की धारा 138 चेक बाउंस होने पर लगाई जाने वाली कानूनी धारा है।"
+      },
+      {
+        "term": "क्षेत्राधिकार",
+        "meaning": "क्षेत्राधिकार का मतलब है कि किस अदालत में मामला दायर होगा और सुनवाई होगी।"
+      }
+    ],
+    "missing_or_unusual": [
+      "नोटिस में यह नहीं बताया गया है कि आपको यह नोटिस वास्तव में कब मिला, जबकि 15 दिन की समयसीमा उसी से शुरू होती है।",
+      "नोटिस के साथ मूल लोन अनुबंध या हाइपोथिकेशन दस्तावेजों की प्रति नहीं दी गई है।",
+      "भुगतान करने के लिए कोई विशिष्ट बैंक खाता या भुगतान का तरीका नहीं बताया गया है।",
+      "कुल बचा हुआ लोन 2,41,000 रुपये बताया गया है, लेकिन नोटिस में यह नहीं बताया गया कि यह आंकड़ा मूल 3,00,000 रुपये से कैसे निकाला गया।"
+    ]
+  },
+  "clauses": [
+    {
+      "risk": "term",
+      "quote": "आपने 10 जनवरी 2026 के ऋण अनुबंध के अंतगर्त कंपनी से 3,00,000 रुपये का व्यक्तिगत ऋण लिया था, जिसे 24 मासिक किस्तों में चुकाना था। प्रत्येक किस्त 15,800 रुपये की है।",
+      "meaning": "You took a personal loan of Rs. 3,00,000 from the company under a loan agreement dated 10 January 2026, repayable in 24 monthly instalments of Rs. 15,800 each.",
+      "ask_or_check": "Check your original loan agreement to confirm the instalment amount, due dates, and total loan.",
+      "why_it_matters": "This sets out the original loan terms and the amount you agreed to repay."
+    },
+    {
+      "risk": "high",
+      "quote": "आपने सितंबर 2026 से दिसंबर 2026 तक की चार किस्तें जमा नहीं की हैं। इस प्रकार आप पर 63,200 रुपये की राशि बकाया है।",
+      "meaning": "You have not paid four instalments from September 2026 to December 2026, so Rs. 63,200 is overdue.",
+      "ask_or_check": "Verify your payment records to confirm whether these four instalments were actually missed.",
+      "why_it_matters": "This is the immediate amount the company is demanding from you, and failure to pay can trigger the rest of the notice."
+    },
+    {
+      "risk": "check",
+      "quote": "अनुबंध की धारा 6 के अनुसार, बकाया राशि पर भुगतान की तिथि तक 4 प्रतिशत प्रति माह की दर से विलंब शुल्क देय होगा।",
+      "meaning": "Under clause 6 of the agreement, late payment charges of 4 percent per month apply on the overdue amount from the due date until you pay.",
+      "ask_or_check": "Check clause 6 of your loan agreement to confirm the late fee rate and whether it is legally permissible.",
+      "why_it_matters": "This adds extra cost on top of the overdue amount and keeps increasing until payment is made."
+    },
+    {
+      "risk": "high",
+      "quote": "यदि आप इस नोटिस की प्राप्ति के 15 दिनों के भीतर बकाया राशि का भुगतान नहीं करते हैं, तो कंपनी संपूर्ण शेष ऋण राशि 2,41,000 रुपये एकमुश्त और तत्काल मांगने का अधिकारी होगी।",
+      "meaning": "If you do not pay the overdue amount within 15 days of receiving this notice, the company can demand the entire remaining loan of Rs. 2,41,000 at once and immediately.",
+      "ask_or_check": "Confirm the exact remaining principal and check your loan agreement for any acceleration clause.",
+      "why_it_matters": "Missing the 15-day deadline converts a small overdue amount into a demand for the full outstanding loan."
+    },
+    {
+      "risk": "high",
+      "quote": "भुगतान न होने की स्थिति में कंपनी बिना किसी अतिरिक्त सूचना के आपके गिरवी रखे वाहन (पंजीकरण संख्या यूपी 32 एक्स 0000) को अपने कब्जे में लेकर बेच सकती है।",
+      "meaning": "If payment is not made, the company can take possession of your pledged vehicle (registration number UP 32 EX 0000) without any further notice and sell it.",
+      "ask_or_check": "Check your loan agreement for the hypothecation or pledge terms and the lender's rights over the vehicle.",
+      "why_it_matters": "You could lose your vehicle without any additional warning if you do not pay."
+    },
+    {
+      "risk": "check",
+      "quote": "कंपनी आपके नियोक्ता और गारंटर श्री दिनेश वर्मा से सीधे संपर्क कर सकती है और बकाया राशि की वसूली गारंटर से भी कर सकती है।",
+      "meaning": "The company can contact your employer and guarantor Mr. Dinesh Verma directly and recover the overdue amount from the guarantor as well.",
+      "ask_or_check": "Inform your guarantor and check the guarantee agreement to understand their liability.",
+      "why_it_matters": "Your employer and guarantor may be dragged into the matter, and the guarantor can be asked to pay."
+    },
+    {
+      "risk": "high",
+      "quote": "आपके द्वारा दिया गया 63,200 रुपये का चेक अपर्याप्त राशि के कारण अनादरित हो गया है। यदि 15 दिनों के भीतर भुगतान नहीं किया गया, तो कंपनी परक्राम्य लिखत अधिनियम, 1881 की धारा 138 के अंतर्गत आपके विरुद्ध आपराधिक मुकदमा दायर करेगी।",
+      "meaning": "Your cheque for Rs. 63,200 was dishonoured due to insufficient funds. If payment is not made within 15 days, the company will file a criminal case against you under Section 138 of the Negotiable Instruments Act, 1881.",
+      "ask_or_check": "Consult a lawyer immediately about the dishonoured cheque and Section 138 NI Act implications.",
+      "why_it_matters": "This threatens criminal prosecution, which can lead to fines or imprisonment, not just civil recovery."
+    },
+    {
+      "risk": "high",
+      "quote": "इस नोटिस का खर्च 5,500 रुपये भी आपको ही वहन करना होगा।",
+      "meaning": "You must also bear Rs. 5,500 as the cost of this notice.",
+      "ask_or_check": "Check your loan agreement whether the lender can recover notice costs from you.",
+      "why_it_matters": "This is an extra charge being shifted to you on top of the loan dues."
+    },
+    {
+      "risk": "term",
+      "quote": "इस मामले से जुड़े सभी विवाद केवल लखनऊ के न्यायालयों के क्षेत्राधिकार में होंगे।",
+      "meaning": "All disputes arising from this matter will fall under the jurisdiction of courts in Lucknow only.",
+      "ask_or_check": "Confirm that Lucknow courts are the agreed jurisdiction in your loan agreement.",
+      "why_it_matters": "Any legal case must be filed or defended in Lucknow, which may be inconvenient if you live elsewhere."
+    }
+  ],
+  "overview": {
+    "parties": [
+      "You: Mohan Verma, House No. 14, Indira Nagar, Lucknow 226016",
+      "Sender: Advocate Sanjay Pathi, acting for Saral Finance Private Limited"
+    ],
+    "purpose": "This is a legal notice sent to you on behalf of Saral Finance Private Limited. It demands payment of a personal loan of Rs. 3,00,000 taken on 10 January 2026, of which four monthly instalments from September 2026 to December 2026 are unpaid. It warns that if you do not pay within 15 days of receiving this notice, the company may demand the entire remaining loan of Rs. 2,41,000 at once, sell your pledged vehicle, file a criminal case under Section 138 of the Negotiable Instruments Act, 1881 for the dishonoured cheque, and recover Rs. 5,500 as notice costs from you. The notice mainly favours the lender company.",
+    "overall_risk": "high",
+    "document_type": "Legal notice for recovery of loan"
+  },
+  "key_dates": [
+    {
+      "label": "Loan agreement date",
+      "value": "10 January 2026"
+    },
+    {
+      "label": "Period of missed instalments",
+      "value": "September 2026 to December 2026"
+    },
+    {
+      "label": "Deadline to respond or pay",
+      "value": "Within 15 days of receiving this notice"
+    },
+    {
+      "label": "Notice date",
+      "value": "21 December 2026"
+    }
+  ],
+  "asks_of_you": [
+    "Pay Rs. 63,200 as overdue loan amount within 15 days of receiving this notice",
+    "Pay late payment charges at 4 percent per month on the overdue amount from the date of default until payment",
+    "Pay Rs. 5,500 as the cost of this notice",
+    "Pay the full remaining loan amount of Rs. 2,41,000 in one lump sum immediately if you do not pay the overdue amount within 15 days"
+  ],
+  "legal_terms": [
+    {
+      "term": "गिरवी रखे वाहन",
+      "meaning": "A vehicle you have pledged as security for the loan; the lender can take and sell it if you default."
+    },
+    {
+      "term": "गारंटर",
+      "meaning": "A person who promises to repay the loan if you do not; here, Mr. Dinesh Verma."
+    },
+    {
+      "term": "परक्राम्य लिखत अधिनियम, 1881 की धारा 138",
+      "meaning": "A criminal law provision under which a person can be prosecuted if a cheque they issued is dishonoured for insufficient funds."
+    },
+    {
+      "term": "क्षेत्राधिकार",
+      "meaning": "The legal authority of a court to hear a case; here, only Lucknow courts can hear disputes."
+    }
+  ],
+  "missing_or_unusual": [
+    "The notice does not state the date on which you actually received it, which is important because the 15-day deadline runs from receipt.",
+    "It does not provide a copy of the original loan agreement or the hypothecation documents for your reference.",
+    "No specific bank account or payment method is mentioned for making the payment.",
+    "The total remaining loan is stated as Rs. 2,41,000, but the notice does not show how this figure was calculated from the original Rs. 3,00,000."
+  ]
+}

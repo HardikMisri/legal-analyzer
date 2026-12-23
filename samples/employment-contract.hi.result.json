@@ -1,0 +1,188 @@
+{
+  "overview": {
+    "document_type": "नौकरी का समझौता (एम्प्लॉयमेंट एग्रीमेंट)",
+    "parties": [
+      "Northwind Softech Private Limited",
+      "Ms. Riya Sharma"
+    ],
+    "purpose": "यह दस्तावेज़ नॉर्थविंड सॉफ्टेक प्राइवेट लिमिटेड के साथ सॉफ्टवेयर इंजीनियर की नौकरी का समझौता है, जो 1 फरवरी 2027 से शुरू होता है। इसमें आपकी सैलरी 9,00,000 रुपये सालाना, प्रोबेशन के बाद 90 दिनों का नोटिस पीरियड और दो साल का ट्रेनिंग बॉन्ड तय किया गया है। यह समझौता मुख्य रूप से कंपनी के पक्ष में है, क्योंकि कंपनी आपकी सैलरी बदल सकती है, आपको कहीं भी ट्रांसफ़र कर सकती है और गलत व्यवहार के लिए तुरंत नौकरी से निकाल सकती है।",
+    "overall_risk": "high"
+  },
+  "asks_of_you": [
+    "1 फरवरी 2027 को सॉफ्टवेयर इंजीनियर के पद पर जॉइन करें।",
+    "सोमवार से शुक्रवार सुबह 9:30 से शाम 6:30 तक काम करें, और कंपनी की ज़रूरत पड़ने पर वीकेंड और छुट्टियों के दिन भी ओवरटाइम करें, जिसके लिए कोई अतिरिक्त पैसे नहीं मिलेंगे।",
+    "1 फरवरी 2027 से कम से कम दो साल तक कंपनी में काम करें, या अगर इससे पहले नौकरी छोड़ते हैं तो 2,00,000 रुपये चुकाएं।",
+    "प्रोबेशन खत्म होने के बाद इस्तीफा देने के लिए 90 दिनों का लिखित नोटिस दें।",
+    "नौकरी के दौरान और बाद में कंपनी की गोपनीय जानकारी को गुप्त रखें।",
+    "अंतिम भुगतान जारी होने से पहले कंपनी की सारी चीज़ें वापस करें।"
+  ],
+  "key_dates": [
+    {
+      "label": "जॉइनिंग डेट",
+      "value": "1 फरवरी 2027"
+    },
+    {
+      "label": "प्रोबेशन खत्म होता है",
+      "value": "31 जुलाई 2027 (जॉइनिंग डेट से छह महीने बाद)"
+    },
+    {
+      "label": "ट्रेनिंग बॉन्ड की न्यूनतम सेवा अवधि खत्म होती है",
+      "value": "31 जनवरी 2029 (जॉइनिंग डेट से दो साल बाद)"
+    },
+    {
+      "label": "कन्फर्मेशन के बाद इस्तीफे का नोटिस",
+      "value": "90 दिनों का लिखित नोटिस"
+    },
+    {
+      "label": "प्रोबेशन के दौरान नोटिस",
+      "value": "दोनों में से कोई भी पक्ष 15 दिनों का लिखित नोटिस दे सकता है"
+    },
+    {
+      "label": "कन्फर्मेशन के बाद कंपनी द्वारा नौकरी समाप्त करने का नोटिस",
+      "value": "30 दिनों का नोटिस या नोटिस के बदले सैलरी"
+    },
+    {
+      "label": "छुट्टी क्रेडिट चक्र",
+      "value": "प्रत्येक कैलेंडर वर्ष में 18 दिन, महीने के हिसाब से क्रेडिट होते हैं; साल के अंत में अप्रयुक्त छुट्टी समाप्त हो जाती है"
+    }
+  ],
+  "clauses": [
+    {
+      "quote": "The Company may extend the probation period at its sole discretion without assigning any reason.",
+      "risk": "check",
+      "meaning": "कंपनी जब चाहे आपके छह महीने के प्रोबेशन को बढ़ा सकती है, और उसे कोई कारण बताने की ज़रूरत नहीं है।",
+      "why_it_matters": "आपका प्रोबेशन तय समय से ज़्यादा लंबा चल सकता है, जिससे कन्फर्मेशन में देरी होगी।",
+      "ask_or_check": "पूछें कि प्रोबेशन बढ़ाने का फैसला कब और कैसे बताया जाएगा।"
+    },
+    {
+      "quote": "Variable pay, if any, shall be paid at the sole discretion of the Company and shall not form part of any entitlement.",
+      "risk": "check",
+      "meaning": "बोनस या वेरिएबल पे गारंटीड नहीं है; कंपनी तय करेगी कि इसे देना है या नहीं और कितना देना है।",
+      "why_it_matters": "आप इस पैसे का दावा नहीं कर सकते, भले ही आप अच्छा काम करें।",
+      "ask_or_check": "पूछें कि बोनस तय करने का आधार क्या है और पिछले साल कितना दिया गया था।"
+    },
+    {
+      "quote": "The Company may revise or restructure the remuneration from time to time, and such revision shall be binding on the Employee.",
+      "risk": "high",
+      "meaning": "कंपनी कभी भी आपकी सैलरी या पे स्ट्रक्चर बदल सकती है, और आपको इसे स्वीकार करना होगा।",
+      "why_it_matters": "आपकी सैलरी घटाई जा सकती है या उसकी संरचना बदली जा सकती है, और आप मना नहीं कर सकते।",
+      "ask_or_check": "पूछें कि सैलरी में बदलाव से पहले आपको कितना नोटिस मिलेगा।"
+    },
+    {
+      "quote": "The Employee may be required to work additional hours, including on weekends and public holidays, without additional compensation.",
+      "risk": "high",
+      "meaning": "आपको ओवरटाइम, वीकेंड और छुट्टियों के दिन काम करना पड़ सकता है, जिसके लिए कोई अतिरिक्त पैसे या बदले में छुट्टी नहीं मिलेगी।",
+      "why_it_matters": "आपका व्यक्तिगत समय प्रभावित हो सकता है और अतिरिक्त काम के लिए कोई भुगतान नहीं होगा।",
+      "ask_or_check": "पूछें कि ओवरटाइम कितनी बार और कितने घंटे का होगा।"
+    },
+    {
+      "quote": "The Employee may be transferred to any office, client site or affiliate of the Company in India or abroad at the Company's discretion.",
+      "risk": "check",
+      "meaning": "कंपनी आपकी सहमति के बिना आपको भारत या विदेश में किसी भी ऑफिस, क्लाइंट साइट या सहयोगी कंपनी में ट्रांसफ़र कर सकती है।",
+      "why_it_matters": "आपको अचानक दूसरी जगह जाना पड़ सकता है, भले ही वह आपके शहर से बाहर या विदेश में हो।",
+      "ask_or_check": "पूछें कि ट्रांसफ़र के मामले में रहने और यात्रा का खर्च कौन उठाएगा।"
+    },
+    {
+      "quote": "If the Employee resigns or is terminated for any reason before completing two (2) years, the Employee shall pay the Company a sum of Rs. 2,00,000 (Rupees Two Lakh only) as liquidated damages towards training costs.",
+      "risk": "high",
+      "meaning": "अगर आप दो साल पूरे होने से पहले नौकरी छोड़ते हैं या कंपनी आपको किसी भी कारण से निकालती है, तो आपको ट्रेनिंग लागत के रूप में 2,00,000 रुपये चुकाने होंगे।",
+      "why_it_matters": "जल्दी नौकरी छोड़ने पर आपको बड़ी राशि चुकानी पड़ेगी, भले ही कंपनी आपको निकाल दे।",
+      "ask_or_check": "पूछें कि क्या यह राशि तब भी देनी होगी अगर कंपनी गलत कारणों से आपको निकाल दे।"
+    },
+    {
+      "quote": "Unused leave shall lapse at the end of each calendar year and shall not be carried forward or encashed.",
+      "risk": "standard",
+      "meaning": "आप साल के अंत में अप्रयुक्त पेड लीव खो देंगे; इन्हें अगले साल में नहीं ले जा सकते और न ही इसके पैसे ले सकते हैं।",
+      "why_it_matters": "अगर आप छुट्टी नहीं लेते, तो उसका कोई लाभ नहीं मिलेगा।",
+      "ask_or_check": "पूछें कि क्या साल के अंत में बची छुट्टियों का कोई विकल्प है।"
+    },
+    {
+      "quote": "All work, inventions and software created by the Employee, whether or not during working hours and whether or not using Company resources, shall be the sole property of the Company.",
+      "risk": "high",
+      "meaning": "आप जो कुछ भी बनाते हैं, भले ही वह काम के घंटों के बाहर और कंपनी के उपकरणों के बिना बनाया गया हो, वह कंपनी की संपत्ति होगी।",
+      "why_it_matters": "आपके व्यक्तिगत प्रोजेक्ट या आविष्कार भी कंपनी के होंगे, आपके नहीं।",
+      "ask_or_check": "पूछें कि क्या अपने व्यक्तिगत प्रोजेक्ट्स के लिए कोई छूट मिलेगी।"
+    },
+    {
+      "quote": "The Employee shall not, for a period of two (2) years after termination, engage in any business competing with the Company anywhere in India.",
+      "risk": "high",
+      "meaning": "नौकरी छोड़ने के बाद दो साल तक आप भारत में कहीं भी प्रतिस्पर्धी व्यवसाय में शामिल नहीं हो सकते या शुरू नहीं कर सकते।",
+      "why_it_matters": "नौकरी छोड़ने के बाद दो साल तक इसी क्षेत्र में दूसरी नौकरी या अपना व्यवसाय शुरू करना मुश्किल होगा।",
+      "ask_or_check": "पूछें कि यह प्रतिबंध किन क्षेत्रों और भूमिकाओं पर लागू होता है।"
+    },
+    {
+      "quote": "The Employee shall not, for a period of one (1) year after termination, solicit any employee or client of the Company.",
+      "risk": "check",
+      "meaning": "नौकरी छोड़ने के बाद एक साल तक आप कंपनी के कर्मचारियों या क्लाइंट्स को अपने साथ ले जाने के लिए संपर्क नहीं कर सकते।",
+      "why_it_matters": "आप अपनी पुरानी टीम या क्लाइंट्स को नई जगह नहीं ले जा सकते।",
+      "ask_or_check": "पूछें कि क्या यह नियम उन क्लाइंट्स पर भी लागू होता है जिन्हें आपने खुद लाया हो।"
+    },
+    {
+      "quote": "During probation, either party may terminate this Agreement by giving fifteen (15) days' written notice.",
+      "risk": "standard",
+      "meaning": "प्रोबेशन के दौरान, आप या कंपनी 15 दिनों का लिखित नोटिस देकर नौकरी समाप्त कर सकते हैं।",
+      "why_it_matters": "प्रोबेशन के दौरान दोनों पक्ष आसानी से नौकरी छोड़ या समाप्त कर सकते हैं।",
+      "ask_or_check": "पूछें कि नोटिस पीरियड के दौरान सैलरी मिलेगी या नहीं।"
+    },
+    {
+      "quote": "After confirmation, the Employee shall give ninety (90) days' written notice of resignation. The Company may terminate the employment by giving thirty (30) days' notice or salary in lieu of notice.",
+      "risk": "high",
+      "meaning": "प्रोबेशन के बाद, आपको इस्तीफा देने के लिए 90 दिनों का लिखित नोटिस देना होगा; कंपनी को केवल 30 दिनों का नोटिस देना होगा या उसके बदले सैलरी देनी होगी।",
+      "why_it_matters": "आपको कंपनी की तुलना में बहुत लंबा नोटिस पीरियड पूरा करना होगा।",
+      "ask_or_check": "पूछें कि क्या नोटिस पीरियड कम करने का कोई विकल्प है।"
+    },
+    {
+      "quote": "The Company may terminate the employment immediately and without notice for misconduct, as determined by the Company.",
+      "risk": "high",
+      "meaning": "कंपनी तुरंत और बिना नोटिस के आपकी नौकरी समाप्त कर सकती है अगर वह तय करती है कि आपने गलत व्यवहार किया है।",
+      "why_it_matters": "कंपनी किसी भी समय आपको बिना चेतावनी या नोटिस के निकाल सकती है।",
+      "ask_or_check": "पूछें कि गलत व्यवहार की परिभाषा क्या है और फैसला कौन लेता है।"
+    },
+    {
+      "quote": "The Company may withhold the full and final settlement until the Employee completes the notice period and returns all Company property.",
+      "risk": "high",
+      "meaning": "कंपनी आपका अंतिम वेतन और बकाया राशि तब तक रोक सकती है जब तक आप अपना नोटिस पीरियड पूरा नहीं करते और कंपनी की सारी चीज़ें वापस नहीं करते।",
+      "why_it_matters": "नौकरी छोड़ने के बाद आपको अपने पैसे पाने में देरी हो सकती है।",
+      "ask_or_check": "पूछें कि सभी औपचारिकताएं पूरी करने के बाद अंतिम भुगतान कितने दिनों में मिलेगा।"
+    },
+    {
+      "quote": "The Employee shall indemnify the Company against all losses, damages and costs arising from any breach of this Agreement by the Employee.",
+      "risk": "high",
+      "meaning": "अगर आप समझौता तोड़ते हैं, तो आपको कंपनी के सभी नुकसान, क्षति और लागत का भुगतान करना होगा।",
+      "why_it_matters": "समझौते के किसी भी उल्लंघन के लिए आपको कंपनी को मुआवजा देना पड़ सकता है।",
+      "ask_or_check": "पूछें कि इस मुआवजे की कोई अधिकतम सीमा है या नहीं।"
+    },
+    {
+      "quote": "This Agreement shall be governed by the laws of India. The courts at Bengaluru shall have exclusive jurisdiction.",
+      "risk": "term",
+      "meaning": "किसी भी कानूनी विवाद का निपटारा केवल भारतीय कानून के तहत बेंगलुरु की अदालतों में होगा।",
+      "why_it_matters": "अगर विवाद होता है, तो आपको बेंगलुरु में ही कानूनी कार्रवाई करनी होगी।",
+      "ask_or_check": "पूछें कि क्या विवाद सुलझाने का कोई अन्य तरीका, जैसे मध्यस्थता, उपलब्ध है।"
+    }
+  ],
+  "legal_terms": [
+    {
+      "term": "liquidated damages",
+      "meaning": "लिक्विडेटेड डैमेजेज का मतलब है कि समझौता तोड़ने पर पहले से तय की गई एक निश्चित राशि चुकानी पड़ती है।"
+    },
+    {
+      "term": "sole discretion",
+      "meaning": "सोल डिस्क्रेशन का मतलब है कि कंपनी अपने मनमुताबिक फैसला ले सकती है और उसे कोई कारण बताने की ज़रूरत नहीं है।"
+    },
+    {
+      "term": "indemnify",
+      "meaning": "इन्डेम्निफाई का मतलब है कि अगर आप समझौता तोड़ते हैं तो कंपनी को हुए नुकसान की भरपाई आपको करनी होगी।"
+    },
+    {
+      "term": "exclusive jurisdiction",
+      "meaning": "एक्सक्लूसिव जुरिसडिक्शन का मतलब है कि कानूनी मामले केवल बेंगलुरु की अदालत में चलेंगे।"
+    }
+  ],
+  "missing_or_unusual": [
+    "किसी क्लॉज़ में यह नहीं बताया गया है कि नौकरी छोड़ने के बाद कंपनी कितने दिनों के भीतर आपका अंतिम भुगतान करेगी।",
+    "किसी क्लॉज़ में भविष्य निधि, ईएसआई, ग्रेच्युटी या अन्य वैधानिक लाभों का उल्लेख नहीं है।",
+    "किसी क्लॉज़ में यह नहीं बताया गया है कि 30 दिनों का नोटिस देकर नौकरी समाप्त करने पर कंपनी को नोटिस के बदले कितने दिनों की सैलरी देनी होगी।",
+    "किसी क्लॉज़ में आपके व्यक्तिगत आविष्कारों या कंपनी के काम से संबंधित नहीं होने वाले साइड प्रोजेक्ट्स की सुरक्षा का उल्लेख नहीं है।",
+    "किसी क्लॉज़ में आपकी ओर से कंपनी की जिम्मेदारी की अधिकतम सीमा तय नहीं की गई है।"
+  ]
+}

@@ -7,6 +7,8 @@ export const Scales = icon("m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z", "
 export const Chevron = icon("m6 9 6 6 6-6");
 export const Clock = icon("M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0", "M12 7v5l3 2");
 export const Tick = icon("m5 12 5 5 9-10");
+export const Languages = icon("m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6");
+export const Plus = icon("M12 5v14M5 12h14");
 export const Google = () => (
   <svg viewBox="0 0 48 48" aria-hidden="true">
     <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />

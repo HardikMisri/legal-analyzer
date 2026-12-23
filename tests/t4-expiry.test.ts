@@ -1,9 +1,12 @@
 // FR-10: documents expire after 3 or 7 days, can't be opened after that, and the daily job erases the file and its row.
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
+import { createTranslator } from "next-intl";
 import { daysLeft, deletes, expiry, reminder } from "../lib/expiry.ts";
+import { MESSAGES } from "../lib/language.ts";
 import { admin, fileExists, makeUser } from "../scripts/test-users.ts";
 
+const t = createTranslator({ locale: "en", messages: MESSAGES.en, namespace: "when" });
 let user: Awaited<ReturnType<typeof makeUser>>;
 before(async () => { user = await makeUser(); });
 after(() => user?.cleanUp());
@@ -15,11 +18,11 @@ test("guests get 3 days and accounts 7, counted from upload", () => {
 
 test("the date is shown with its year, in Indian time", () => {
   const now = Date.parse("2026-12-22T10:00:00Z");
-  assert.equal(deletes("2026-12-25T10:00:00Z", true, now), "Deletes on 25 December 2026");
-  assert.equal(deletes("2026-12-29T10:00:00Z", false, now), "Deletes in 7 days, on 29 December 2026");
-  assert.equal(deletes("2026-12-23T10:00:00Z", true, now), "Deletes tomorrow, on 23 December 2026");
-  assert.equal(deletes("2026-12-22T12:00:00Z", false, now), "Deletes today, on 22 December 2026");
-  assert.equal(reminder("2026-12-23T10:00:00Z", 1, now), "1 document deletes tomorrow");
+  assert.equal(deletes(t, "en", "2026-12-25T10:00:00Z", true, now), "Deletes on 25 December 2026");
+  assert.equal(deletes(t, "en", "2026-12-29T10:00:00Z", false, now), "Deletes in 7 days, on 29 December 2026");
+  assert.equal(deletes(t, "en", "2026-12-23T10:00:00Z", true, now), "Deletes tomorrow, on 23 December 2026");
+  assert.equal(deletes(t, "en", "2026-12-22T12:00:00Z", false, now), "Deletes today, on 22 December 2026");
+  assert.equal(reminder(t, "2026-12-23T10:00:00Z", 1, now), "1 document deletes tomorrow");
   assert.equal(daysLeft("2026-12-22T19:00:00Z", now), 1); // already the 23rd in India
 });
 

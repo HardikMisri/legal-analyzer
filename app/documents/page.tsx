@@ -1,5 +1,5 @@
 import { DocumentList } from "../../components/document-list.tsx";
-import { Analysis } from "../../lib/analysis/schema.ts";
+import { Saved } from "../../lib/analysis/schema.ts";
 import { asVisitor, visitor, type Row } from "../../lib/supabase.ts";
 
 export default async function Page() {
@@ -7,8 +7,8 @@ export default async function Page() {
   const { data, error } = who ? await (await asVisitor()).from("documents").select().not("result", "is", null).order("created_at", { ascending: false }) : { data: [], error: null };
   if (error) throw new Error("documents not loaded");
   const items = (data as Row[]).map(({ id, name, expires_at, result }) => {
-    const { overview } = Analysis.parse(result);
-    return { id, name, expires_at, type: title(overview.document_type), risk: overview.overall_risk };
+    const { overview, hi } = Saved.parse(result);
+    return { id, name, expires_at, type: { en: title(overview.document_type), hi: hi?.overview.document_type }, risk: overview.overall_risk };
   });
   return <DocumentList who={who} items={items} />;
 }

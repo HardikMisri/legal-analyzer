@@ -1,14 +1,19 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { Label, type Clause } from "./risk.tsx";
+import { explained, PARTS, SAMPLE } from "../lib/sample.ts";
+import { useLanguage } from "./language.tsx";
+import { Label } from "./risk.tsx";
 
 // The contract on the home page. Picking a highlighted clause shows its explanation.
-export function Example({ parts }: { parts: { heading: string; clause: Clause }[] }) {
+export function Example() {
+  const t = useTranslations("home");
+  const { clauses } = explained(SAMPLE, useLanguage());
   const [on, setOn] = useState(0);
   const [touched, setTouched] = useState(false); // the opening animation plays once
   const answer = useRef<HTMLDivElement>(null);
-  const { clause } = parts[on];
+  const clause = clauses[PARTS[on].n];
 
   useEffect(() => {
     if (!touched) return;
@@ -18,12 +23,12 @@ export function Example({ parts }: { parts: { heading: string; clause: Clause }[
 
   const pick = (i: number) => { setTouched(true); setOn(i); };
   return (
-    <figure className={`example${touched ? "" : " intro"}`} aria-label="Example from the sample employment contract">
+    <figure className={`example${touched ? "" : " intro"}`} aria-label={t("example")}>
       <div className="sheet">
-        {parts.map((p, i) => (
+        {PARTS.map((p, i) => (
           <div key={p.heading}>
             <h3>{p.heading}</h3>
-            <p><span className={`pen ${p.clause.risk}`} role="button" tabIndex={0} aria-pressed={i === on} onClick={() => pick(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } }}>{p.clause.quote}</span></p>
+            <p><span className={`pen ${clauses[p.n].risk}`} role="button" tabIndex={0} aria-pressed={i === on} onClick={() => pick(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } }}>{clauses[p.n].quote}</span></p>
           </div>
         ))}
       </div>

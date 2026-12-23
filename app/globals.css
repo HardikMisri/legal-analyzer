@@ -5,7 +5,7 @@
   --r:10px; --ease:cubic-bezier(.23,1,.32,1); --drawer:cubic-bezier(.32,.72,0,1);
 }
 * { box-sizing:border-box }
-body { margin:0; color:var(--ink); background:var(--page); font:16px/1.55 var(--font),system-ui,sans-serif; -webkit-font-smoothing:antialiased }
+body { margin:0; color:var(--ink); background:var(--page); font:16px/1.55 var(--font),var(--font-hindi),system-ui,sans-serif; -webkit-font-smoothing:antialiased }
 h1,h2,h3,p,ul,dl,dd,figure { margin:0 } ul { padding:0; list-style:none }
 h1,h2 { font-weight:560; letter-spacing:-.022em; text-wrap:balance }
 .soft { color:var(--soft) } .small { font-size:.875rem }
@@ -63,7 +63,7 @@ html { scroll-behavior:smooth } .home { background:var(--ground) } .wrap { max-w
 .paper { max-width:720px; padding:40px 36px 40px 82px; font:17px/1.65 "Iowan Old Style","Palatino Linotype",Georgia,serif; color:#26302c; overflow-wrap:anywhere } .paper p { margin:0 0 12px; position:relative }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .paper .tag { left:-76px } mark { color:inherit; padding:2px 0; cursor:pointer; animation:draw .5s var(--ease) backwards; animation-delay:calc(min(var(--n),5)*60ms + .1s) } @media (hover:hover) and (pointer:fine) { mark:hover { box-shadow:0 2px 0 currentColor } } mark[aria-current=true] { box-shadow:0 2px 0 var(--ink) }
-.tag { position:absolute; width:64px; text-align:right; font:600 13px/1.65 var(--font),system-ui,sans-serif }
+.tag { position:absolute; width:64px; text-align:right; font:600 13px/1.65 var(--font),var(--font-hindi),system-ui,sans-serif }
 .zoom { position:sticky; float:right; top:0; z-index:2; display:flex; margin-bottom:-44px; background:#fff; border-radius:var(--r); box-shadow:0 4px 14px rgb(12 42 33/.18) } .zoom button { padding:0; width:44px; font-size:1.25rem } .zoom button:hover { background:#f0f4f2 }
 
 .panel { background:var(--page); display:flex; flex-direction:column; min-height:0; border-left:1px solid var(--line) } .grab { display:none }
@@ -233,3 +233,19 @@ mark.pen,.sheet .pen { transition:filter .18s ease }
 }
 .hint { margin:-6px 0 14px } .sticky p { margin-top:6px } .plainpage .hero { align-items:center; padding-block:0 } .plainpage .tip { margin-top:22px } .tip .primary { min-height:44px; font-size:1rem }
 @media (min-width:861px) { .plainpage .row > .primary { margin-top:10px } }
+
+/* T5: language button, taken from the approved design, design/t5.html */
+.lang { padding:0 12px; gap:7px; font-weight:560; white-space:nowrap; flex:none } .lang svg { width:19px; height:19px; color:var(--soft) } .lang:hover { background:rgb(12 42 33/.07) }
+.nav nav,.bar nav { gap:8px 10px } .nav .brand,.nav nav a,.bar nav a { white-space:nowrap } .again svg { display:none }
+.door > .lang { position:absolute; right:28px; top:16px }
+.other { background:var(--ground); border-radius:14px; padding:14px 16px; margin:12px 0 4px } .other .problem { margin:10px 0 0 } .other .row { margin-top:12px } .other .row button { min-height:44px; font-size:1rem; padding:0 16px }
+@media (max-width:860px) {
+  .again span { display:none } .again svg { display:block } .bar .again { width:44px; min-height:44px; padding:0; justify-content:center }
+  .nav nav,.bar nav { gap:4px } .nav a.second { padding:0 13px } .nav .lang,.bar .lang { padding:0 8px }
+  .gate { position:relative } .door { position:static } .door > .lang { right:12px; top:10px; z-index:5; color:#fff } .door > .lang svg { color:#9fe0c4 }
+}
+/* Hindi needs no tight letter spacing, and room above and below for its vowel signs */
+:lang(hi) .small { font-size:.9375rem }
+:lang(hi):is(h1,h2,h3,button,a) { letter-spacing:0 } :lang(hi) h1 { line-height:1.24 } :lang(hi) .hero h1 { font-size:clamp(2.1rem,4.2vw,3.4rem); line-height:1.2 } :lang(hi) .plainpage h1 { font-size:clamp(2rem,3.8vw,2.9rem); line-height:1.24 }
+:lang(hi) :is(.panel,.answer,.sticky,.lead,.care,.find,.find p,.door) { line-height:1.65 } :lang(hi) :is(.clause .say,.links a,.sticky strong) { line-height:1.55 } :lang(hi) :is(.finds h2,.care h2,.head h1) { line-height:1.3 }
+@media (max-width:860px) { :lang(hi) .sticky { line-height:1.4 } }

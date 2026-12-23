@@ -6,5 +6,5 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   const who = await visitor();
   if (who && !who.guest) redirect("/documents");
   const { problem } = await searchParams;
-  return <Gate start="signin" notice={problem ? "That link didn't work here. If you've just confirmed your email, sign in below. Otherwise ask for a new link." : undefined} />;
+  return <Gate start="signin" notice={problem ? "bad_link" : undefined} />;
 }

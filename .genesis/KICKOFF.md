@@ -4,11 +4,11 @@
 
 - objective: Responsive website where a person uploads a PDF, DOCX or phone photo of an unfamiliar document and gets a plain-language explanation in English or Hindi, with risky clauses colour-highlighted on the document.
 - phase/status: build/active
-- active task: T5 — English and Hindi screens and analysis, with a language switch on every screen
+- active task: T6 — Ask tab with 3 follow-up questions per document; the 4th shows the demo subscription/consult screen
 - blocker: none
 - next action: Run the task pre-flight.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
-- gates: build:pending, keys-match:pending, switch-e2e:pending
+- gates: build:pending, limit-e2e:pending
 - recent failures: none
 
 ## Resume
@@ -19,10 +19,10 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: 678dfd6bde8887265b677b3747b645cbf41f45822ef5aeb32d241b0fae519941. Use --since only after receiving that full packet; kickoff is not the packet.
-- DECISION-ed72e073: T2 screens
-- DECISION-05e9f9e5: D10 React Bits
-- DECISION-220f3920: D2 Languages
+Context fingerprint: f7ffe1ef74f5aef465ca816799cc8019eac2bda5e6c94829d7fd92cdb02425c3. Use --since only after receiving that full packet; kickoff is not the packet.
+- DECISION-656dafe8: D6 Follow-ups
+- DECISION-a62bc70a: T6: guest documents are not saved
+- DECISION-54826ecb: Follow-ups per document
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Keep going on authorized work: stop only for a Genesis gate, an unauthorized irreversible or outward action, or a real blocker. Look before asking the human for a fact. A build task ends at an opened pull request unless pushing is restricted.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

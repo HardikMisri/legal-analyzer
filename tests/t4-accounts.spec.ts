@@ -50,6 +50,17 @@ test("sign in, open a saved document, delete it, sign out", async ({ page, user,
   await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
 });
 
+test("deleting an open document while signed in shows the stick man", async ({ page, user, isMobile }) => {
+  const doc = await user.addDocument("Offer letter.pdf");
+  await signIn(page, user);
+  await expect(page).toHaveURL(/\/documents$/);
+  await page.goto(`/documents/${doc.id}`);
+  await page.getByRole("button", { name: "Delete now" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
+  await expect(page.getByRole("heading", { name: "Document deleted" })).toBeVisible();
+  await expect(page.locator(".reader.bye")).toBeVisible({ visible: !isMobile });
+});
+
 test("somebody else's or an expired document can't be opened", async ({ page, user }) => {
   const other = await makeUser();
   try {
@@ -70,7 +81,7 @@ test("somebody else's or an expired document can't be opened", async ({ page, us
   } finally { await other.cleanUp(); }
 });
 
-test("a guest sees a red date and can delete now or sign in to keep it", async ({ page, isMobile }) => {
+test("a guest sees a red date and can delete now or sign in to keep it", async ({ page }) => {
   await page.route("**/api/upload", (r) => r.fulfill({ json: { id: "00000000-0000-4000-8000-000000000000", url: "/fake-storage" } }));
   await page.route("**/fake-storage", (r) => r.fulfill({ status: 200 }));
   await page.route("**/api/analyze", (r) => r.fulfill({ json: { id: "00000000-0000-4000-8000-000000000000", guest: true, expires_at: new Date(Date.now() + 3 * 86_400_000).toISOString(), result } }));
@@ -85,7 +96,7 @@ test("a guest sees a red date and can delete now or sign in to keep it", async (
   await expect(page.getByRole("heading", { name: "Document deleted" })).toBeVisible();
   await expect(page.getByRole("status")).toContainText("employment-contract.pdf and its explanation were deleted");
   await expect(page.getByRole("button", { name: "Choose file" })).toBeVisible();
-  await expect(page.locator(".reader")).toBeVisible({ visible: !isMobile });
+  await expect(page.locator(".reader")).toHaveCount(0); // the stick man is only for people who are signed in
   expect(await fits(page)).toBe(true);
 });
 

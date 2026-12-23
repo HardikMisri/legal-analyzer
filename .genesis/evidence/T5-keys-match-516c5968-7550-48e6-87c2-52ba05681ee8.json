@@ -1,0 +1,30 @@
+{
+  "task": "T5",
+  "gate": "keys-match",
+  "kind": "command",
+  "attempt": "516c5968-7550-48e6-87c2-52ba05681ee8",
+  "command": "node --test tests/t5-i18n.test.ts",
+  "started_at": "2026-12-23T06:04:15.047Z",
+  "observed_at": "2026-12-23T06:04:15.414Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "✔ both languages have the same texts, none empty (0.7265ms)\n✔ both languages fill in the same names, dates and numbers (11.4705ms)\n✔ Hindi uses the word Hardik chose for delete (0.108333ms)\n✔ dates and counts read naturally in Hindi (2.727584ms)\n✔ Hindi keeps every quote and rating, even if the model tries to change them (1.638792ms)\n✔ a Hindi answer that skips a clause is refused (0.412292ms)\n✔ a document without clauses, such as a resume, works too (0.275166ms)\n✔ the sample has the same quotes and ratings in both languages (0.159042ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 94.056917\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "8605fd108e04f185bf109daa412bbf228752fc31",
+    "dirty": true
+  },
+  "source_hash": "f01dfe58d63cdec5dd161583954e758a7fc09583336e963107407b9d6c87c5dd",
+  "before_hash": "f01dfe58d63cdec5dd161583954e758a7fc09583336e963107407b9d6c87c5dd",
+  "config_hash": "548beba39272bc377d077f7bc58c20291a0410fa819e2e59ae2929bffd7f36f7",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "8f44a2a5ea3f008a24eff2ef987df12aaf936f93cd8c01a7554eff57c15d9abb"
+}

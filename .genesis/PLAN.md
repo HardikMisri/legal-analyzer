@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: Hardik at 2026-12-22T17:22:50.029Z
+- plan approval: Hardik at 2026-12-23T05:55:58.080Z
 
 ## Tasks
 
@@ -42,7 +42,7 @@
 
 ### T5 — English and Hindi screens and analysis, with a language switch on every screen
 
-- state/risk: active / low
+- state/risk: done / low
 - requirements: FR-2, AC-5
 - scope: not bounded
 - gates: build: npm run build, keys-match: node --test tests/t5-i18n.test.ts, switch-e2e: npx playwright test tests/t5-language.spec.ts
@@ -50,7 +50,7 @@
 
 ### T6 — Ask tab with 3 follow-up questions per document; the 4th shows the demo subscription/consult screen
 
-- state/risk: queued / low
+- state/risk: active / low
 - requirements: FR-6, AC-6
 - scope: not bounded
 - gates: build: npm run build, limit-e2e: npx playwright test tests/t6-questions.spec.ts

@@ -20,7 +20,7 @@ Users reach the site from phone and desktop browsers. Guests can analyse; signed
 
 - FR-1: Upload — accept PDF, DOCX, JPG/PNG (camera on phones), max 50 MB per file; text is read from images.
 - FR-2: Language — user picks English or Hindi; UI and analysis follow the choice.
-- FR-3: Analysis — produce one structured JSON result per document with overview (type, parties, 2-3 sentence purpose, overall risk), asks_of_you, key_dates, clauses[] (exact quoted text, plain meaning, risk high/check/term/standard, why it matters, what to ask), legal_terms[], missing_or_unusual[]. Hindi output is generated directly in Hindi.
+- FR-3: Analysis — produce one structured JSON result per document with overview (type, parties, 2-3 sentence purpose, overall risk), asks_of_you, key_dates, clauses[] (exact quoted text, plain meaning, risk high/check/term/standard, why it matters, what to ask), legal_terms[], missing_or_unusual[]. The clauses, quotes and risk ratings are decided once, in English; the Hindi explanation is then written in Hindi from the document itself to match them, so the ratings never change with the language.
 - FR-4: Document view — show the original pages with each flagged clause highlighted in its risk colour (red high, amber check, blue term, none standard), located by the exact quoted text.
 - FR-5: Bottom sheet — Summary, Clauses and Ask tabs; drags between peek, half and full height; tapping a highlight scrolls to its explanation; side panel on desktop.
 - FR-6: Follow-up questions — max 3 per document, counted separately for each document (5 documents give 15 questions, 3 on each); the 4th attempt shows a demo subscription / "consult a lawyer" screen.

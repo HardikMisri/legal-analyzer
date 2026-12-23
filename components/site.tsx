@@ -1,30 +1,35 @@
+import { useTranslations } from "next-intl";
 import { signOut } from "../app/actions.ts";
 import { Scales } from "./icons.tsx";
+import { LanguageButton } from "./language.tsx";
 
 export type Who = { id: string; guest: boolean; email?: string } | null | undefined;
 
 // The round button for people who are signed in. Guests get "Sign in" from the header instead.
 export function Account({ who }: { who: Who }) {
+  const t = useTranslations("nav");
   if (!who || who.guest) return null;
   return (
     <>
-      <button className="avatar" popoverTarget="account" aria-label="Your account">{(who.email ?? "?")[0].toUpperCase()}</button>
+      <button className="avatar" popoverTarget="account" aria-label={t("account")}>{(who.email ?? "?")[0].toUpperCase()}</button>
       <div className="menu" id="account" popover="auto">
         <p className="small soft">{who.email}</p>
-        <a href="/documents">My documents</a>
-        <form action={signOut}><button>Sign out</button></form>
+        <a href="/documents">{t("myDocuments")}</a>
+        <form action={signOut}><button>{t("signOut")}</button></form>
       </div>
     </>
   );
 }
 
-export const SiteHeader = ({ who }: { who: Who }) => (
-  <header className="wrap nav"><a className="brand" href="/"><Scales />Legal Analyzer</a><nav>{who && !who.guest ? <Account who={who} /> : <a className="second" href="/signin">Sign in</a>}</nav></header>
-);
+export function SiteHeader({ who }: { who: Who }) {
+  const t = useTranslations("nav");
+  return <header className="wrap nav"><a className="brand" href="/"><Scales />Legal Analyzer</a><nav><LanguageButton />{who && !who.guest ? <Account who={who} /> : <a className="second" href="/signin">{t("signIn")}</a>}</nav></header>;
+}
 
-export const SiteFooter = ({ reader, bye }: { reader?: "documents" | "deleted"; bye?: string }) => (
-  <footer className="foot"><div className="wrap"><span>© 2026 Legal Analyzer. Built by Hardik.</span><span>Not legal advice. <a href="/privacy">Privacy</a></span></div>{reader && <Reader key={bye} place={reader} bye={reader === "deleted" || !!bye} />}</footer>
-);
+export function SiteFooter({ reader, bye }: { reader?: "documents" | "deleted"; bye?: string }) {
+  const t = useTranslations("foot");
+  return <footer className="foot"><div className="wrap"><span>{t("copyright")}</span><span>{t("notAdvice")} <a href="/privacy">{t("privacy")}</a></span></div>{reader && <Reader key={bye} place={reader} bye={reader === "deleted" || !!bye} />}</footer>;
+}
 
 // The stick man who sits on the footer: he looks up at the documents, watches a deleted page fall, then waves. Decoration only.
 function Reader({ place, bye }: { place: "documents" | "deleted"; bye: boolean }) {

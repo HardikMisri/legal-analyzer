@@ -1,17 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Analysis } from "../lib/analysis/schema.ts";
-import saved from "../samples/employment-contract.result.json";
-
-const { clauses } = Analysis.parse(saved);
-const PARTS = [["4. TRAINING BOND", "If the Employee resigns"], ["7. NON-COMPETE", "The Employee shall not, for a period of two (2) years"], ["8. TERMINATION", "The Company may withhold"]]
-  .map(([heading, start]) => ({ heading, clause: clauses.find((c) => c.quote.startsWith(start))! }));
+import { explained, PARTS, SAMPLE } from "../lib/sample.ts";
+import { useLanguage } from "./language.tsx";
 
 // A stack of contract pages. Picking a clause highlights it and explains it on the note; the top page follows the mouse a little.
 export function Papers() {
   const [on, setOn] = useState(0);
-  const { clause } = PARTS[on];
+  const { clauses } = explained(SAMPLE, useLanguage());
+  const clause = clauses[PARTS[on].n];
   return (
     <>
       <div className="stack" onPointerMove={(e) => {
@@ -25,8 +22,8 @@ export function Papers() {
         <div className="leaf top">
           {PARTS.map((p, i) => (
             <div key={p.heading} className={i ? "rest" : undefined}>
-              <h3>{p.heading}</h3>
-              <p><span className={`pen ${p.clause.risk}`} role="button" tabIndex={0} aria-pressed={i === on} onClick={() => setOn(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOn(i); } }}>{p.clause.quote}</span></p>
+              <h3>{p.heading.replace(" AND NON-SOLICITATION", "")}</h3>
+              <p><span className={`pen ${clauses[p.n].risk}`} role="button" tabIndex={0} aria-pressed={i === on} onClick={() => setOn(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOn(i); } }}>{clauses[p.n].quote}</span></p>
             </div>
           ))}
         </div>

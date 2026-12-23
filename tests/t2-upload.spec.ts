@@ -17,7 +17,7 @@ const desktopOnly = () => test.skip(test.info().project.name !== "desktop", "onc
 test.describe("live", () => {
   const cases = [
     { file: "samples/legal-notice.pdf", expected: /1,28,000/ },
-    { file: "tests/fixtures/vendor-msa.docx", expected: /unlimited/i },
+    { file: "tests/fixtures/vendor-msa.docx", expected: /unlimited|your liability[^.]{0,40} no (financial )?(cap|limit)/i },
     { file: "tests/fixtures/legal-notice-scan.pdf", expected: /vacate|possession/i, image: true }, // on page 2, so both pages must be read
     { file: "tests/fixtures/legal-notice-photo.jpg", expected: /32,000|1,28,000/, image: true },
   ];

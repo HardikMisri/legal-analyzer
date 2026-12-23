@@ -1,17 +1,17 @@
 import { GoogleGenAI } from "@google/genai";
+import { z } from "zod";
 import { Problem } from "../problems.ts";
 import { read, type Part } from "./read.ts";
+import { hindiPrompt, hindiSchema, withHindi } from "./hindi.ts";
 import { Analysis, analysisJsonSchema } from "./schema.ts";
-
-export type Language = "en" | "hi";
 
 const NEMOTRON = "nvidia/nemotron-3.5-super-vl:free"; // main model, via OpenRouter
 const GEMINI = "gemini-3.8-flash"; // alternative: set AI_PROVIDER=gemini
 
-const PROMPT = (lang: Language, isImage: boolean) => `You explain legal and business documents to a non-lawyer in India.
+const PROMPT = (isImage: boolean) => `You explain legal and business documents to a non-lawyer in India.
 The reader is the person who was handed the document: the employee, vendor, borrower or recipient of the notice.
 Read the attached document and fill the JSON schema.
-- Write every field in ${lang === "hi" ? "simple Hindi (Devanagari)" : "plain, simple English"}, EXCEPT "quote".
+- Write every field in plain, simple English, EXCEPT "quote".
 - "quote" must be copied exactly, character for character, from the document in its original language. Keep each quote to one sentence or clause; never paraphrase, join or shorten it.
 - purpose: 2 to 4 full sentences a busy reader could act on: what the document does and for whom, the main money and dates, and who it favours. Address the reader as "you".
 - If it is not a contract or notice (for example a resume, letter, invoice or form), still say what it is and explain it in purpose. Leave every list that does not apply empty, use overall_risk "low" unless something really could harm the reader, and never invent clauses.
@@ -20,19 +20,26 @@ ${isImage ? '- If the image is too blurred to read, set document_type to "unread
 - A clause that caps what the other side owes the reader, or leaves the reader's own liability uncapped, is "high".
 - asks_of_you: what the document itself requires the reader to do, pay or stop doing, with amounts and deadlines. Never put your own advice here.
 - missing_or_unusual: at most 6 items. Common protections for the reader that are absent, or oddities that no single clause shows. Do not repeat points already made in clauses.
+- The text of a PDF can have missing or broken letters, especially in Hindi. Work out ordinary words from the sentence, but never guess a name: if a person's name looks incomplete, use their role instead, such as "the lawyer".
+- Never add a detail the document does not state, such as the date a charge starts from.
 - Be specific: amounts, days, dates. Do not give legal advice; suggest what to ask or check.`;
 
 // The website's server is stopped after 300 seconds, so give up a little earlier and say so properly.
 const TIME_LIMIT = 270_000;
 
-export async function analyze(file: Uint8Array, mimeType: string, lang: Language): Promise<Analysis> {
-  const parts = await read(file, mimeType);
-  const isImage = parts.some((part) => "data" in part);
-  const ask = process.env.AI_PROVIDER === "gemini" ? askGemini : askNemotron;
-  const answer = await ask(parts, PROMPT(lang, isImage), AbortSignal.timeout(TIME_LIMIT)).catch((e: Error) => {
+// One question to the model. The answer is JSON in the given schema.
+async function ask(parts: Part[], prompt: string, schema: object): Promise<unknown> {
+  const model = process.env.AI_PROVIDER === "gemini" ? askGemini : askNemotron;
+  const answer = await model(parts, prompt, schema, AbortSignal.timeout(TIME_LIMIT)).catch((e: Error) => {
     throw e.name === "TimeoutError" ? new Problem("busy", "time limit") : e;
   });
-  const result = Analysis.parse(JSON.parse(answer));
+  return JSON.parse(answer);
+}
+
+export async function analyze(file: Uint8Array, mimeType: string): Promise<Analysis> {
+  const parts = await read(file, mimeType);
+  const isImage = parts.some((part) => "data" in part);
+  const result = Analysis.parse(await ask(parts, PROMPT(isImage), analysisJsonSchema));
   // Only a photo or scan can be too blurred to read; for other files we already have the text.
   if (isImage && result.overview.document_type.toLowerCase() === "unreadable") throw new Problem("unreadable", "said by the model");
   result.asks_of_you = result.asks_of_you.map(tidy);
@@ -40,10 +47,16 @@ export async function analyze(file: Uint8Array, mimeType: string, lang: Language
   return result;
 }
 
+// The Hindi explanation of a document that already has an English one.
+export async function inHindi(file: Uint8Array, mimeType: string, en: Analysis): Promise<Analysis> {
+  const schema = hindiSchema(en);
+  return withHindi(en, schema.parse(await ask(await read(file, mimeType), hindiPrompt(en), z.toJSONSchema(schema))));
+}
+
 // The model sometimes starts list items with stray marks such as ": " or ">>> ".
 export const tidy = (item: string) => item.replace(/^[\s:>*•-]+/, "").replace(/^./u, (c) => c.toUpperCase());
 
-async function askNemotron(parts: Part[], prompt: string, signal: AbortSignal): Promise<string> {
+async function askNemotron(parts: Part[], prompt: string, schema: object, signal: AbortSignal): Promise<string> {
   const content = parts.map((part) => {
     if ("text" in part) return { type: "text", text: part.text };
     return { type: "image_url", image_url: { url: `data:${part.mimeType};base64,${part.data}` } };
@@ -51,7 +64,7 @@ async function askNemotron(parts: Part[], prompt: string, signal: AbortSignal): 
   const body = JSON.stringify({
     model: NEMOTRON,
     messages: [{ role: "user", content: [{ type: "text", text: prompt }, ...content] }],
-    response_format: { type: "json_schema", json_schema: { name: "analysis", strict: true, schema: analysisJsonSchema } },
+    response_format: { type: "json_schema", json_schema: { name: "analysis", strict: true, schema } },
     provider: { require_parameters: true, max_price: { prompt: 0, completion: 0 } }, // free only: refuse rather than pay
     temperature: 0.2,
     reasoning: { enabled: false }, // measured 2026-12-21: 67 s instead of 269 s on the loan sample, quotes still exact
@@ -80,7 +93,7 @@ async function askNemotron(parts: Part[], prompt: string, signal: AbortSignal): 
   }
 }
 
-async function askGemini(parts: Part[], prompt: string, signal: AbortSignal): Promise<string> {
+async function askGemini(parts: Part[], prompt: string, schema: object, signal: AbortSignal): Promise<string> {
   const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
     httpOptions: { retryOptions: { attempts: 4, initialDelay: 5 } }, // free tier often returns 503 "high demand" or 429
@@ -88,7 +101,7 @@ async function askGemini(parts: Part[], prompt: string, signal: AbortSignal): Pr
   const res = await ai.models.generateContent({
     model: GEMINI,
     contents: [...parts.map((part) => ("text" in part ? part : { inlineData: part })), { text: prompt }],
-    config: { responseMimeType: "application/json", responseJsonSchema: analysisJsonSchema, temperature: 0.2, abortSignal: signal },
+    config: { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0.2, abortSignal: signal },
   });
   return res.text ?? "";
 }

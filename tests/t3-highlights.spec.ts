@@ -109,6 +109,23 @@ test("Hindi explanations still highlight the English document", async ({ page })
   await expect.poll(async () => new Set(await highlights(page).evaluateAll((all) => all.map((m) => m.getAttribute("data-clause")))).size).toBe(flagged(result));
 });
 
+test("a Hindi PDF is highlighted although letters are missing from its text", async ({ page }) => {
+  const result = load("tests/fixtures/hindi-legal-notice.result.json"); // a real answer from the model
+  await analyse(page, "samples/hindi-legal-notice.pdf", result);
+  await expect.poll(async () => new Set(await highlights(page).evaluateAll((all) => all.map((m) => m.getAttribute("data-clause")))).size).toBe(flagged(result));
+  await highlights(page).nth(2).click();
+  await expectExplained(page, 2);
+});
+
+test("a Hindi quote needs a close match with the same amounts", () => {
+  const text = ["बकाया रा श पर 4 प्र तशत शुल्क द य होगा।", "नो टस का खच  5,500 रुपये आपको वहन करना होगा।"];
+  const found = (quote: string) => locate([quote], text)[0]?.map((p) => p.run) ?? null;
+  expect(found("नोटिस का खर्च 5,500 रुपये आपको वहन करना होगा।")).toEqual([1]);
+  expect(found("नोटिस का खर्च 6,500 रुपये आपको वहन करना होगा।")).toBeNull();
+  expect(found("कंपनी आपके गिरवी रखे वाहन को बेच सकती है।")).toBeNull();
+  expect(locate(["The Company may keep the deposit"], ["The Company may keep a deposit"])[0]).toBeNull(); // English must match exactly
+});
+
 test("a clause that can't be found is still listed, with its wording", async ({ page }) => {
   const result = load("samples/employment-contract.result.json");
   result.clauses[2].quote = "This sentence is not in the document.";

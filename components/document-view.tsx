@@ -1,10 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { PDFPageProxy } from "pdfjs-dist";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { extension } from "../lib/files.ts";
 import { locate, type Piece } from "../lib/locate.ts";
-import { LABEL, TAG, type Clause } from "./risk.tsx";
+import type { Clause } from "./risk.tsx";
 
 type Box = { left: number; top: number; width: number; height: number }; // per cent of the page
 type Page = { page: PDFPageProxy; ratio: number; text: string; hits: { clause: number; boxes: Box[] }[] };
@@ -15,6 +16,9 @@ const PAGE_WIDTH = 760;
 const LABEL_ROOM = 9; // per cent of the page width that the risk labels need
 
 export function DocumentView({ file, name, clauses, current, onPick, onFound }: Props) {
+  const t = useTranslations("view");
+  const tag = useTranslations("tag");
+  const label = useTranslations("risk");
   const [doc, setDoc] = useState<Doc>();
   const [zoom, setZoom] = useState(1);
   const [room, setRoom] = useState(0);
@@ -41,29 +45,29 @@ export function DocumentView({ file, name, clauses, current, onPick, onFound }: 
   const noHighlights = doc?.kind === "photo" || (doc?.kind === "pdf" && !doc.found);
   let n = 0; // order in which highlights are drawn in
   return (
-    <main className="doc" ref={view} aria-label="Your document" tabIndex={0} aria-busy={!doc}>
-      {!doc && <p className="note" role="status">Opening your document…</p>}
-      {doc?.kind === "failed" && <p className="note">We can&apos;t show this document here. Every clause is still explained.</p>}
-      {noHighlights && <p className="note">Highlights aren&apos;t available for photos and scans. Every clause is still explained.</p>}
+    <main className="doc" ref={view} aria-label={t("label")} tabIndex={0} aria-busy={!doc}>
+      {!doc && <p className="note" role="status">{t("opening")}</p>}
+      {doc?.kind === "failed" && <p className="note">{t("failed")}</p>}
+      {noHighlights && <p className="note">{t("noHighlights")}</p>}
       {doc?.kind === "photo" && <img className="photo" src={doc.url} alt={name} />}
       {doc?.kind === "docx" && <Paragraphs {...doc} clauses={clauses} current={current} onPick={onPick} />}
       {doc?.kind === "pdf" && room > 0 && (
         <>
           <div className="zoom">
-            <button aria-label="Zoom out" disabled={zoom === 1} onClick={() => setZoom(zoom - 0.5)}>−</button>
-            <button aria-label="Zoom in" disabled={zoom === 3} onClick={() => setZoom(zoom + 0.5)}>+</button>
+            <button aria-label={t("zoomOut")} disabled={zoom === 1} onClick={() => setZoom(zoom - 0.5)}>−</button>
+            <button aria-label={t("zoomIn")} disabled={zoom === 3} onClick={() => setZoom(zoom + 0.5)}>+</button>
           </div>
           {doc.pages.map((p, i) => (
-            <PageView key={i} {...p} gutter={doc.gutter} width={Math.min(room, PAGE_WIDTH) * zoom} label={`Page ${i + 1} of ${doc.pages.length}`}>
+            <PageView key={i} {...p} gutter={doc.gutter} width={Math.min(room, PAGE_WIDTH) * zoom} label={t("page", { page: i + 1, pages: doc.pages.length })}>
               {p.hits.filter((h) => clauses[h.clause].risk !== "standard" || h.clause === current).map(({ clause, boxes }) => {
                 const { risk, quote } = clauses[clause];
                 const wide = (x: number) => (x * (100 - doc.gutter)) / 100;
                 const look = (b: Box) => ({ left: `${doc.gutter + wide(b.left)}%`, top: `${b.top}%`, width: `${wide(b.width)}%`, height: `${b.height}%`, "--n": n }) as React.CSSProperties;
                 n++;
                 return [
-                  <span key={`${clause}t`} className={`tag ${risk}`} aria-hidden="true" style={{ top: `${boxes[0].top}%`, right: `${101 - doc.gutter - wide(doc.margin)}%` }}>{TAG[risk]}</span>,
+                  <span key={`${clause}t`} className={`tag ${risk}`} aria-hidden="true" style={{ top: `${boxes[0].top}%`, right: `${101 - doc.gutter - wide(doc.margin)}%` }}>{risk !== "standard" && tag(risk)}</span>,
                   ...boxes.map((b, k) => k === 0
-                    ? <button key={`${clause}-0`} className={`pen hl ${risk}`} data-clause={clause} data-on={clause === current} aria-pressed={clause === current} aria-label={`${LABEL[risk]}: ${quote}`} style={look(b)} onClick={() => onPick(clause)} />
+                    ? <button key={`${clause}-0`} className={`pen hl ${risk}`} data-clause={clause} data-on={clause === current} aria-pressed={clause === current} aria-label={`${label(risk)}: ${quote}`} style={look(b)} onClick={() => onPick(clause)} />
                     : <span key={`${clause}-${k}`} className={`pen hl ${risk}`} data-on={clause === current} aria-hidden="true" style={look(b)} onClick={() => onPick(clause)} />),
                 ];
               })}
@@ -76,6 +80,8 @@ export function DocumentView({ file, name, clauses, current, onPick, onFound }: 
 }
 
 function Paragraphs({ paragraphs, pieces, clauses, current, onPick }: { paragraphs: string[]; pieces: (Piece[] | null)[]; clauses: Clause[]; current: number | null; onPick: (c: number) => void }) {
+  const tag = useTranslations("tag");
+  const label = useTranslations("risk");
   const marks = useMemo(() => pieces.flatMap((list, clause) => (list ?? []).map((p, k) => ({ ...p, clause, first: k === 0 }))).sort((a, b) => a.run - b.run || a.from - b.from), [pieces]);
   let n = 0;
   return (
@@ -87,10 +93,10 @@ function Paragraphs({ paragraphs, pieces, clauses, current, onPick }: { paragrap
           const { risk, quote } = clauses[m.clause];
           if (m.run !== run || m.from < at || (risk === "standard" && m.clause !== current)) continue; // overlapping quotes: the first one keeps the highlight
           parts.push(text.slice(at, m.from));
-          if (m.first) parts.push(<span key={`t${m.from}`} className={`tag ${risk}`} aria-hidden="true">{TAG[risk]}</span>);
+          if (m.first) parts.push(<span key={`t${m.from}`} className={`tag ${risk}`} aria-hidden="true">{risk !== "standard" && tag(risk)}</span>);
           const pick = () => onPick(m.clause);
           parts.push(
-            <mark key={m.from} className={`pen ${risk}`} data-clause={m.clause} aria-current={m.clause === current} aria-label={`${LABEL[risk]}: ${quote}`} role="button" tabIndex={0} style={{ "--n": n++ } as React.CSSProperties}
+            <mark key={m.from} className={`pen ${risk}`} data-clause={m.clause} aria-current={m.clause === current} aria-label={`${label(risk)}: ${quote}`} role="button" tabIndex={0} style={{ "--n": n++ } as React.CSSProperties}
               onClick={pick} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } }}>{text.slice(m.from, m.to)}</mark>,
           );
           at = m.to;

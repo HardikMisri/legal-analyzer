@@ -1,10 +1,11 @@
 // AC-1: each of the 4 sample documents returns valid FR-3 JSON whose quotes can be found in the document.
-// Live test: 5 requests to the selected model, in parallel.
+// Live test: 6 requests to the selected model, in parallel.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { analyze, type Language } from "../lib/analysis/analyze.ts";
+import { analyze, inHindi } from "../lib/analysis/analyze.ts";
 import type { Analysis } from "../lib/analysis/schema.ts";
+import type { Language } from "../lib/language.ts";
 import { loadEnv } from "../scripts/env.ts";
 
 loadEnv();
@@ -12,7 +13,9 @@ const norm = (s: string) => s.replace(/[“”]/g, '"').replace(/[‘’]/g, "'"
 mkdirSync("samples/out", { recursive: true });
 
 async function run(name: string, lang: Language): Promise<Analysis> {
-  const result = await analyze(readFileSync(`samples/${name}.pdf`), "application/pdf", lang); // throws if JSON is invalid
+  const file = readFileSync(`samples/${name}.pdf`);
+  const en = await analyze(file, "application/pdf"); // throws if JSON is invalid
+  const result = lang === "hi" ? await inHindi(file, "application/pdf", en) : en;
   writeFileSync(`samples/out/${name}.${lang}.json`, JSON.stringify(result, null, 2));
 
   const text = norm(readFileSync(`samples/${name}.txt`, "utf8"));

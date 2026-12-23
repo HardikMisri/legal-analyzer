@@ -11,6 +11,7 @@ Upload a contract or notice and get a plain-language explanation, with the risky
 - Reads PDF, DOCX, JPG and PNG files up to 50 MB.
 - Explains the document: a summary, high-risk clauses, what it asks of you, what is missing or unusual, and legal terms.
 - Highlights clauses by risk. Select a highlight to see what it means and what to ask.
+- Works in English and Hindi. A button on every screen switches the language; the contract keeps its own words.
 - Works without an account. Guest documents are kept for 3 days and open only in the same browser.
 - With an account, documents are kept for 7 days from upload and can be reopened from My documents.
 - Lets you delete a document and its explanation at any time.
@@ -23,20 +24,21 @@ Upload a contract or notice and get a plain-language explanation, with the risky
 | T2 | Website and uploads | Done |
 | T3 | Document view with risk highlights | Done |
 | T4 | Accounts, saved documents and automatic deletion | Done |
-| T5 | English and Hindi | Next |
-| T6 | Follow-up questions about a document | Planned |
+| T5 | English and Hindi | Done |
+| T6 | Follow-up questions, and guest documents no longer saved | Next |
 | T7 | Download and share a report | Planned |
 | T8 | Final polish | Planned |
 
-Not ready yet: the site isn't online, and Google sign-in and account emails still need to be set up.
+Not ready yet: the site isn't online, and Google sign-in and account emails still need to be set up. In Hindi PDFs, names and some words can be read wrongly.
 
 ## How it works
 
 1. The browser uploads the file straight to private storage.
 2. The server sends it to the AI model, which returns each clause with its exact wording, risk and meaning.
-3. The page finds that wording in the document and highlights it.
+3. For Hindi, a second request writes the explanation in Hindi. The clauses and risk ratings stay the same as in English.
+4. The page finds that wording in the document and highlights it.
 
-**Built with** Next.js, React, TypeScript, Supabase (accounts, database and storage), PDF.js, and NVIDIA Nemotron through OpenRouter's free tier.
+**Built with** Next.js, React, TypeScript, Supabase (accounts, database and storage), PDF.js, next-intl, and NVIDIA Nemotron through OpenRouter's free tier.
 
 ## Privacy
 
@@ -82,6 +84,12 @@ The browser tests need a build first and use your Supabase project. This runs th
 
 ```bash
 npx playwright test --grep-invert live
+```
+
+This checks that both languages match and that Hindi keeps the same quotes and ratings:
+
+```bash
+node --test tests/t5-i18n.test.ts
 ```
 
 These check automatic deletion and that people can't reach each other's documents:

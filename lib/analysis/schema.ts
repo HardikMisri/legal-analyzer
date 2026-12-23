@@ -28,3 +28,7 @@ export const Analysis = z.object({
 export type Analysis = z.infer<typeof Analysis>;
 
 export const analysisJsonSchema = z.toJSONSchema(Analysis);
+
+// What is saved for a document: the English result, and the Hindi one once somebody has asked for it.
+export const Saved = Analysis.extend({ hi: Analysis.optional() });
+export type SavedAnalysis = z.infer<typeof Saved>;
