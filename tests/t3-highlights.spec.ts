@@ -4,6 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
 import type { Analysis } from "../lib/analysis/schema.ts";
 import { locate } from "../lib/locate.ts";
 
+const ID = "00000000-0000-4000-8000-000000000000"; // no such document
+
 const load = (path: string): Analysis => JSON.parse(readFileSync(path, "utf8"));
 const flagged = (r: Analysis) => r.clauses.filter((c) => c.risk !== "standard").length;
 const highlights = (page: Page) => page.locator(".doc [data-clause]");
@@ -14,9 +16,9 @@ const settled = (page: Page) => page.evaluate(async () => {
 });
 
 async function analyse(page: Page, file: string, result: Analysis) {
-  await page.route("**/api/upload", (r) => r.fulfill({ json: { path: "x", url: "/fake-storage" } }));
+  await page.route("**/api/upload", (r) => r.fulfill({ json: { id: ID, url: "/fake-storage" } }));
   await page.route("**/fake-storage", (r) => r.fulfill({ status: 200 }));
-  await page.route("**/api/analyze", (r) => r.fulfill({ json: result }));
+  await page.route("**/api/analyze", (r) => r.fulfill({ json: { id: ID, guest: true, expires_at: new Date(Date.now() + 3 * 86_400_000).toISOString(), result } }));
   await page.goto("/");
   await page.locator("input[type=file]").first().setInputFiles(file);
   await expect(page.getByRole("tab", { name: "Summary" })).toBeVisible();

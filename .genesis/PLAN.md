@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: Hardik at 2026-12-22T06:03:34.655Z
+- plan approval: Hardik at 2026-12-22T17:22:50.029Z
 
 ## Tasks
 
@@ -34,15 +34,15 @@
 
 ### T4 — Guest mode, Google/magic-link sign-in, saved documents with row-level security, Delete now, auto-delete after 7 days (signed in) or 3 days (guest)
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: FR-7, FR-9, FR-10, NFR-4, AC-4
 - scope: not bounded
-- gates: build: npm run build, expiry: node --test tests/t4-expiry.test.ts, isolation: node --test tests/t4-isolation.test.ts, independent-review: pending
+- gates: build: npm run build, expiry: node --test tests/t4-expiry.test.ts, isolation: node --test tests/t4-isolation.test.ts, independent-review: pass
 - next: Run the task pre-flight.
 
 ### T5 — English and Hindi screens and analysis, with a language switch on every screen
 
-- state/risk: queued / low
+- state/risk: active / low
 - requirements: FR-2, AC-5
 - scope: not bounded
 - gates: build: npm run build, keys-match: node --test tests/t5-i18n.test.ts, switch-e2e: npx playwright test tests/t5-language.spec.ts

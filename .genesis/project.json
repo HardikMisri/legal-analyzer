@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-20T05:51:18.362Z",
-    "updated_at": "2026-12-22T06:03:47.788Z"
+    "updated_at": "2026-12-23T04:59:35.093Z"
   },
   "policy": {
     "ponytail": "full",
@@ -25,7 +25,7 @@
   "lifecycle": {
     "phase": "build",
     "status": "active",
-    "active_task": "T4",
+    "active_task": "T5",
     "blocker": null,
     "next_action": "Run the task pre-flight."
   },
@@ -34,8 +34,8 @@
     "type": "new-product",
     "started_at": "2026-12-20T05:51:18.365Z",
     "spec_check": {
-      "at": "2026-12-22T06:03:34.307Z",
-      "source_hash": "d0c269300c3958c85b6348269bc1e9b2dff23ef5b6d95c81cf6cd05ee3d25400",
+      "at": "2026-12-22T17:22:49.624Z",
+      "source_hash": "4f151a6f632b12bbd58fadff35caf109c0eb94528cc3a5e52fe5707b698f40b8",
       "requirements": [
         "AC-1",
         "AC-2",
@@ -66,13 +66,13 @@
       ]
     },
     "plan_check": {
-      "at": "2026-12-22T06:03:34.541Z",
+      "at": "2026-12-22T17:22:49.910Z",
       "source_hash": "53ec280aa08c82505446fab8b4d4b9363d11981aeb06e36a3714759296c3f900"
     },
     "plan_approval": {
       "human": "Hardik",
-      "reason": "Hardik in chat 2026-12-22, after being told the built sheet is our own and the spec named Vaul: \"According to me, T3 is completed with all the build and phases as I wanted\"; plan unchanged",
-      "at": "2026-12-22T06:03:34.655Z",
+      "reason": "Approved in chat 2026-12-22: \"Approve, build T4\"",
+      "at": "2026-12-22T17:22:50.029Z",
       "source_hash": "53ec280aa08c82505446fab8b4d4b9363d11981aeb06e36a3714759296c3f900"
     }
   },
@@ -110,12 +110,12 @@
         "NFR-5",
         "NFR-6"
       ],
-      "source_hash": "d0c269300c3958c85b6348269bc1e9b2dff23ef5b6d95c81cf6cd05ee3d25400",
+      "source_hash": "4f151a6f632b12bbd58fadff35caf109c0eb94528cc3a5e52fe5707b698f40b8",
       "approval": {
         "human": "Hardik",
-        "reason": "Hardik in chat 2026-12-22, after being told the built sheet is our own and the spec named Vaul: \"According to me, T3 is completed with all the build and phases as I wanted\"",
-        "at": "2026-12-22T06:03:34.419Z",
-        "source_hash": "d0c269300c3958c85b6348269bc1e9b2dff23ef5b6d95c81cf6cd05ee3d25400"
+        "reason": "Approved in chat 2026-12-22: \"Approve, build T4\"",
+        "at": "2026-12-22T17:22:49.759Z",
+        "source_hash": "4f151a6f632b12bbd58fadff35caf109c0eb94528cc3a5e52fe5707b698f40b8"
       }
     }
   ],
@@ -371,6 +371,16 @@
       "recorded_at": "2026-12-22T06:03:34.768Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-0e7aa1ae",
+      "title": "T4 accounts",
+      "text": "Email and password plus Google through Supabase Auth, no email link, no Clerk (its live mode needs an owned domain). Guests are Supabase anonymous users. Guest documents 3 days, signed-in 7 days; Keep for 7 days means signing in. No admin role. Email sender decided later. design/t4.html is the reference.",
+      "status": "accepted",
+      "source": "Hardik, chat 2026-12-22",
+      "recorded_at": "2026-12-22T17:22:50.149Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [
@@ -413,9 +423,9 @@
           "status": "pass",
           "evidence": {
             "human": "Hardik",
-            "reason": "Hardik in chat 2026-12-22, after being told the built sheet is our own and the spec named Vaul: \"According to me, T3 is completed with all the build and phases as I wanted\"",
-            "source_hash": "97c1f39fc8e69d0195c52b2593b2c499ee771267cb709fcd91c6e3fe6c30898d",
-            "observed_at": "2026-12-22T06:03:34.419Z"
+            "reason": "Approved in chat 2026-12-22: \"Approve, build T4\"",
+            "source_hash": "aa186d0a133f9658f897bad99de5bdd49360a50ba2cc88672c1ecb1d98bbc730",
+            "observed_at": "2026-12-22T17:22:49.759Z"
           },
           "kind": "review"
         }
@@ -426,7 +436,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-20T05:51:18.365Z",
-      "updated_at": "2026-12-22T06:03:34.419Z"
+      "updated_at": "2026-12-22T17:22:49.759Z"
     },
     {
       "id": "T1",
@@ -682,7 +692,7 @@
     {
       "id": "T4",
       "outcome": "Guest mode, Google/magic-link sign-in, saved documents with row-level security, Delete now, auto-delete after 7 days (signed in) or 3 days (guest)",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [],
@@ -724,41 +734,68 @@
           "kind": "command",
           "command": "npm run build",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T4-build-b8962331-2490-444d-acf8-224cf8d6f084.json",
+            "hash": "688d6963e92cffa6a03b16aa373bab03000ded1281cc08a24426aff3c154b514",
+            "source_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+            "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+            "observed_at": "2026-12-22T17:41:08.899Z"
+          }
         },
         {
           "id": "expiry",
           "kind": "command",
           "command": "node --test tests/t4-expiry.test.ts",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T4-expiry-cdb74c1f-e47c-45d7-9ea1-84d49a219c15.json",
+            "hash": "389f4f9a707a53dd741bc86ce08e885b3c72b7fd029b7e000118739c99187429",
+            "source_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+            "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+            "observed_at": "2026-12-22T17:41:17.773Z"
+          }
         },
         {
           "id": "isolation",
           "kind": "command",
           "command": "node --test tests/t4-isolation.test.ts",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T4-isolation-089dfd33-ad4d-4b62-bbf0-d29a564cdba0.json",
+            "hash": "cf7f45dcab4ec21f4c62bb3e2a32448b0cb1962b2ec8545dbc5b2ae02091873b",
+            "source_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+            "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+            "observed_at": "2026-12-22T17:41:30.667Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T4-independent-review-89198140-93ff-420f-8c73-a645449b5e33.json",
+            "hash": "5d2bf2628ca704542f068c4feffac8bcbd359f72d870998f40809f474b776678",
+            "source_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+            "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+            "observed_at": "2026-12-23T04:57:05.873Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
       "blocker": null,
-      "notes": [],
+      "notes": [
+        "Built with email+password and Google through Supabase Auth (not magic link, per DECISION-0e7aa1ae). Waiting for Hardik to switch on anonymous sign-ins in Supabase; then rerun the guest browser tests before review.",
+        "Guest mode switched on by Hardik 2026-12-22; all guest tests pass. Email+password and Google through Supabase Auth, not magic link. Google and account emails not set up yet. Waiting for Hardik's independent review."
+      ],
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-20T06:00:16.619Z",
-      "updated_at": "2026-12-20T06:00:16.620Z",
+      "updated_at": "2026-12-23T04:57:06.273Z",
       "base_manifest": {
         ".claude/launch.json": "a478b971d363b9ae379671a5003afbab06e31693e856f66df6b88f5403019e58",
         ".env.example": "0efa917063fda5c6853e6ef40193b47141352cceaede938146745159f31ea504",
@@ -824,7 +861,7 @@
     {
       "id": "T5",
       "outcome": "English and Hindi screens and analysis, with a language switch on every screen",
-      "state": "queued",
+      "state": "active",
       "risk": "low",
       "owner": null,
       "scope": [],
@@ -870,7 +907,93 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-20T06:00:16.682Z",
-      "updated_at": "2026-12-20T06:00:16.683Z"
+      "updated_at": "2026-12-20T06:00:16.683Z",
+      "base_manifest": {
+        ".claude/launch.json": "a478b971d363b9ae379671a5003afbab06e31693e856f66df6b88f5403019e58",
+        ".env.example": "0efa917063fda5c6853e6ef40193b47141352cceaede938146745159f31ea504",
+        ".gitignore": "206b76a00909132c253ee0aa58eb64a21da462c2fb3352d7b168272af7ed80df",
+        "SPEC.md": "218040e01e56d84e1b99c1b8e150c9472080c729f870115d5915d83bba193ab8",
+        "app/actions.ts": "80d05fb7ea309708fd1f46850f01a9821d2870a1596ca46322bcafe503b25b4a",
+        "app/api/analyze/route.ts": "442a83e8c6cc9c373f1c4be8b312ae0c9bad25619030ec65777e031295a17000",
+        "app/api/upload/route.ts": "012a7922c48683f284059c7c78ebae8dfdcf5de93ab908320ea1598161dec81d",
+        "app/auth/callback/route.ts": "cb076b6679e329ccf036b778a2f23d4da7c323603a0f496c6fcae6ce20facc80",
+        "app/documents/[id]/page.tsx": "c078ae9bfe034b4c9516f300cd51d7abcddb48833927115eb4798f54076abb5b",
+        "app/documents/page.tsx": "e83b5f3d315ce0181582fd46eb81d432f57f6361d4a8b7e72d91cab7cc2be8a7",
+        "app/globals.css": "6eb3672c6a7f51b8a1100aa7ad427b4f423b10386ec9d5b1ef37f329a0b5d346",
+        "app/layout.tsx": "9e4432405f76b6733298151db91a451629c82239936797e99a7bcb05f7d734c4",
+        "app/page.tsx": "fb3ce872d4af0cc4cd58393d0e93bb49062617b2c2e35a49b51f76e0a8aaebc9",
+        "app/password/page.tsx": "4c70fe9676af45c391595fdd619404b5346ba4cb558bf3672a2c877a9cc1190c",
+        "app/privacy/page.tsx": "33579b3bdd310ffe6b0dbdb1d4d4bcd7eabe2a69535c564d591789946a262417",
+        "app/sample/page.tsx": "9046f6efcd071419c20ab3f8777746c665587b8a0a8943d242e2bd6ca23d984d",
+        "app/signin/page.tsx": "02a8ebca9e697b798616a0e52af5e57a90ad87e004ba5caf3f5c67db5a3d338a",
+        "components/analyzer.tsx": "e58e4ad0f7086fe085c467931acb794c649a311a146b9ce3f1d801c38f63bc00",
+        "components/deleting.tsx": "48c35c2e2b0adeca450e6cb870325a4a0b9d13dd0081ab4ed410681a4727b37e",
+        "components/document-list.tsx": "407972a708e983d4a1aa550bd2a1ee56d35c8926b517e25c36b2ef26d8807973",
+        "components/document-view.tsx": "cbde691687e9c55ba0838585a0006a58838f51c6afb5c98d5ff9d338474ce632",
+        "components/example.tsx": "c865f71ec88c7ed7cf7abb92ced7068a3262af90e8644a0a72b5f35856f3a95c",
+        "components/gate.tsx": "6ce39916b00a12ade6dce1eb1779b833b7cd43c046e5330daaa61926883f5fa0",
+        "components/icons.tsx": "90fb9fd38eec8585236ab09d06af72934492fe3f0f35ecb73369e050dcf18771",
+        "components/papers.tsx": "735afcac0c993ee75c4c8d12c6b91dc585c1ae4c0fe98b783e6caca04c0ad5c8",
+        "components/results.tsx": "c493cab27f6a4d5162ae0992bd3eeba86abbb9a5ab93bbfe6608352b3948e353",
+        "components/risk.tsx": "c7287204ceb4d63a8af90131bf9ccb015048aa2778f0b446f06a0c74f19c3bb9",
+        "components/sample.tsx": "49e2f093a4f46f0b3fc4c9550d4fa76006f375046c19f70ff5c63744929d2a6b",
+        "components/sheet.ts": "cde5a7840ab7998fb67c7853c6fdab1e65a25a9599686e19d46fa70a3d67fbd5",
+        "components/site.tsx": "8b33a5647b8efa0c4d6aac6800464ec54b141aec50c0ff8654b650296f6380dd",
+        "design/InstrumentSans-OFL.txt": "7ec4c0d09b8b38f166e9e517d2466c0a570bfb2018d96284535f19086688a519",
+        "design/t2.html": "18add66d7c46fcaf787e9133d7f09b8f95f510c4e0e5b2d9783e3c6f751a2e23",
+        "design/t3.html": "fb8511057a538d801c0f3c3da6f61239fac1aa9c41ec3ae3e7f6bf5343a88e41",
+        "design/t4.html": "6d8dee97781b79322c17592309643f6961a2af19188efcc17600f17c5f7260c4",
+        "lib/analysis/analyze.ts": "ba390a9793c2e72bb88590219b1993590234e00ec707b5bcf49ebb829b67d0d0",
+        "lib/analysis/read.ts": "0940222e165ba65d7bb196dd71b0dddd5308683684ce98168125eab12e939bf6",
+        "lib/analysis/schema.ts": "7b687839bcf58941768e6fbf891fbbbd1e535409ace144c0e18178d7ae99c996",
+        "lib/expiry.ts": "c616b8a98ba7ca121c04140417c032cbfe8c1cdef1fc07058e7feb935848c57e",
+        "lib/files.ts": "d7d46a120d813697ecab26f96320481d07adcb5a94420d62c111411949a91b39",
+        "lib/keys.ts": "3b18c65df0f1a07d15feb8356f5d5a557181e12a6012fa170308c2605d875046",
+        "lib/locate.ts": "10eb5b41c030baf47bc5d600df9fefa11e0d91d0d1eae18797610692d086ac09",
+        "lib/mammoth-browser.d.ts": "c03734bd5a8b7e606a115412897d89056e03d6e008836fb31bd610225917c54f",
+        "lib/problems.ts": "9d991004ec82243ecbe19633b2edf8ead02fbf4041cc868f7c9636e7bea68e25",
+        "lib/storage.ts": "missing",
+        "lib/supabase.ts": "7c3eb20e327911055c94d2347a74d77d4b70a869cc7273242aa71a1744673303",
+        "linkedin/1-before-after.png": "32e196140ecdb7062cdbdbbd4508fb65bd05e680567bd0f8147a06b6d3c6464f",
+        "linkedin/2-home.png": "e5c96beb8f64acd0304091cd1d88b23b960410765c7e005e2637d182c2eb9abc",
+        "linkedin/3-result.png": "a1a2cbe2043032e5e9e6198906b73d05f5933c1e119ba87c295699e2ed153ce2",
+        "linkedin/4-phone.png": "b8abe8e13b31e495b6e1ba2d4a2878a18a1bb9ec28c7cbfffac6efbe1e8396c9",
+        "next.config.ts": "f39fe137fd41ce3a37f4b6f76f26c39da48e29aff6c6526e7bcb3bbcbd72b5ed",
+        "package-lock.json": "84ddf757528149b2ccaf23362cd3c73ed1ba3b4dcf7576c8553d1ed86a09af9b",
+        "package.json": "1ac036fe15b89f0cbacbff74fe43957a794ae5f7c342890d46307692127d1274",
+        "playwright.config.ts": "f663e553d665f261235b977dbf27c0d4cc1c2ab2675338ed0cc7a4e95cc48efa",
+        "proxy.ts": "f4521d687440b82e81cd6cf1cc8572750ae1fd6dabc32e9f666804f101c6d857",
+        "samples/employment-contract.pdf": "9840f93c537caca11c45a38071376a4b0744dd8ad75f863577d2f1c8df8dad75",
+        "samples/employment-contract.result.json": "b8efac348ed54d069ba3e63b0300da4143929e3ba55496c2607fb90f8e0ce514",
+        "samples/employment-contract.txt": "6c14a3bb96980aaa59212738f7250cc6538235d216079ab95b1f0f82073da812",
+        "samples/legal-notice.pdf": "f85413b2c81da9f35b69c3250379dbc3cf932f4be24ac020ba60f11fd54c8817",
+        "samples/legal-notice.txt": "b61d65ca2cf57603a8ef5b518cd378a0bc1465132c118729b426682040d4f42b",
+        "samples/loan-agreement.pdf": "58369f29e513cbf7285aea04967769a75ba318bd11a9ec7942dd75449ccde874",
+        "samples/loan-agreement.txt": "eb77ed98411f5dccb29abc237ef91754ae0dc90b7707912026c3094866ef855f",
+        "samples/vendor-msa.pdf": "964e42ab141fd5a280d4c7ed6de826325831487796118df0ece624e2ecef7011",
+        "samples/vendor-msa.txt": "e94e6cc05a742c52aa473a1ef691341f7d0cfc8ac33dc8c70001762d704ada79",
+        "scripts/analyze.ts": "8ae8040e67f76bff5a816581744fd74d11a5d1b770511247f7c4a2eadec690ef",
+        "scripts/env.ts": "1f75c9e7ed62a7bd412bcdbea9d4e9abdb9cc5942c70ab08cb72411fa92d6da9",
+        "scripts/sample-pdf.ts": "c15e8963ea48d2ae0eda9764f5c590575e8fd7c644ebe83d5fe76f76b7ada390",
+        "scripts/setup-storage.ts": "5fc714c6ea6767ffdb308cdfeb44f36b42f9e628d19aeba9c17d22dc5a7d66be",
+        "scripts/test-users.ts": "4d83327d9b67308409348f68821d0fff35497ba4b64011bc0881d0001e44c420",
+        "supabase/functions/purge/index.ts": "81ebab530d5368416aa5b2594087f65ecc7008a00c0312e8b5d30b21d052678e",
+        "supabase/migrations/20261222000000_documents.sql": "c958e5328781966e19d76f4640de728925a7146a5677448e211e1b80f6842442",
+        "tests/fixtures/legal-notice-photo.jpg": "205457f623b77fe87569ba0e1e85fe8fbf2add54b70cdd59a7d69dbd8a62491d",
+        "tests/fixtures/legal-notice-scan.pdf": "c344e5656dfb45b0c3107b5848e99dca1410b0b9ed50751783efa91728d19e20",
+        "tests/fixtures/legal-notice.hi.result.json": "5d3c8e11e63265de2c833df219e0816e36f63be74f6b254071194bf458a309de",
+        "tests/fixtures/loan-agreement.result.json": "9c510080e482fb2b0c6a326d4eba63e6c79d14ba3b48d60454103bac9b46930d",
+        "tests/fixtures/locked.pdf": "f9b3b24c821b0a3e30f95aaeecd6aa9dd7a29d3aadbf19be819781e8ffd8b6e6",
+        "tests/fixtures/vendor-msa.docx": "b8dcca9ec627c8e752def0a05a34befa64f71a0cf1c9544cb3cd4fc1218e4e96",
+        "tests/fixtures/vendor-msa.result.json": "facc2ee31526b940cbc04fe51fb1747bcf8e7911a144394e3bd0e8f62b9784e1",
+        "tests/t1-analysis.test.ts": "9de6397dd1d3f64d058318b2deb285e3e4e7e27581dc57fbdc86546d942c5495",
+        "tests/t2-upload.spec.ts": "a283d7a8eb89cec74bd3c2f730e1eee46cbe43d06594fd22697114a326119323",
+        "tests/t3-highlights.spec.ts": "fbf2500de71a9305b8be7d701975bc396cdd556506afe527dcfad9c32f9ae178",
+        "tests/t4-accounts.spec.ts": "cee6abf7550c0aa00029ece4e924d53c185df84f105daac174fa456b22bd3dbc",
+        "tests/t4-expiry.test.ts": "4d6fb0fc08c4bb41ede92b9b11d1dcacb855dc8232ebad58bfeec6252e2ca7ac",
+        "tests/t4-isolation.test.ts": "b2b7239daa15a8c369ce41640568e1108394023e71bbabc58440aaf2fdd186d8",
+        "tsconfig.json": "5adbcdd64dfb778313a9107ef9b0f9793adc1bc053fb12c4bb20511584af88ba"
+      }
     },
     {
       "id": "T6",
@@ -1033,6 +1156,24 @@
       "task": "T3",
       "human": null,
       "reason": null,
+      "revision": null
+    },
+    {
+      "id": "a60f824e-fcfe-4c3b-ad94-12ac70744789",
+      "at": "2026-12-22T17:22:50.384Z",
+      "action": "resume",
+      "task": "T4",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "89198140-93ff-420f-8c73-a645449b5e33",
+      "at": "2026-12-23T04:57:05.873Z",
+      "action": "approve",
+      "task": "T4",
+      "human": "Hardik",
+      "reason": "Hardik wrote 'Approve T4' on 2026-12-23 after being given a test account to try the site. Told as untested: Google sign-in, account emails, a real AI upload on this version.",
       "revision": null
     }
   ],
@@ -1204,6 +1345,150 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-22T06:03:47.453Z"
+    },
+    {
+      "id": "727ca364-395b-4a23-9c00-57e725dfd8d7",
+      "task": "T4",
+      "kind": "gate",
+      "command": "npm run build",
+      "timeout": 540000,
+      "authorization": null,
+      "pid": 21462,
+      "child_pid": 21504,
+      "started_at": "2026-12-22T17:32:52.427Z",
+      "status": "passed",
+      "before_hash": "64e2628e5f383155b894bbebc4b3de1119c38c9503a3e1c71f2af33e6fa8eb17",
+      "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-22T17:32:53.808Z"
+    },
+    {
+      "id": "5a4afd66-f56f-42a5-bc72-a723a967bb8f",
+      "task": "T4",
+      "kind": "gate",
+      "command": "node --test tests/t4-expiry.test.ts",
+      "timeout": 540000,
+      "authorization": null,
+      "pid": 21462,
+      "child_pid": 21691,
+      "started_at": "2026-12-22T17:32:53.957Z",
+      "status": "passed",
+      "before_hash": "64e2628e5f383155b894bbebc4b3de1119c38c9503a3e1c71f2af33e6fa8eb17",
+      "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-22T17:33:01.739Z"
+    },
+    {
+      "id": "d7352e4d-6b05-4b7c-b095-365b6584d829",
+      "task": "T4",
+      "kind": "gate",
+      "command": "node --test tests/t4-isolation.test.ts",
+      "timeout": 540000,
+      "authorization": null,
+      "pid": 21462,
+      "child_pid": 21905,
+      "started_at": "2026-12-22T17:33:01.923Z",
+      "status": "passed",
+      "before_hash": "64e2628e5f383155b894bbebc4b3de1119c38c9503a3e1c71f2af33e6fa8eb17",
+      "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-22T17:33:10.315Z"
+    },
+    {
+      "id": "b8962331-2490-444d-acf8-224cf8d6f084",
+      "task": "T4",
+      "kind": "gate",
+      "command": "npm run build",
+      "timeout": 540000,
+      "authorization": null,
+      "pid": 22665,
+      "child_pid": 22755,
+      "started_at": "2026-12-22T17:41:07.281Z",
+      "status": "passed",
+      "before_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+      "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-22T17:41:08.899Z"
+    },
+    {
+      "id": "cdb74c1f-e47c-45d7-9ea1-84d49a219c15",
+      "task": "T4",
+      "kind": "gate",
+      "command": "node --test tests/t4-expiry.test.ts",
+      "timeout": 540000,
+      "authorization": null,
+      "pid": 22665,
+      "child_pid": 23054,
+      "started_at": "2026-12-22T17:41:09.121Z",
+      "status": "passed",
+      "before_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+      "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-22T17:41:17.773Z"
+    },
+    {
+      "id": "089dfd33-ad4d-4b62-bbf0-d29a564cdba0",
+      "task": "T4",
+      "kind": "gate",
+      "command": "node --test tests/t4-isolation.test.ts",
+      "timeout": 540000,
+      "authorization": null,
+      "pid": 22665,
+      "child_pid": 23329,
+      "started_at": "2026-12-22T17:41:17.993Z",
+      "status": "passed",
+      "before_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+      "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+      "environment": {
+        "node": "v26.13.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-22T17:41:30.667Z"
     }
   ],
   "authorizations": [],
@@ -1211,13 +1496,13 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-22T06:03:47.766Z",
+    "at": "2026-12-23T04:59:35.060Z",
     "revision": {
-      "commit": "05b2a1ee8c1ca306882e712eaacf493cc96d5eb1",
+      "commit": "3863b668e3a994f38ac0094946363d7187ff8350",
       "dirty": true,
-      "source_hash": "97c1f39fc8e69d0195c52b2593b2c499ee771267cb709fcd91c6e3fe6c30898d"
+      "source_hash": "cc97b7146d7bf88a4f1342454b6784c4c58229754e624fb4d40262fc2c10ddf8"
     },
-    "active_task": "T4",
+    "active_task": "T5",
     "next_action": "Run the task pre-flight."
   },
   "legacy": null

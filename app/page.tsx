@@ -1,6 +1,9 @@
 import { Analyzer } from "../components/analyzer.tsx";
+import { When } from "../components/deleting.tsx";
 import { Example } from "../components/example.tsx";
 import { Analysis } from "../lib/analysis/schema.ts";
+import { daysLeft } from "../lib/expiry.ts";
+import { asVisitor, visitor } from "../lib/supabase.ts";
 import saved from "../samples/employment-contract.result.json";
 
 const { clauses } = Analysis.parse(saved);
@@ -10,9 +13,13 @@ const parts = [
   ["8. TERMINATION", "The Company may withhold"],
 ].map(([heading, start]) => ({ heading, clause: clauses.find((c) => c.quote.startsWith(start))! }));
 
-export default function Home() {
+export default async function Home() {
+  const who = await visitor();
+  const { data } = who ? await (await asVisitor()).from("documents").select("expires_at").not("result", "is", null).order("expires_at") : { data: null };
   return (
     <Analyzer
+      who={who}
+      saved={data?.length ? <div className="saved"><When expires_at={data[0].expires_at} guest={who!.guest} count={data.filter((d) => daysLeft(d.expires_at) === daysLeft(data[0].expires_at)).length} /><a className="linkish" href="/documents">See your {data.length === 1 ? "document" : `${data.length} documents`}</a></div> : null}
       intro={<><h1>Understand a document before you sign it</h1><p className="lead">Upload a contract or notice. See what it says in plain language, what it asks of you, and which clauses need care.</p></>}
       example={<Example parts={parts} />}
     >
@@ -30,7 +37,7 @@ export default function Home() {
         <div className="wrap">
           <h2>What happens to your file</h2>
           <div>
-            <p>We delete it as soon as your result is ready, or if the analysis fails. The result isn&apos;t saved, so it&apos;s gone when you close the page.</p>
+            <p>It deletes itself 3 days after upload, or 7 days if you sign in. You can delete it sooner at any time. Other visitors can&apos;t open it.</p>
             <p>Your document is sent to a free outside AI service, which may keep it or train on it. Please don&apos;t upload anything sensitive.</p>
           </div>
         </div>

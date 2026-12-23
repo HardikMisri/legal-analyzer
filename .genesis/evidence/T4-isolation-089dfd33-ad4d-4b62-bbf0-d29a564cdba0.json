@@ -1,0 +1,30 @@
+{
+  "task": "T4",
+  "gate": "isolation",
+  "kind": "command",
+  "attempt": "089dfd33-ad4d-4b62-bbf0-d29a564cdba0",
+  "command": "node --test tests/t4-isolation.test.ts",
+  "started_at": "2026-12-22T17:41:17.993Z",
+  "observed_at": "2026-12-22T17:41:30.667Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "✔ the owner can read their document (2414.400375ms)\n✔ another signed-in person or a guest sees nothing (924.741625ms)\n✔ someone without a session is refused (227.532417ms)\n✔ nobody can add, change or delete rows directly, not even the owner (2110.131417ms)\n✔ stored files can't be listed, downloaded, linked, replaced or deleted directly (4202.964792ms)\n✔ the clean-up functions are closed to visitors (1224.077417ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 12421.168667\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "3863b668e3a994f38ac0094946363d7187ff8350",
+    "dirty": true
+  },
+  "source_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+  "before_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+  "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "cf7f45dcab4ec21f4c62bb3e2a32448b0cb1962b2ec8545dbc5b2ae02091873b"
+}

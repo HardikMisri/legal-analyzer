@@ -1,0 +1,30 @@
+{
+  "task": "T4",
+  "gate": "expiry",
+  "kind": "command",
+  "attempt": "5a4afd66-f56f-42a5-bc72-a723a967bb8f",
+  "command": "node --test tests/t4-expiry.test.ts",
+  "started_at": "2026-12-22T17:32:53.957Z",
+  "observed_at": "2026-12-22T17:33:01.739Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "✔ guests get 3 days and accounts 7, counted from upload (662.531042ms)\n✔ the date is shown with its year, in Indian time (15.855208ms)\n✔ an expired document can't be read, then the daily job erases it and keeps the others (5203.591166ms)\n✔ the clean-up function refuses callers without its token (861.496791ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 7600.679625\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "3863b668e3a994f38ac0094946363d7187ff8350",
+    "dirty": true
+  },
+  "source_hash": "64e2628e5f383155b894bbebc4b3de1119c38c9503a3e1c71f2af33e6fa8eb17",
+  "before_hash": "64e2628e5f383155b894bbebc4b3de1119c38c9503a3e1c71f2af33e6fa8eb17",
+  "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "f1af65eb218a1d82a585dd100029454cddefe8d7016cbcf2a1421adad8cabb7e"
+}

@@ -1,0 +1,13 @@
+{
+  "task": "T4",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "89198140-93ff-420f-8c73-a645449b5e33",
+  "human": "Hardik",
+  "reason": "Hardik wrote 'Approve T4' on 2026-12-23 after being given a test account to try the site. Told as untested: Google sign-in, account emails, a real AI upload on this version.",
+  "observed_at": "2026-12-23T04:57:05.873Z",
+  "source_hash": "bc49967974586763d6b4fd8333a8565be37c68b2ad5a2f52b3c69b7167f7e1c1",
+  "config_hash": "750d7ec5153509ff7d429fa73c3983de997c7795e71dd838e82a48f6aa38c660",
+  "reviewed_proofs": "b88377cb7da81464223ea4d8bf4921775bdf7ce7a506bbd80011555b7e90929a",
+  "hash": "5d2bf2628ca704542f068c4feffac8bcbd359f72d870998f40809f474b776678"
+}

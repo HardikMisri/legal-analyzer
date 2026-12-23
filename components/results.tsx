@@ -2,15 +2,20 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Analysis } from "../lib/analysis/schema.ts";
+import { DAYS } from "../lib/expiry.ts";
+import { DeleteButton, When, type Saved } from "./deleting.tsx";
 import { DocumentView } from "./document-view.tsx";
 import { Chevron, Scales } from "./icons.tsx";
 import { Label, LABEL, RISKS, type Clause } from "./risk.tsx";
 import { isPhone, useSheet } from "./sheet.ts";
+import { Account, type Who } from "./site.tsx";
 
 type Tab = "summary" | "clauses";
 const OVERALL = { high: "high", medium: "check", low: "" }; // risk level to text colour
 
-export function Results({ result, file, name }: { result: Analysis; file: Blob | string; name: string }) {
+type Props = { result: Analysis; file: Blob | string; name: string; who?: Who; saved?: Saved; onDeleted?: () => void }; // the sample is not saved
+
+export function Results({ result, file, name, who, saved, onDeleted }: Props) {
   const { overview, clauses } = result;
   const [tab, setTab] = useState<Tab>("summary");
   const [goal, setGoal] = useState<{ clause: number; explain: boolean } | null>(null); // the chosen clause; explain = also bring its explanation into view
@@ -44,7 +49,7 @@ export function Results({ result, file, name }: { result: Analysis; file: Blob |
   );
   return (
     <div className="shell" ref={root}>
-      <header className="bar"><a className="brand" href="/" aria-label="Legal Analyzer, home"><Scales /><span>Legal Analyzer</span></a><span className="file">{name}</span><a className="second" href="/">Upload another</a></header>
+      <header className="bar"><a className="brand" href="/" aria-label="Legal Analyzer, home"><Scales /><span>Legal Analyzer</span></a><span className="file">{name}</span><nav><a className="second" href="/">Upload another</a><Account who={who} /></nav></header>
       <DocumentView file={file} name={name} clauses={clauses} current={goal?.clause ?? null} onPick={explain} onFound={setFound} />
       <aside className="panel" ref={panel} aria-label="Explanation">
         <button className="grab" aria-label={`Explanation, ${sheet.height} height. Press to resize`} {...sheet.handle}
@@ -61,6 +66,17 @@ export function Results({ result, file, name }: { result: Analysis; file: Blob |
           ))}
         </div>
         <div className="scroll" ref={scroll}>
+          {saved && (
+            <div className="life">
+              <When {...saved} />
+              <p className="soft small">{saved.guest ? `Guest documents are kept for ${DAYS.guest} days and open only in this browser.` : "Other visitors can't open it."}</p>
+              <div className="row">
+                {saved.guest && <a className="primary" href="/signin">Keep for {DAYS.account} days</a>}
+                <DeleteButton id={saved.id} name={name} onDeleted={onDeleted!}>Delete now</DeleteButton>
+              </div>
+              {saved.guest && <p className="small soft">Keeping it for {DAYS.account} days needs a free account.</p>}
+            </div>
+          )}
           <div id="summary" role="tabpanel" aria-labelledby="t-summary" hidden={tab !== "summary"}>
             <Block title="Summary">
               <p>{overview.purpose}</p>

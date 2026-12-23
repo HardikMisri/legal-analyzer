@@ -8,6 +8,10 @@ for (const f of [".env.local", ".env"]) try { process.loadEnvFile(f); } catch {}
 const { storage } = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!);
 
 const choose = (page: Page, file: string) => page.locator("input[type=file]").first().setInputFiles(file);
+const stored = async (url: string) => {
+  const [folder, name] = new URL(url).pathname.split("/").slice(-2);
+  return (await storage.from(BUCKET).list(folder, { search: name })).data;
+};
 const desktopOnly = () => test.skip(test.info().project.name !== "desktop", "once is enough");
 
 test.describe("live", () => {
@@ -25,7 +29,7 @@ test.describe("live", () => {
       const upload = page.waitForResponse("**/api/upload");
       await choose(page, file);
       await expect(page.getByRole("status")).toContainText(`Working on ${file.split("/").pop()}`);
-      const { path } = await (await upload).json();
+      const { url } = await (await upload).json();
 
       await expect(page.getByRole("tab", { name: "Summary" }).or(page.getByRole("alert").locator("h2"))).toBeVisible({ timeout: 300_000 });
       // Hardik, 2026-12-21: while NVIDIA's image service is down, telling the visitor so is the accepted result.
@@ -38,8 +42,7 @@ test.describe("live", () => {
       }
       console.log(`${file}: ${down ? "image service down, visitor told" : "analysed"}`);
 
-      const { data } = await storage.from(BUCKET).list("", { search: path });
-      expect(data, "the file is deleted after analysis").toEqual([]);
+      expect(await stored(url), "kept after analysis, deleted after a failure").toHaveLength(down ? 0 : 1);
     });
   }
 });
@@ -51,8 +54,7 @@ test("a locked PDF is explained and deleted without using an AI request", async 
   await choose(page, "tests/fixtures/locked.pdf");
   await expect(page.getByRole("heading", { name: "This PDF has a password" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Choose another file" })).toBeVisible();
-  const { data } = await storage.from(BUCKET).list("", { search: (await (await upload).json()).path });
-  expect(data).toEqual([]);
+  expect(await stored((await (await upload).json()).url)).toEqual([]);
 });
 
 test("wrong type and too large are refused by the page and the server", async ({ page, request }) => {

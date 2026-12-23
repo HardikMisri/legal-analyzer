@@ -4,14 +4,18 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Analysis } from "../lib/analysis/schema.ts";
 import { extension, MAX_BYTES, TYPES } from "../lib/files.ts";
 import { Problem, PROBLEMS, type ProblemCode } from "../lib/problems.ts";
+import { Deleted, type Saved } from "./deleting.tsx";
+import { Papers } from "./papers.tsx";
 import { Results } from "./results.tsx";
-import { SiteFooter, SiteHeader } from "./site.tsx";
+import { SiteFooter, SiteHeader, type Who } from "./site.tsx";
 
 type State =
   | { step: "upload" }
   | { step: "waiting"; file: File }
   | { step: "error"; file: File; code: ProblemCode }
-  | { step: "results"; file: File; result: Analysis };
+  | { step: "results"; opened: Opened };
+
+export type Opened = { file: Blob | string; name: string; result: Analysis; saved: Saved };
 
 async function post(url: string, body: unknown) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -20,19 +24,23 @@ async function post(url: string, body: unknown) {
   return json;
 }
 
-async function analyse(file: File): Promise<Analysis> {
+async function analyse(file: File): Promise<Opened> {
   const type = TYPES[extension(file.name)];
   if (!type) throw new Problem("wrong-type");
   if (file.size > MAX_BYTES) throw new Problem("too-large");
-  const { path, url } = await post("/api/upload", { name: file.name, size: file.size });
+  const { id, url } = await post("/api/upload", { name: file.name, size: file.size });
   const upload = await fetch(url, { method: "PUT", headers: { "Content-Type": type }, body: file });
   if (!upload.ok) throw new Problem("failed");
-  return post("/api/analyze", { path });
+  const { result, ...saved } = await post("/api/analyze", { id });
+  return { file, name: file.name, result, saved };
 }
 
-// The whole home page: once a result is ready it takes over the screen. The file stays in the browser; nothing is stored.
-export function Analyzer({ intro, example, children }: { intro: ReactNode; example: ReactNode; children: ReactNode }) {
-  const [state, setState] = useState<State>({ step: "upload" });
+type Props = { who: Who; intro?: ReactNode; example?: ReactNode; saved?: ReactNode; children?: ReactNode; opened?: Opened };
+
+// Every page with an upload box, or with a document open: once a result is ready it takes over the screen.
+export function Analyzer({ who, intro, example, saved, children, opened }: Props) {
+  const [state, setState] = useState<State>(opened ? { step: "results", opened } : { step: "upload" });
+  const [deleted, setDeleted] = useState(""); // the name of a document that was just deleted
   const [over, setOver] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
   const camera = useRef<HTMLInputElement>(null);
@@ -43,24 +51,27 @@ export function Analyzer({ intro, example, children }: { intro: ReactNode; examp
     if (!file) return;
     setState({ step: "waiting", file });
     try {
-      setState({ step: "results", file, result: await analyse(file) });
+      const opened = await analyse(file);
+      setState({ step: "results", opened });
+      history.replaceState(null, "", `/documents/${opened.saved.id}`); // so a reload opens it again
     } catch (e) {
       setState({ step: "error", file, code: e instanceof Problem ? e.code : "failed" });
     }
   }
 
-  if (state.step === "results") return <Results result={state.result} file={state.file} name={state.file.name} />;
+  if (state.step === "results") return <Results {...state.opened} who={who} onDeleted={() => { history.replaceState(null, "", "/"); setDeleted(state.opened.name); setState({ step: "upload" }); }} />;
 
   const input = (ref: typeof picker, accept: string, capture?: "environment") => (
     <input ref={ref} type="file" hidden accept={accept} capture={capture} onChange={(e) => { start(e.target.files?.[0]); e.target.value = ""; }} />
   );
   return (
-    <div className="home">
-      <SiteHeader />
+    <div className={`home${children && !deleted ? "" : " plainpage"}`}>
+      <SiteHeader who={who} />
+      {deleted && <Deleted name={deleted} />}
       <main>
         <div className="wrap hero">
           <div>
-            {intro}
+            {deleted ? <><h1>Document deleted</h1><p className="lead">The file and its explanation are gone. Want to check another one?</p></> : intro}
             {input(picker, ".pdf,.docx,.jpg,.jpeg,.png")}
             {input(camera, "image/jpeg,image/png", "environment")}
             <div id="box">
@@ -101,13 +112,14 @@ export function Analyzer({ intro, example, children }: { intro: ReactNode; examp
                 </div>
               )}
             </div>
+            {deleted ? <div className="saved"><a className="linkish" href="/documents">Back to my documents</a></div> : saved}
             <p className="small soft under">This is a demo and not legal advice. Use sample or non-sensitive documents only.</p>
           </div>
-          {example}
+          {deleted || !example ? <div className="after"><div className="aside"><Papers /></div></div> : example}
         </div>
-        {children}
+        {!deleted && children}
       </main>
-      <SiteFooter />
+      <SiteFooter reader={deleted ? "deleted" : undefined} />
     </div>
   );
 }

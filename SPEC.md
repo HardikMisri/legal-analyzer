@@ -24,9 +24,9 @@ Users reach the site from phone and desktop browsers. Guests can analyse; signed
 - FR-4: Document view — show the original pages with each flagged clause highlighted in its risk colour (red high, amber check, blue term, none standard), located by the exact quoted text.
 - FR-5: Bottom sheet — Summary, Clauses and Ask tabs; drags between peek, half and full height; tapping a highlight scrolls to its explanation; side panel on desktop.
 - FR-6: Follow-up questions — max 3 per document, counted separately for each document (5 documents give 15 questions, 3 on each); the 4th attempt shows a demo subscription / "consult a lawyer" screen.
-- FR-7: Accounts — guest mode; sign-in with Google or email magic link (Supabase Auth).
+- FR-7: Accounts — guest mode; create an account or sign in with email and password, or with Google (Supabase Auth). Email addresses are confirmed, and a forgotten password can be reset by email. Documents from guest mode move into the account at sign-in. No admin role: each person can open only their own documents.
 - FR-8: Gated actions — download report, share report and the consult screen require sign-in; guests see a sign-in prompt.
-- FR-9: Retention — after analysis, prompt "Delete now" or "Keep" (7 days signed in, 3 days as guest); Delete now removes the file and all rows immediately.
+- FR-9: Retention — every result shows the date it deletes itself and a "Delete now" button. Guest documents are kept for 3 days; "Keep for 7 days" asks a guest to sign in. Signed-in documents are kept for 7 days. Delete now asks for confirmation, removes the file and all rows immediately, and shows a message that they were deleted.
 - FR-10: Auto-delete — signed-in documents expire 7 days after upload and guest documents 3 days after upload, via a daily pg_cron job; the app also refuses to open an expired document.
 - FR-11: Report — printable PDF with disclaimer, summary and clause list; Share sends the report PDF through the device share sheet (Web Share API), falling back to a download where unsupported. No public share link.
 - FR-12: Disclaimers — "Not legal advice" on every result and report; demo banner on upload ("use sample or non-sensitive documents only"); short privacy notice.
@@ -38,7 +38,7 @@ Users reach the site from phone and desktop browsers. Guests can analyse; signed
 - NFR-3: Accessibility — risk shown by colour AND a text label.
 - NFR-4: Privacy — no document text in logs; row-level security so users see only their own documents.
 - NFR-5: Simplicity — no extra services, layers or abstractions beyond this spec.
-- NFR-6: Look — calm, neutral, professional; no decorative gradients, emoji or generic AI styling. React Bits on the landing page only (2-3 pieces).
+- NFR-6: Look — calm, neutral, professional; no decorative gradients, emoji or generic AI styling. Subtle paper texture and highlighter strokes on the working screens; bolder texture and interaction on the sign-in page. React Bits on the landing page only (2-3 pieces).
 
 ## Constraints
 
