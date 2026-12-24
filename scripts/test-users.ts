@@ -1,4 +1,4 @@
-// Temporary accounts and documents for the T4 tests. No AI requests, no emails; everything is removed afterwards.
+// Temporary accounts and documents for the tests. No AI requests, no emails; everything is removed afterwards.
 import { randomBytes, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
@@ -13,15 +13,18 @@ export const visitor = () => createClient(URL, PUBLISHABLE_KEY, options); // not
 const RESULT = JSON.parse(readFileSync("samples/employment-contract.result.json", "utf8"));
 const DAY = 86_400_000;
 
-export async function makeUser() {
+// signedIn: also a database client acting as this person. Supabase limits sign-ins, so only ask for it when it is used.
+export async function makeUser(signedIn = false) {
   const email = `t4-${randomUUID()}@example.com`;
   const password = randomBytes(18).toString("base64url");
   const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
   if (error) throw error;
   const id = data.user.id;
   const client = visitor();
-  const signed = await client.auth.signInWithPassword({ email, password });
-  if (signed.error) throw signed.error;
+  if (signedIn) {
+    const signed = await client.auth.signInWithPassword({ email, password });
+    if (signed.error) throw signed.error;
+  }
   return {
     id, email, password, client,
     async addDocument(name: string, days = 7) {

@@ -2,8 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { DAYS } from "../lib/expiry.ts";
-import { Deleted, DeleteButton, When } from "./deleting.tsx";
+import { Deleted, DeleteButton, Expires } from "./deleting.tsx";
 import { useLanguage } from "./language.tsx";
 import { SiteFooter, SiteHeader, type Who } from "./site.tsx";
 
@@ -17,7 +16,6 @@ export function DocumentList({ who, items }: { who: Who; items: Item[] }) {
   const [list, setList] = useState(items);
   const [leaving, setLeaving] = useState<Item>();
   const [gone, setGone] = useState<Item>();
-  const guest = !who || who.guest;
 
   function leave(item: Item) {
     setLeaving(item); // the row slides away first
@@ -29,9 +27,8 @@ export function DocumentList({ who, items }: { who: Who; items: Item[] }) {
       {gone && <Deleted key={gone.id} name={gone.name} />}
       <main className="wrap">
         <h1>{t("title")}</h1>
-        {guest
-          ? list.length > 0 && <div className="tip"><p>{t("guest")}</p><a className="primary" href="/signin">{t("keep", { days: DAYS.account })}</a></div>
-          : <p className="who">{t("signedInAs", { email: who.email ?? "" })}</p>}
+        <p className="who">{t("signedInAs", { email: who?.email ?? "" })}</p>
+        <p className="soft small auto">{t("auto")}</p>
         {list.length > 0
           ? (
             <ul className="docs">
@@ -39,7 +36,7 @@ export function DocumentList({ who, items }: { who: Who; items: Item[] }) {
                 <li key={d.id} className={leaving?.id === d.id ? "bye" : undefined}>
                   <div><h2>{d.name}</h2><p className="soft">{d.type[language] ?? d.type.en}</p></div>
                   <div><span className={`pen label ${PEN[d.risk]}`}>{risk(d.risk)}</span></div>
-                  <div><When expires_at={d.expires_at} guest={guest} /></div>
+                  <div><Expires on={d.expires_at} /></div>
                   <div className="acts"><a className="second" href={`/documents/${d.id}`} aria-label={t("openNamed", { name: d.name })}>{t("open")}</a><DeleteButton id={d.id} name={d.name} onDeleted={() => leave(d)} short /></div>
                 </li>
               ))}
@@ -48,7 +45,7 @@ export function DocumentList({ who, items }: { who: Who; items: Item[] }) {
           : <p className="lead">{t("empty")}</p>}
         <div className="row"><a className="primary" href="/">{t("upload")}</a></div>
       </main>
-      <SiteFooter reader={guest ? undefined : "documents"} bye={gone?.id} />
+      <SiteFooter reader="documents" bye={gone?.id} />
     </div>
   );
 }

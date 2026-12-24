@@ -1,0 +1,30 @@
+{
+  "task": "T6",
+  "gate": "limit-e2e",
+  "kind": "command",
+  "attempt": "73c93324-dd9f-4b1c-a437-95a673ef4cdc",
+  "command": "npx playwright test tests/t6-questions.spec.ts",
+  "started_at": "2026-12-24T11:36:34.149Z",
+  "observed_at": "2026-12-24T11:36:53.933Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "\nRunning 12 tests using 6 workers\n\n  ✓   3 [desktop] › tests/t6-questions.spec.ts:49:1 › asking shows the answer, and a failure keeps the question (6.1s)\n  ✓   1 [desktop] › tests/t6-questions.spec.ts:96:1 › the Ask tab is in Hindi too, and the sample has none (7.0s)\n  ✓   4 [desktop] › tests/t6-questions.spec.ts:73:1 › a question that fails on the server doesn't count (7.2s)\n  ✓   5 [desktop] › tests/t6-questions.spec.ts:82:1 › only the owner can ask, and only a proper question (7.6s)\n200 [\"अगर आप जॉइनिंग डेट (1 फरवरी 2027) से दो साल पूरे होने से पहले नौकरी छोड़ते हैं, तो आपको कंपनी को रु. 2,00,000 (दो लाख रुपये) ट्रेनिंग खर्च के रूप में देने होंगे, जैसा कि क्लॉज 4.2 में बताया गया है।\"]\n  ✓   6 [desktop] › tests/t6-questions.spec.ts:22:1 › the 4th question shows the demo screen, and another document still has its own 3 (9.7s)\n  ✓   2 [desktop] › tests/t6-questions.spec.ts:110:1 › live: a question about the sample contract (10.8s)\n  ✓   8 [mobile] › tests/t6-questions.spec.ts:49:1 › asking shows the answer, and a failure keeps the question (3.9s)\n  -  12 [mobile] › tests/t6-questions.spec.ts:110:1 › live: a question about the sample contract\n  ✓   9 [mobile] › tests/t6-questions.spec.ts:73:1 › a question that fails on the server doesn't count (6.0s)\n  ✓  10 [mobile] › tests/t6-questions.spec.ts:82:1 › only the owner can ask, and only a proper question (5.8s)\n  ✓   7 [mobile] › tests/t6-questions.spec.ts:22:1 › the 4th question shows the demo screen, and another document still has its own 3 (8.1s)\n  ✓  11 [mobile] › tests/t6-questions.spec.ts:96:1 › the Ask tab is in Hindi too, and the sample has none (8.2s)\n\n  1 skipped\n  11 passed (19.1s)\n",
+  "stderr": "[WebServer] AI request failed: password PDF reader: PasswordException\n[WebServer] AI request failed: password PDF reader: PasswordException\n",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "6804e8b30fc180a747580e2013b7b471db43bdd4",
+    "dirty": true
+  },
+  "source_hash": "57bf129f7b8274b530fea6f4be47037d82e07588f23c7d8c15e260f83880fda5",
+  "before_hash": "57bf129f7b8274b530fea6f4be47037d82e07588f23c7d8c15e260f83880fda5",
+  "config_hash": "8b2d1432c7cd29de1e57bac3c2650b37633c21a347e5973a78cfd14876d37942",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "848e3ba139d2a3901417968cfac752e7547e138cc417fc41c9dfedf7bf4b590b"
+}

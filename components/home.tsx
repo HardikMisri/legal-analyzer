@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { When } from "./deleting.tsx";
 
 // The words of the home page. They are client components so that the language button changes them at once.
 export function Intro({ gone }: { gone?: boolean }) {
@@ -9,9 +8,9 @@ export function Intro({ gone }: { gone?: boolean }) {
   return <><h1>{t(gone ? "upload.goneTitle" : "home.title")}</h1><p className="lead">{t(gone ? "upload.goneLead" : "home.lead")}</p></>;
 }
 
-export function SavedNote({ expires_at, guest, count, total }: { expires_at: string; guest: boolean; count: number; total: number }) {
+export function SavedNote({ count }: { count: number }) {
   const t = useTranslations("home");
-  return <div className="saved"><When expires_at={expires_at} guest={guest} count={count} /><a className="linkish" href="/documents">{t("see", { count: total })}</a></div>;
+  return <div className="saved"><a className="linkish" href="/documents">{t("see", { count })}</a></div>;
 }
 
 export function Below() {

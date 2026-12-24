@@ -12,9 +12,10 @@ Upload a contract or notice and get a plain-language explanation, with the risky
 - Explains the document: a summary, high-risk clauses, what it asks of you, what is missing or unusual, and legal terms.
 - Highlights clauses by risk. Select a highlight to see what it means and what to ask.
 - Works in English and Hindi. A button on every screen switches the language; the contract keeps its own words.
-- Works without an account. Guest documents are kept for 3 days and open only in the same browser.
+- Works without an account, for 1 document a day. A guest's document isn't saved: closing or refreshing the page loses it, unless they sign in first.
 - With an account, documents are kept for 7 days from upload and can be reopened from My documents.
-- Lets you delete a document and its explanation at any time.
+- With an account, answers 3 questions about each document, in English or Hindi.
+- Lets you delete a saved document and its explanation at any time.
 
 ## Progress
 
@@ -25,8 +26,8 @@ Upload a contract or notice and get a plain-language explanation, with the risky
 | T3 | Document view with risk highlights | Done |
 | T4 | Accounts, saved documents and automatic deletion | Done |
 | T5 | English and Hindi | Done |
-| T6 | Follow-up questions, and guest documents no longer saved | Next |
-| T7 | Download and share a report | Planned |
+| T6 | Follow-up questions, and guest documents no longer saved | Done |
+| T7 | Download and share a report | Next |
 | T8 | Final polish | Planned |
 
 Not ready yet: the site isn't online, and Google sign-in and account emails still need to be set up. In Hindi PDFs, names and some words can be read wrongly.
@@ -37,6 +38,7 @@ Not ready yet: the site isn't online, and Google sign-in and account emails stil
 2. The server sends it to the AI model, which returns each clause with its exact wording, risk and meaning.
 3. For Hindi, a second request writes the explanation in Hindi. The clauses and risk ratings stay the same as in English.
 4. The page finds that wording in the document and highlights it.
+5. A follow-up question sends the document to the AI model again, with the question.
 
 **Built with** Next.js, React, TypeScript, Supabase (accounts, database and storage), PDF.js, next-intl, and NVIDIA Nemotron through OpenRouter's free tier.
 
@@ -44,7 +46,9 @@ Not ready yet: the site isn't online, and Google sign-in and account emails stil
 
 - Database rules let people read only their own documents, and only until they expire. All changes go through the server.
 - Stored files are private. The site opens them through short-lived links.
-- A daily job erases expired files and their explanations.
+- A guest's file is deleted from the server as soon as the analysis finishes. If they choose to sign in, the open document waits in their browser for up to an hour.
+- The 1-a-day limit for guests is a cookie that holds only the date. Clearing cookies gets around it; counting on the server would mean storing something about each guest.
+- A daily job erases expired files, their explanations and questions, and any guest file left behind by a failure.
 
 ## Run it yourself
 
@@ -63,9 +67,9 @@ You need Node.js (tested with version 26), a free [Supabase](https://supabase.co
    node scripts/setup-storage.ts
    ```
 
-4. In `supabase/migrations/20261222000000_documents.sql`, replace the project address in `run_purge` with your own, then run the file in the Supabase SQL editor.
+4. In `supabase/migrations/20261222000000_documents.sql`, replace the project address in `run_purge` with your own, then run each file in `supabase/migrations` in the Supabase SQL editor, oldest first.
 5. Deploy `supabase/functions/purge` as an Edge Function named `purge`, with JWT verification off. It checks its own secret token instead.
-6. In Supabase, under Authentication, allow anonymous sign-ins and add `http://localhost:3000/**` as a redirect URL. For Google sign-in, also add a Google OAuth client.
+6. In Supabase, under Authentication, add `http://localhost:3000/**` as a redirect URL. For Google sign-in, also add a Google OAuth client.
 7. Build and start the site, then open http://localhost:3000:
 
    ```bash

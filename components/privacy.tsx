@@ -10,7 +10,7 @@ export function Privacy({ who }: { who: Who }) {
       <SiteHeader who={who} />
       <main className="wrap">
         <h1>{t("title")}</h1>
-        {(["keep", "sooner", "who", "account", "ai"] as const).map((k) => <section key={k} className="find"><h2>{t(`${k}Title`)}</h2><p>{t(k)}</p></section>)}
+        {(["keep", "sooner", "who", "account", "browser", "ai"] as const).map((k) => <section key={k} className="find"><h2>{t(`${k}Title`)}</h2><p>{t(k)}</p></section>)}
       </main>
       <SiteFooter />
     </div>

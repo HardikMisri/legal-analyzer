@@ -3,17 +3,17 @@ import { useEffect, useRef, useState, type PointerEvent, type RefObject } from "
 // The explanation panel on phones: rests at three heights, follows the finger, and a flick moves it one height.
 export type Height = "peek" | "half" | "full";
 const PEEK = 92;
-const TOP = 64; // matches .panel in globals.css
 const ORDER: Height[] = ["full", "half", "peek"];
 
 export const isPhone = () => matchMedia("(max-width:860px)").matches;
-const offset = (h: Height) => (h === "full" ? 0 : innerHeight - TOP - (h === "half" ? innerHeight / 2 : PEEK));
 
 export function useSheet(panel: RefObject<HTMLElement | null>, scroll: RefObject<HTMLElement | null>) {
   const [height, setHeight] = useState<Height>("half");
   const now = useRef<Height>("half");
   const off = useRef(0);
   const drag = useRef<{ id: number; y: number; at: number; moved: boolean; lastY: number; lastT: number; speed: number } | null>(null);
+  // .panel in globals.css sets where the full height ends; it is lower while a guest's notice is shown.
+  const offset = (h: Height) => (h === "full" ? 0 : innerHeight - (panel.current?.offsetTop ?? 0) - (h === "half" ? innerHeight / 2 : PEEK));
   const room = (px: number) => { if (scroll.current) scroll.current.style.marginBottom = px ? `${px}px` : ""; };
 
   function go(h: Height) {

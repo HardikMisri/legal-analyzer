@@ -4,9 +4,13 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { SavedAnalysis } from "../lib/analysis/schema.ts";
 import { extension, MAX_BYTES, TYPES } from "../lib/files.ts";
+import type { Sealed } from "../lib/guest.ts";
 import type { Language } from "../lib/language.ts";
 import { post } from "../lib/post.ts";
 import { Problem, PROBLEMS, type ProblemCode } from "../lib/problems.ts";
+import { guestInHindi, upload } from "../lib/upload.ts";
+import type { Asked } from "../lib/supabase.ts";
+import { letGo, waiting } from "../lib/waiting.ts";
 import { Deleted, type Saved } from "./deleting.tsx";
 import { useLanguage } from "./language.tsx";
 import { Papers } from "./papers.tsx";
@@ -19,17 +23,19 @@ type State =
   | { step: "error"; file: File; code: ProblemCode }
   | { step: "results"; opened: Opened };
 
-export type Opened = { file: Blob | string; name: string; result: SavedAnalysis; saved: Saved };
+// saved: in the account of someone who is signed in. guest: only on this page.
+export type Opened = { file: Blob | string; name: string; result: SavedAnalysis } & ({ saved: Saved; asked?: Asked[] } | { guest: Sealed; file: Blob });
 
 async function analyse(file: File, language: Language): Promise<Opened> {
-  const type = TYPES[extension(file.name)];
-  if (!type) throw new Problem("wrong-type");
+  if (!TYPES[extension(file.name)]) throw new Problem("wrong-type");
   if (file.size > MAX_BYTES) throw new Problem("too-large");
-  const { id, url } = await post("/api/upload", { name: file.name, size: file.size });
-  const upload = await fetch(url, { method: "PUT", headers: { "Content-Type": type }, body: file });
-  if (!upload.ok) throw new Problem("failed");
+  const id = await upload(file, file.name);
   const english = await post("/api/analyze", { id });
   // If only the Hindi step fails, the English result opens with a button to try Hindi again.
+  if (english.seal) {
+    const guest: Sealed = language === "hi" ? await guestInHindi(file, file.name, english).catch(() => english) : english;
+    return { file, name: file.name, result: guest.result, guest };
+  }
   const { result, ...saved } = language === "hi" ? await post("/api/analyze", { id, language }).catch(() => english) : english;
   return { file, name: file.name, result, saved };
 }
@@ -40,6 +46,7 @@ type Props = { who: Who; intro?: ReactNode; example?: ReactNode; saved?: ReactNo
 export function Analyzer({ who, intro, example, saved, children, opened }: Props) {
   const t = useTranslations("upload");
   const problem = useTranslations("problems");
+  const nav = useTranslations("nav");
   const language = useLanguage();
   const [state, setState] = useState<State>(opened ? { step: "results", opened } : { step: "upload" });
   const [deleted, setDeleted] = useState(""); // the name of a document that was just deleted
@@ -47,6 +54,16 @@ export function Analyzer({ who, intro, example, saved, children, opened }: Props
   const picker = useRef<HTMLInputElement>(null);
   const camera = useRef<HTMLInputElement>(null);
 
+  // A guest who came back from the sign-in page without signing in gets their document back, once.
+  useEffect(() => {
+    if (location.search !== "?back") return;
+    history.replaceState(null, "", "/");
+    waiting().then(async (w) => {
+      if (!w) return;
+      await letGo();
+      setState({ step: "results", opened: { file: w.file, name: w.name, result: w.sealed.result, guest: w.sealed } });
+    });
+  }, []);
   useEffect(() => { if (state.step === "results") scrollTo({ top: 0, behavior: "instant" }); }, [state.step]);
 
   async function start(file: File | undefined) {
@@ -55,7 +72,7 @@ export function Analyzer({ who, intro, example, saved, children, opened }: Props
     try {
       const opened = await analyse(file, language);
       setState({ step: "results", opened });
-      history.replaceState(null, "", `/documents/${opened.saved.id}`); // so a reload opens it again
+      if ("saved" in opened) history.replaceState(null, "", `/documents/${opened.saved.id}`); // so a reload opens it again; a guest's is lost
     } catch (e) {
       setState({ step: "error", file, code: e instanceof Problem ? e.code : "failed" });
     }
@@ -97,7 +114,7 @@ export function Analyzer({ who, intro, example, saved, children, opened }: Props
               {state.step === "waiting" && (
                 <div key="waiting" className="drop solid" role="status">
                   <div className="work">
-                    <div className="mini" aria-hidden="true">{["high", "standard", "check", "standard", "term", "high"].map((c, n) => <i key={n} style={{ "--c": `var(--${c}-pen)`, "--n": n } as React.CSSProperties} />)}</div>
+                    <Marks />
                     <div><h2>{t("working", { name: state.file.name })}</h2><p className="soft">{t("wait")}</p></div>
                   </div>
                 </div>
@@ -109,6 +126,7 @@ export function Analyzer({ who, intro, example, saved, children, opened }: Props
                   <div className="row">
                     {PROBLEMS[state.code] === "retry" && <button className="primary" onClick={() => start(state.file)}>{t("retry")}</button>}
                     {PROBLEMS[state.code] === "choose" && <button className="primary" onClick={() => picker.current?.click()}>{t("chooseOther")}</button>}
+                    {PROBLEMS[state.code] === "signin" && <><a className="primary" href="/signin">{nav("signIn")}</a><a className="second" href="/sample">{t("seeSample")}</a></>}
                     {PROBLEMS[state.code] === "sample" && <a className="primary" href="/sample">{t("seeSample")}</a>}
                   </div>
                 </div>
@@ -121,7 +139,10 @@ export function Analyzer({ who, intro, example, saved, children, opened }: Props
         </div>
         {!deleted && children}
       </main>
-      <SiteFooter reader={deleted && who && !who.guest ? "deleted" : undefined} />
+      <SiteFooter reader={deleted && who ? "deleted" : undefined} />
     </div>
   );
 }
+
+// A small page being marked, shown while people wait.
+export const Marks = () => <div className="mini" aria-hidden="true">{["high", "standard", "check", "standard", "term", "high"].map((c, n) => <i key={n} style={{ "--c": `var(--${c}-pen)`, "--n": n } as React.CSSProperties} />)}</div>;

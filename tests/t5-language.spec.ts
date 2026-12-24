@@ -45,7 +45,7 @@ async function upload(page: Page, answer: (language: string | undefined, call: n
     const { language } = r.request().postDataJSON();
     calls.push(language);
     const result = answer(language, calls.length);
-    return typeof result === "number" ? r.fulfill({ status: result, json: { problem: "busy" } }) : r.fulfill({ json: { id: ID, guest: true, expires_at: new Date(Date.now() + 3 * 86_400_000).toISOString(), result } });
+    return typeof result === "number" ? r.fulfill({ status: result, json: { problem: "busy" } }) : r.fulfill({ json: { result, at: Date.now(), seal: "00" } });
   });
   await page.goto("/");
   await page.locator("input[type=file]").first().setInputFiles("samples/employment-contract.pdf");
@@ -82,7 +82,7 @@ test("every screen for guests", async ({ page }) => {
 
 test("every problem message", async ({ page }) => {
   await inHindi(page);
-  for (const problem of ["busy", "images-down", "daily-limit", "unreadable", "failed"]) {
+  for (const problem of ["busy", "images-down", "daily-limit", "guest-limit", "unreadable", "failed"]) {
     await page.unrouteAll();
     await page.route("**/api/upload", (r) => r.fulfill({ status: 502, json: { problem } }));
     await page.goto("/");
@@ -109,7 +109,7 @@ test("signed in: messages, documents, deleting, and what was typed is kept", asy
 
   await expect(page).toHaveURL(/\/documents$/);
   await expect(page.getByText(hindi.overview.document_type)).toBeVisible();
-  await expect(page.getByText(/^7 दिन में नष्ट होगा, \d+ \S+ \d{4} को$/)).toBeVisible();
+  await expect(page.getByText(/^\d+ \S+ \d{4} को नष्ट होगा$/)).toBeVisible();
   await bothWays(page, "my documents");
   await page.getByRole("button", { name: "आपका खाता" }).click();
   expect(await strays(page, "en"), "account menu").toEqual([]);

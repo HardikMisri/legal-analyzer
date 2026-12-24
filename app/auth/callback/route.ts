@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { asVisitor, claim, visitor } from "../../../lib/supabase.ts";
+import { asVisitor, claim, oldGuest } from "../../../lib/supabase.ts";
 
 // Google, "confirm your email" and "reset password" links all come back here.
 export async function GET(request: NextRequest) {
@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   const next = searchParams.get("next") === "/password" ? "/password" : "/documents";
   const code = searchParams.get("code");
   if (code) {
-    const guest = await visitor();
+    const guest = await oldGuest();
     const { data, error } = await (await asVisitor()).auth.exchangeCodeForSession(code);
     if (!error) {
       await claim(guest, data.user.id);

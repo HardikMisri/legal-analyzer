@@ -15,7 +15,7 @@
     "missing": "Nothing mentions Provident Fund, ESI, gratuity or other statutory benefits.",
     "openSample": "Open the sample",
     "fileTitle": "What happens to your file",
-    "fileDeletes": "It deletes itself 3 days after upload, or 7 days if you sign in. You can delete it sooner at any time. Other visitors can't open it.",
+    "fileDeletes": "Without an account, we delete it as soon as the analysis is finished. If you sign in, it's saved for 7 days, and you can delete it sooner. Other visitors can't open it.",
     "fileAi": "Your document is sent to a free outside AI service, which may keep it or train on it. Please don't upload anything sensitive.",
     "example": "Example from the sample employment contract"
   },
@@ -35,27 +35,19 @@
     "deletedLead": "The file and its explanation are gone. Want to check another one?",
     "backToDocuments": "Back to my documents",
     "goneTitle": "This document isn't available",
-    "goneLead": "It may have been deleted on time: 3 days after upload for guests, or 7 days with an account. You can upload the file again."
+    "goneLead": "Documents are deleted 7 days after upload. If this one is yours, sign in to open it. You can also upload the file again."
   },
   "problems": {
     "busy": { "title": "The analysis service is busy", "advice": "Your file is fine. Wait a minute, then try again." },
     "images-down": { "title": "The image service is down", "advice": "We can't read photos and scans right now. We'll get back to this as soon as the service returns. Until then, upload a DOCX or a PDF with text you can select." },
     "daily-limit": { "title": "Today's free limit is used up", "advice": "This demo can only analyse a set number of documents a day. Come back tomorrow, or look at a sample." },
+    "guest-limit": { "title": "You've used today's free document", "advice": "Without an account you can check 1 document a day. Sign in to check another one now, or come back tomorrow." },
     "too-large": { "title": "This file is larger than 50 MB", "advice": "Upload a smaller file, or only the pages you need." },
     "wrong-type": { "title": "We can't open this type of file", "advice": "Upload a PDF, DOCX, JPG or PNG." },
     "password": { "title": "This PDF has a password", "advice": "Remove the password, then upload it again." },
     "unreadable": { "title": "We couldn't read the text", "advice": "The file may be damaged, or the scan or photo may be blurred. Try a clearer copy with the whole page in view." },
     "long-scan": { "title": "This scan is too long", "advice": "Scanned PDFs can have up to 20 pages. Upload only the pages you need." },
     "failed": { "title": "Something went wrong", "advice": "Check your internet connection, then try again." }
-  },
-  "when": {
-    "on": "Deletes on {date}",
-    "today": "Deletes today, on {date}",
-    "tomorrow": "Deletes tomorrow, on {date}",
-    "inDays": "Deletes in {days} days, on {date}",
-    "countToday": "{count, plural, one {# document deletes} other {# documents delete}} today",
-    "countTomorrow": "{count, plural, one {# document deletes} other {# documents delete}} tomorrow",
-    "countInDays": "{count, plural, one {# document deletes} other {# documents delete}} in {days} days"
   },
   "delete": {
     "now": "Delete now",
@@ -70,12 +62,12 @@
   },
   "documents": {
     "title": "My documents",
-    "guest": "You're using the site as a guest. Your documents open only in this browser.",
-    "keep": "Keep them for {days} days",
+    "auto": "Documents are deleted automatically after 7 days.",
     "signedInAs": "Signed in as {email}",
+    "expires": "Expires on {date}",
     "open": "Open",
     "openNamed": "Open {name}",
-    "empty": "Nothing here yet. Upload a document and it stays here until it deletes itself.",
+    "empty": "Nothing here yet. Upload a document and it stays here for 7 days.",
     "upload": "Upload a document"
   },
   "risk": { "high": "High risk", "check": "Check carefully", "term": "Legal term", "standard": "Standard", "medium": "Medium risk", "low": "Low risk" },
@@ -88,10 +80,9 @@
     "highCount": "{high} of {all} clauses are high risk.",
     "summary": "Summary",
     "clauses": "Clauses",
-    "guestKept": "Guest documents are kept for {days} days and open only in this browser.",
-    "private": "Other visitors can't open it.",
-    "keep": "Keep for {days} days",
-    "keepNeeds": "Keeping it for {days} days needs a free account.",
+    "questions": "Ask",
+    "askSignIn": "Sign in to ask questions",
+    "askWhy": "With an account you can ask 3 questions about each document. This one is saved to your account for 7 days when you sign in.",
     "highRisk": "High-risk clauses",
     "seeAll": "See all {count} clauses",
     "asks": "What it asks of you",
@@ -112,6 +103,45 @@
     "makeHindi": "Making it in Hindi takes up to 2 minutes. After that you can switch freely.",
     "explainHindi": "Explain in Hindi",
     "making": "Working on it…"
+  },
+  "unsaved": {
+    "title": "This document isn't saved.",
+    "long": "If you close or refresh this page, it's lost and can't be recovered.",
+    "short": "Closing or refreshing loses it.",
+    "save": "Sign in to save",
+    "cantHold": "This browser can't keep your document while you sign in, so leaving this page would lose it.",
+    "leaveTitle": "Leave without saving?",
+    "lost": "This document and its explanation will be lost. They can't be recovered.",
+    "offer": "Sign in to save them to your account for 7 days.",
+    "leave": "Leave anyway",
+    "stay": "Stay here"
+  },
+  "saving": {
+    "title": "Saving your document",
+    "lead": "You're signed in. Keep this page open for a moment.",
+    "moving": "Moving it from this browser to your account.",
+    "done": "<b>{name}</b> is saved to your account for 7 days.",
+    "failedTitle": "Your document isn't saved yet",
+    "failed": "You're signed in, but saving didn't work. Check your internet connection and try again."
+  },
+  "ask": {
+    "title": "Ask about this document",
+    "note": "Answers come from the document and can be wrong. Check the clause itself.",
+    "yours": "Your question",
+    "send": "Ask",
+    "left": "{n, plural, one {# question left} other {# questions left}}",
+    "busy": "Reading your document. This can take a minute.",
+    "another": "Ask another question",
+    "usedTitle": "You've used your 3 questions",
+    "used": "Each document comes with 3 questions. Your other documents still have their own.",
+    "subscribe": "Subscribe",
+    "subscribeWhat": "Ask more questions about each document.",
+    "subscribeButton": "See subscription",
+    "lawyer": "Talk to a lawyer",
+    "lawyerWhat": "Go through this document with a qualified person.",
+    "lawyerButton": "Find a lawyer",
+    "demo": "This is a demo. Nothing was bought or booked, and none of your details were sent.",
+    "close": "Close"
   },
   "view": {
     "label": "Your document",
@@ -141,7 +171,12 @@
     "create": "Create account",
     "google": "Continue with Google",
     "or": "or",
-    "moves": "Documents you added as a guest move into your account and are kept for 7 days from upload.",
+    "moves": "Documents you upload while signed in are saved for 7 days.",
+    "waiting": "<b>{name}</b> will be saved to your account when you sign in. It waits in this browser for 1 hour.",
+    "toDocument": "Go back to the document",
+    "documents": "Sign in to see your documents.",
+    "sentWaiting": "Open the link in this browser within 1 hour",
+    "sentSaved": "Your document is then saved to your account. If you open the link on another device, come back here and sign in to save it.",
     "forgot": "Forgot your password?",
     "show": "Show",
     "hide": "Hide",
@@ -168,14 +203,16 @@
   "privacy": {
     "title": "Privacy",
     "keepTitle": "What we keep",
-    "keep": "Your file and its explanation, for 3 days after upload if you're a guest, or 7 days if you're signed in. After that nobody can open them on the site, and they're erased within a day. If the analysis fails, the file is deleted straight away.",
+    "keep": "If you're a guest, nothing: your file is on our server only while it's being read, and is deleted as soon as the analysis finishes. If you're signed in, we keep your file, its explanation and your questions for 7 days after upload. If something goes wrong on the way, a daily clean-up deletes what is left.",
     "soonerTitle": "Deleting sooner",
-    "sooner": "\"Delete now\" erases the file and its explanation from our storage immediately. This can't be undone.",
+    "sooner": "\"Delete now\" erases the file, its explanation and your questions from our storage immediately. This can't be undone.",
     "whoTitle": "Who can open it",
-    "who": "Only you. A guest's documents open only in the browser they used. If you sign in, they open wherever you're signed in. The person who runs this site has technical access to its storage.",
+    "who": "Only you, wherever you're signed in. A guest's analysis exists only on the open page. The person who runs this site has technical access to its storage.",
     "accountTitle": "Your account",
-    "account": "If you create one, we store your email address, and your password in scrambled form. Guests get a cookie that remembers their documents. Another cookie remembers your language.",
+    "account": "If you create one, we store your email address, and your password in scrambled form.",
+    "browserTitle": "What stays in your browser",
+    "browser": "One cookie remembers your language. For guests, another remembers that today's free document was used. If you choose to sign in with a document open, it waits in this browser for up to 1 hour so it can be saved to your account. If you change your mind, go back to the document and it stops waiting.",
     "aiTitle": "Who else sees it",
-    "ai": "Your document is sent to outside AI services to be read. The free services we use may keep it or train on it, even after you delete it here, so don't upload anything sensitive."
+    "ai": "Your document and your questions are sent to outside AI services to be read. The free services we use may keep them or train on them, even after you delete them here, so don't upload anything sensitive."
   }
 }

@@ -5,7 +5,6 @@ const icon = (...paths: string[]) => () => (
 // Shapes from Lucide (ISC licence), the icon set shadcn/ui uses.
 export const Scales = icon("m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z", "m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z", "M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2");
 export const Chevron = icon("m6 9 6 6 6-6");
-export const Clock = icon("M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0", "M12 7v5l3 2");
 export const Tick = icon("m5 12 5 5 9-10");
 export const Languages = icon("m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6");
 export const Plus = icon("M12 5v14M5 12h14");

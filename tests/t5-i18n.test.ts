@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { createTranslator } from "next-intl";
 import { hindiPrompt, hindiSchema, withHindi } from "../lib/analysis/hindi.ts";
 import { Analysis } from "../lib/analysis/schema.ts";
-import { deletes, reminder } from "../lib/expiry.ts";
+import { date } from "../lib/expiry.ts";
 import { MESSAGES } from "../lib/language.ts";
 
 const flat = (o: object, at = ""): [string, string][] => Object.entries(o).flatMap(([k, v]) => (typeof v === "string" ? [[at + k, v]] : flat(v, `${at}${k}.`)) as [string, string][]);
@@ -35,12 +35,9 @@ test("Hindi uses the word Hardik chose for delete", () => {
 });
 
 test("dates and counts read naturally in Hindi", () => {
-  const t = createTranslator({ locale: "hi", messages: MESSAGES.hi, namespace: "when" });
-  const now = Date.parse("2026-12-22T10:00:00Z");
-  assert.equal(deletes(t, "hi", "2026-12-25T10:00:00Z", true, now), "25 दिसंबर 2026 को अपने-आप नष्ट हो जाएगा");
-  assert.equal(deletes(t, "hi", "2026-12-29T10:00:00Z", false, now), "7 दिन में नष्ट होगा, 29 दिसंबर 2026 को");
-  assert.equal(reminder(t, "2026-12-23T10:00:00Z", 1, now), "1 दस्तावेज़ कल नष्ट हो जाएगा");
-  assert.equal(reminder(t, "2026-12-24T10:00:00Z", 2, now), "2 दस्तावेज़ 2 दिन में नष्ट हो जाएँगे");
+  const t = createTranslator({ locale: "hi", messages: MESSAGES.hi });
+  assert.equal(t("documents.expires", { date: date("2026-12-30T10:00:00Z", "hi") }), "30 दिसंबर 2026 को नष्ट होगा");
+  assert.deepEqual([0, 1, 2].map((n) => t("ask.left", { n })), ["कोई सवाल नहीं बचा", "1 सवाल बचा है", "2 सवाल बचे हैं"]);
 });
 
 const words = (a: Analysis) => {

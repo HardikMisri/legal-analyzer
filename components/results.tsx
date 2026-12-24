@@ -3,29 +3,35 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { SavedAnalysis } from "../lib/analysis/schema.ts";
-import { DAYS } from "../lib/expiry.ts";
+import type { Sealed } from "../lib/guest.ts";
 import { post } from "../lib/post.ts";
 import { Problem, type ProblemCode } from "../lib/problems.ts";
 import { explained } from "../lib/sample.ts";
-import { DeleteButton, When, type Saved } from "./deleting.tsx";
+import type { Asked } from "../lib/supabase.ts";
+import { guestInHindi } from "../lib/upload.ts";
+import { Ask } from "./ask.tsx";
+import { DeleteButton, Expires, type Saved } from "./deleting.tsx";
 import { DocumentView } from "./document-view.tsx";
 import { Chevron, Plus, Scales } from "./icons.tsx";
 import { LanguageButton, useLanguage } from "./language.tsx";
 import { Label, RISKS, type Clause } from "./risk.tsx";
 import { isPhone, useSheet } from "./sheet.ts";
 import { Account, type Who } from "./site.tsx";
+import { SaveButton, Unsaved } from "./unsaved.tsx";
 
-type Tab = "summary" | "clauses";
+type Tab = "summary" | "clauses" | "questions";
 const OVERALL = { high: "high", medium: "check", low: "" }; // risk level to text colour
 
-type Props = { result: SavedAnalysis; file: Blob | string; name: string; who?: Who; saved?: Saved; onDeleted?: () => void }; // the sample is not saved
+type Props = { result: SavedAnalysis; file: Blob | string; name: string; who?: Who; saved?: Saved; asked?: Asked[]; guest?: Sealed; onDeleted?: () => void }; // the sample is neither saved nor a guest's
 
-export function Results({ result: first, file, name, who, saved, onDeleted }: Props) {
+export function Results({ result: first, file, name, who, saved, asked, guest, onDeleted }: Props) {
   const t = useTranslations("results");
   const nav = useTranslations("nav");
   const foot = useTranslations("foot");
   const language = useLanguage();
   const [hi, setHi] = useState(first.hi);
+  const [sealed, setSealed] = useState(guest);
+  const TABS: Tab[] = saved || sealed ? ["summary", "clauses", "questions"] : ["summary", "clauses"];
   const result = explained({ ...first, hi }, language);
   const { overview, clauses } = result;
   const [tab, setTab] = useState<Tab>("summary");
@@ -58,9 +64,17 @@ export function Results({ result: first, file, name, who, saved, onDeleted }: Pr
   const item = ({ clause, i }: { clause: Clause; i: number }) => (
     <ClauseItem key={i} id={`clause-${i}`} clause={clause} on={goal?.clause === i} place={found === undefined ? "looking" : found === null ? "none" : found[i] ? "found" : "missing"} onShow={() => show(i)} />
   );
-  return (
+  // The Hindi explanation, when only the English one was made. A guest's file has to be sent again.
+  async function makeHindi() {
+    const made = sealed ? await guestInHindi(file as Blob, name, sealed) : await post("/api/analyze", { id: saved!.id, language: "hi" });
+    if (!made.result.hi) throw new Problem("failed");
+    if (sealed) setSealed(made);
+    setHi(made.result.hi);
+  }
+  const page = (notice?: ReactNode) => (
     <div className="shell" ref={root}>
       <header className="bar"><a className="brand" href="/" aria-label={nav("home")}><Scales /><span>Legal Analyzer</span></a><span className="file">{name}</span><nav><LanguageButton /><a className="second again" href="/" aria-label={nav("uploadAnother")}><Plus /><span>{nav("uploadAnother")}</span></a><Account who={who} /></nav></header>
+      {notice}
       <DocumentView file={file} name={name} clauses={first.clauses /* always the English ones: same quotes and risks, so switching doesn't reload the file */} current={goal?.clause ?? null} onPick={explain} onFound={setFound} />
       <aside className="panel" ref={panel} aria-label={t("explanation")}>
         <button className="grab" aria-label={t("resize", { height: sheet.height })} {...sheet.handle}
@@ -70,25 +84,15 @@ export function Results({ result: first, file, name, who, saved, onDeleted }: Pr
           <h1>{title}</h1>
           <p><b className={OVERALL[overview.overall_risk]}>{t("overall", { risk: overview.overall_risk })}</b>{clauses.length > 0 && <span className="soft"> {t("highCount", { high: high.length, all: clauses.length })}</span>}</p>
         </div>
-        <div className="tabs" role="tablist">
-          {(["summary", "clauses"] as const).map((name) => (
+        <div className="tabs" role="tablist" style={{ "--tabs": TABS.length, "--on": TABS.indexOf(tab) } as React.CSSProperties}>
+          {TABS.map((name, i) => (
             <button key={name} role="tab" id={`t-${name}`} aria-controls={name} aria-selected={tab === name} tabIndex={tab === name ? 0 : -1} onClick={() => open(name)}
-              onKeyDown={(e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const to = name === "summary" ? "clauses" : "summary"; open(to); document.getElementById(`t-${to}`)?.focus(); } }}>{t(name)}</button>
+              onKeyDown={(e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const to = TABS.at((i + (e.key === "ArrowRight" ? 1 : -1)) % TABS.length)!; open(to); document.getElementById(`t-${to}`)?.focus(); } }}>{t(name)}</button>
           ))}
         </div>
         <div className="scroll" ref={scroll}>
-          {language === "hi" && !hi && saved && <MakeHindi id={saved.id} onMade={setHi} />}
-          {saved && (
-            <div className="life">
-              <When {...saved} />
-              <p className="soft small">{saved.guest ? t("guestKept", { days: DAYS.guest }) : t("private")}</p>
-              <div className="row">
-                {saved.guest && <a className="primary" href="/signin">{t("keep", { days: DAYS.account })}</a>}
-                <DeleteButton id={saved.id} name={name} onDeleted={onDeleted!} />
-              </div>
-              {saved.guest && <p className="small soft">{t("keepNeeds", { days: DAYS.account })}</p>}
-            </div>
-          )}
+          {language === "hi" && !hi && (saved || sealed) && tab !== "questions" && <MakeHindi make={makeHindi} />}
+          {saved && tab !== "questions" && <div className="life"><Expires on={saved.expires_at} /><div className="row"><DeleteButton id={saved.id} name={name} onDeleted={onDeleted!} /></div></div>}
           <div id="summary" role="tabpanel" aria-labelledby="t-summary" hidden={tab !== "summary"}>
             <Block title={t("summary")}>
               <p>{overview.purpose}</p>
@@ -112,11 +116,17 @@ export function Results({ result: first, file, name, who, saved, onDeleted }: Pr
             {other.length > 0 && <><h2 className="group">{t("other")}</h2>{other.map(item)}</>}
             {clauses.length === 0 && <p className="end">{t("none")}</p>}
           </div>
-          <p className="end small soft">{t("notAdvice")}<br />{foot("copyright")} <a href="/privacy">{foot("privacy")}</a></p>
+          {TABS.length > 2 && (
+            <div id="questions" role="tabpanel" aria-labelledby="t-questions" hidden={tab !== "questions"}>
+              {saved ? <Ask id={saved.id} asked={asked ?? []} /> : <Block title={t("askSignIn")}><p>{t("askWhy")}</p><div className="row"><SaveButton primary>{nav("signIn")}</SaveButton></div></Block>}
+            </div>
+          )}
+          <p className="end small soft">{t("notAdvice")}<br />{foot("copyright")} <a href="/privacy" target={sealed && "_blank" /* so the open document isn't lost */}>{foot("privacy")}</a></p>
         </div>
       </aside>
     </div>
   );
+  return sealed ? <Unsaved file={file as Blob} name={name} sealed={sealed}>{page}</Unsaved> : page();
 }
 
 const Block = ({ title, children }: { title: string; children: ReactNode }) => <section className="block"><h2>{title}</h2>{children}</section>;
@@ -128,18 +138,14 @@ const Pairs = ({ items, className }: { items: [string, string][]; className?: st
 );
 
 // Shown in Hindi when the document has only been explained in English so far.
-function MakeHindi({ id, onMade }: { id: string; onMade: (hi: SavedAnalysis["hi"]) => void }) {
+function MakeHindi({ make: ask }: { make: () => Promise<void> }) {
   const t = useTranslations("results");
   const problem = useTranslations("problems");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<ProblemCode>();
   async function make() {
     setBusy(true); setFailed(undefined);
-    try {
-      const { result } = await post("/api/analyze", { id, language: "hi" });
-      if (!result.hi) throw new Problem("failed");
-      onMade(result.hi);
-    } catch (e) { setFailed(e instanceof Problem ? e.code : "failed"); setBusy(false); }
+    try { await ask(); } catch (e) { setFailed(e instanceof Problem ? e.code : "failed"); setBusy(false); }
   }
   return (
     <div className="other">

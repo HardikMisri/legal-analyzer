@@ -4,11 +4,11 @@
 
 - objective: Responsive website where a person uploads a PDF, DOCX or phone photo of an unfamiliar document and gets a plain-language explanation in English or Hindi, with risky clauses colour-highlighted on the document.
 - phase/status: build/active
-- active task: T6 — Ask tab with 3 follow-up questions per document; the 4th shows the demo subscription/consult screen
+- active task: T7 — Report PDF download and Share via device share sheet for signed-in users; guests are asked to sign in
 - blocker: none
 - next action: Run the task pre-flight.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
-- gates: build:pending, limit-e2e:pending
+- gates: build:pending, gated-e2e:pending
 - recent failures: none
 
 ## Resume
@@ -19,10 +19,10 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: f7ffe1ef74f5aef465ca816799cc8019eac2bda5e6c94829d7fd92cdb02425c3. Use --since only after receiving that full packet; kickoff is not the packet.
-- DECISION-656dafe8: D6 Follow-ups
-- DECISION-a62bc70a: T6: guest documents are not saved
-- DECISION-54826ecb: Follow-ups per document
+Context fingerprint: ab3bf1836b574af316dd1ac735c0ae611f993f1a0c57126f5d180716a5906d2e. Use --since only after receiving that full packet; kickoff is not the packet.
+- DECISION-e6c92bf9: D3 Guest mode
+- DECISION-f2ff17f2: Share sends PDF
+- DECISION-0e7aa1ae: T4 accounts
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Keep going on authorized work: stop only for a Genesis gate, an unauthorized irreversible or outward action, or a real blocker. Look before asking the human for a fact. A build task ends at an opened pull request unless pushing is restricted.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

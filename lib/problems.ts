@@ -3,6 +3,7 @@ export const PROBLEMS = {
   busy: "retry",
   "images-down": "choose",
   "daily-limit": "sample",
+  "guest-limit": "signin",
   "too-large": "choose",
   "wrong-type": "choose",
   password: "choose",

@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: Hardik at 2026-12-23T05:55:58.080Z
+- plan approval: Hardik at 2026-12-24T11:36:31.640Z
 
 ## Tasks
 
@@ -50,7 +50,7 @@
 
 ### T6 — Ask tab with 3 follow-up questions per document; the 4th shows the demo subscription/consult screen
 
-- state/risk: active / low
+- state/risk: done / low
 - requirements: FR-6, AC-6
 - scope: not bounded
 - gates: build: npm run build, limit-e2e: npx playwright test tests/t6-questions.spec.ts
@@ -58,7 +58,7 @@
 
 ### T7 — Report PDF download and Share via device share sheet for signed-in users; guests are asked to sign in
 
-- state/risk: queued / low
+- state/risk: active / low
 - requirements: FR-8, FR-11, AC-7
 - scope: not bounded
 - gates: build: npm run build, gated-e2e: npx playwright test tests/t7-report.spec.ts
@@ -70,5 +70,13 @@
 - requirements: NFR-2, NFR-5, NFR-6, AC-8
 - scope: not bounded
 - gates: build: npm run build, devices-e2e: npx playwright test --project=mobile --project=desktop
+- next: Run the task pre-flight.
+
+### T6-guests — Guest documents are not saved: 1 document a day without signing in, server copy deleted after the analysis, warning before leaving, and the open analysis saved to the account after sign-in; plain expiry dates in My documents
+
+- state/risk: done / low
+- requirements: FR-7, FR-8, FR-9, FR-10, FR-12, AC-4, AC-10
+- scope: not bounded
+- gates: build: npm run build, guests-e2e: npx playwright test tests/t6-guests.spec.ts
 - next: Run the task pre-flight.
 

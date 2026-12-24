@@ -5,7 +5,9 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { PUBLISHABLE_KEY } from "../lib/keys.ts";
 import type en from "../messages/en.json";
-import { asVisitor, claim, ownDocument, remove, visitor } from "../lib/supabase.ts";
+import { expiry } from "../lib/expiry.ts";
+import { genuine, Sealed } from "../lib/guest.ts";
+import { admin, asVisitor, claim, oldGuest, ownDocument, remove, visitor } from "../lib/supabase.ts";
 
 // Errors are codes; the page shows the words, so they follow the language button too.
 export type GateProblem = keyof typeof en.gateProblems;
@@ -25,7 +27,7 @@ const back = async (next: string) => `${(await headers()).get("origin")}/auth/ca
 export async function signIn(_: Reply, form: FormData): Promise<Reply> {
   const email = Email.safeParse(form.get("email"));
   if (!email.success) return { error: "email_address_invalid" };
-  const guest = await visitor();
+  const guest = await oldGuest();
   const { data, error } = await (await asVisitor()).auth.signInWithPassword({ email: email.data, password: String(form.get("password")) });
   if (error) return say(error);
   await claim(guest, data.user.id);
@@ -52,7 +54,7 @@ export async function setPassword(_: Reply, form: FormData): Promise<Reply> {
   const password = Password.safeParse(form.get("password"));
   if (!password.success) return { error: "password_length" };
   const who = await visitor();
-  if (!who || who.guest) return { error: "link_expired" };
+  if (!who) return { error: "link_expired" };
   const { error } = await (await asVisitor()).auth.updateUser({ password: password.data });
   if (error) return say(error);
   redirect("/documents");
@@ -70,6 +72,18 @@ export async function google(_: Reply): Promise<Reply> {
 export async function signOut() {
   await (await asVisitor()).auth.signOut({ scope: "local" });
   redirect("/");
+}
+
+// After a guest signs in: their browser has uploaded the file again, and this adds the analysis it kept.
+export async function keepDocument(id: string, kept: Sealed): Promise<{ expires_at?: string }> {
+  const sealed = Sealed.safeParse(kept);
+  if (!z.uuid().safeParse(id).success || !sealed.success || !genuine(sealed.data) || !(await visitor())) return {};
+  const row = await ownDocument(id);
+  if (!row || row.result) return {};
+  const expires_at = expiry(sealed.data.at);
+  const { error } = await admin().from("documents").update({ result: sealed.data.result, expires_at }).eq("id", id);
+  if (error) { console.error("save failed:", error.code); return {}; }
+  return { expires_at };
 }
 
 export async function deleteDocument(id: string): Promise<{ ok: boolean }> {

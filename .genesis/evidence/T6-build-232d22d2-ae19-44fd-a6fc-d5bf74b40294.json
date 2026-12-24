@@ -1,0 +1,30 @@
+{
+  "task": "T6",
+  "gate": "build",
+  "kind": "command",
+  "attempt": "232d22d2-ae19-44fd-a6fc-d5bf74b40294",
+  "command": "npm run build",
+  "started_at": "2026-12-24T11:36:32.157Z",
+  "observed_at": "2026-12-24T11:36:33.874Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "\n> build\n> next build\n\n▲ Next.js 16.5.3 (Turbopack)\n- Environments: .env\n✓ Running next.config.ts took 12ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 149ms\n  Running TypeScript ...\n  Finished TypeScript in 183ms ...\n  Collecting page data using 9 workers ...\n  Generating static pages using 9 workers (0/12) ...\n  Generating static pages using 9 workers (3/12) \r\n  Generating static pages using 9 workers (6/12) \r\n  Generating static pages using 9 workers (9/12) \r\n✓ Generating static pages using 9 workers (12/12) in 147ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ƒ /\n├ ƒ /_not-found\n├ ƒ /api/analyze\n├ ƒ /api/ask\n├ ƒ /api/upload\n├ ƒ /auth/callback\n├ ƒ /documents\n├ ƒ /documents/[id]\n├ ƒ /password\n├ ƒ /privacy\n├ ƒ /sample\n└ ƒ /signin\n\n\nƒ Proxy (Middleware)\n\nƒ  (Dynamic)  server-rendered on demand\n\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "6804e8b30fc180a747580e2013b7b471db43bdd4",
+    "dirty": true
+  },
+  "source_hash": "57bf129f7b8274b530fea6f4be47037d82e07588f23c7d8c15e260f83880fda5",
+  "before_hash": "57bf129f7b8274b530fea6f4be47037d82e07588f23c7d8c15e260f83880fda5",
+  "config_hash": "8b2d1432c7cd29de1e57bac3c2650b37633c21a347e5973a78cfd14876d37942",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "cc215ebc36dba5a902a8a7c88936ed2b5b21a422614abe91e85bb3ff041c4da2"
+}

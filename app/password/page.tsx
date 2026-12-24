@@ -4,6 +4,6 @@ import { visitor } from "../../lib/supabase.ts";
 
 export default async function Page() {
   const who = await visitor();
-  if (!who || who.guest) redirect("/signin?problem=link");
+  if (!who) redirect("/signin?problem=link");
   return <Gate start="password" />;
 }

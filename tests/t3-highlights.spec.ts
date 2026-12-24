@@ -18,7 +18,7 @@ const settled = (page: Page) => page.evaluate(async () => {
 async function analyse(page: Page, file: string, result: Analysis) {
   await page.route("**/api/upload", (r) => r.fulfill({ json: { id: ID, url: "/fake-storage" } }));
   await page.route("**/fake-storage", (r) => r.fulfill({ status: 200 }));
-  await page.route("**/api/analyze", (r) => r.fulfill({ json: { id: ID, guest: true, expires_at: new Date(Date.now() + 3 * 86_400_000).toISOString(), result } }));
+  await page.route("**/api/analyze", (r) => r.fulfill({ json: { result, at: Date.now(), seal: "00" } }));
   await page.goto("/");
   await page.locator("input[type=file]").first().setInputFiles(file);
   await expect(page.getByRole("tab", { name: "Summary" })).toBeVisible();

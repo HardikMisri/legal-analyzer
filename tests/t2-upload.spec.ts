@@ -42,7 +42,8 @@ test.describe("live", () => {
       }
       console.log(`${file}: ${down ? "image service down, visitor told" : "analysed"}`);
 
-      expect(await stored(url), "kept after analysis, deleted after a failure").toHaveLength(down ? 0 : 1);
+      expect(await stored(url), "a guest's file is deleted straight away").toEqual([]);
+      expect((await page.context().cookies()).some((c) => c.name === "guest_day"), "only a finished analysis uses up the day").toBe(!down);
     });
   }
 });

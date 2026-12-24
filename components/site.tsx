@@ -3,12 +3,12 @@ import { signOut } from "../app/actions.ts";
 import { Scales } from "./icons.tsx";
 import { LanguageButton } from "./language.tsx";
 
-export type Who = { id: string; guest: boolean; email?: string } | null | undefined;
+export type Who = { id: string; email?: string } | null | undefined;
 
 // The round button for people who are signed in. Guests get "Sign in" from the header instead.
 export function Account({ who }: { who: Who }) {
   const t = useTranslations("nav");
-  if (!who || who.guest) return null;
+  if (!who) return null;
   return (
     <>
       <button className="avatar" popoverTarget="account" aria-label={t("account")}>{(who.email ?? "?")[0].toUpperCase()}</button>
@@ -23,7 +23,7 @@ export function Account({ who }: { who: Who }) {
 
 export function SiteHeader({ who }: { who: Who }) {
   const t = useTranslations("nav");
-  return <header className="wrap nav"><a className="brand" href="/"><Scales />Legal Analyzer</a><nav><LanguageButton />{who && !who.guest ? <Account who={who} /> : <a className="second" href="/signin">{t("signIn")}</a>}</nav></header>;
+  return <header className="wrap nav"><a className="brand" href="/"><Scales />Legal Analyzer</a><nav><LanguageButton />{who ? <Account who={who} /> : <a className="second" href="/signin">{t("signIn")}</a>}</nav></header>;
 }
 
 export function SiteFooter({ reader, bye }: { reader?: "documents" | "deleted"; bye?: string }) {

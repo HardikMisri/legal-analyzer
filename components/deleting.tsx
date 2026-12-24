@@ -1,19 +1,18 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { deleteDocument } from "../app/actions.ts";
-import { deletes, reminder } from "../lib/expiry.ts";
-import { Clock, Tick } from "./icons.tsx";
+import { date, daysLeft } from "../lib/expiry.ts";
+import { Tick } from "./icons.tsx";
 import { useLanguage } from "./language.tsx";
 
-export type Saved = { id: string; expires_at: string; guest: boolean };
+export type Saved = { id: string; expires_at: string };
 
-// The deletion date: red for guests, blue for people with an account. The clock keeps it apart from the risk colours.
-export function When({ expires_at, guest, count }: Pick<Saved, "expires_at" | "guest"> & { count?: number }) {
-  const t = useTranslations("when");
-  const language = useLanguage();
-  return <span className={`when ${guest ? "guest" : "user"}`}><Clock />{count ? reminder(t, expires_at, count) : deletes(t, language, expires_at, guest)}</span>;
+// A plain date, in red when it is today or tomorrow.
+export function Expires({ on }: { on: string }) {
+  const t = useTranslations("documents");
+  return <span className={`expires${daysLeft(on) <= 1 ? " near" : ""}`}>{t("expires", { date: date(on, useLanguage()) })}</span>;
 }
 
 export function DeleteButton({ id, name, onDeleted, short }: { id: string; name: string; onDeleted: () => void; short?: boolean }) {
@@ -45,7 +44,11 @@ export function DeleteButton({ id, name, onDeleted, short }: { id: string; name:
 // The message after deleting. Give it a new key to show it again.
 export function Deleted({ name }: { name: string }) {
   const t = useTranslations("delete");
+  return <Toast>{t.rich("done", { name, b: (words) => <strong>{words}</strong> })}</Toast>;
+}
+
+export function Toast({ children }: { children: ReactNode }) {
   const [shown, setShown] = useState(true);
   useEffect(() => { const t = setTimeout(() => setShown(false), 6000); return () => clearTimeout(t); }, []);
-  return shown && <div className="toast" role="status"><Tick /><span>{t.rich("done", { name, b: (words) => <strong>{words}</strong> })}</span></div>;
+  return shown && <div className="toast" role="status"><Tick /><span>{children}</span></div>;
 }
